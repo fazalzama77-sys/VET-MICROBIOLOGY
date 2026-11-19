@@ -766,14 +766,20 @@ var quizApp = (function () {
   /* ============================================================
      SMART REVIEW (Spaced Repetition Queue)
      ============================================================ */
-  function renderReview() {
-    resetRun();
+  function dueQuestions() {
     var dueKeys = store.dueSrs();
+    if (!dueKeys.length) return [];
+    var keys = new Set(dueKeys);
     var all = bankFor(
       syllabus.allUnits.map(function (u) { return u.id; }),
       ["mcq", "tf", "fib"]
     );
-    var pool = all.filter(function (q) { return dueKeys.indexOf(q.key) !== -1; });
+    return all.filter(function (q) { return keys.has(q.key); });
+  }
+
+  function renderReview() {
+    resetRun();
+    var pool = dueQuestions();
 
     if (!pool.length) {
       host.innerHTML =
@@ -1924,6 +1930,8 @@ var quizApp = (function () {
   return {
     render: render,
     reset: resetRun,
+    savedRun: savedRun,
+    dueQuestions: dueQuestions,
     findSubSection: findSubSection
   };
 })();

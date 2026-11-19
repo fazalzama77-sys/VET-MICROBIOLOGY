@@ -65,7 +65,6 @@
             enabled: source.sectionEnabled !== false,
             title: safeText(source.sectionTitle, 'Microbiology Announcements'),
             subtitle: safeText(source.sectionSubtitle),
-            emptyMessage: safeText(source.emptyMessage, 'No upcoming events right now.'),
             youtubeUrl: safeUrl(source.youtubeChannelUrl),
             youtubeLabel: safeText(source.youtubeChannelLabel, 'Visit YouTube channel'),
             events
@@ -198,10 +197,9 @@
     const mountEventsSection = () => {
         try {
             const config = normalizeConfig();
-            if (!config || !config.enabled) return;
+            if (!config || !config.enabled || (!config.events.length && !config.youtubeUrl)) return;
 
-            // Mount after hero stats strip or home cards if present
-            const anchor = document.querySelector('.hero-stats-strip, .resume-card, .home-hero');
+            const anchor = document.querySelector('#view > .home-today');
             if (!anchor) return;
             if (document.getElementById('vmicro-events')) return;
 
@@ -225,15 +223,6 @@
                 const grid = make('div', 'vmicro-events-grid');
                 config.events.forEach((event) => grid.append(buildCard(event)));
                 section.append(grid);
-            } else {
-                const empty = make('div', 'vmicro-events-empty');
-                const emptyText = make('div');
-                emptyText.append(
-                    make('strong', '', config.emptyMessage),
-                    make('span', '', 'New seminars, webinars, and microbiology diagnostic workshops will be posted here.')
-                );
-                empty.append(emptyText);
-                section.append(empty);
             }
 
             anchor.insertAdjacentElement('afterend', section);
@@ -249,11 +238,7 @@
         mountEventsSection();
         const view = document.getElementById('view');
         if (view) {
-            const observer = new MutationObserver(() => {
-                if (window.location.hash === '' || window.location.hash === '#/' || window.location.hash.startsWith('#/home')) {
-                    mountEventsSection();
-                }
-            });
+            const observer = new MutationObserver(mountEventsSection);
             observer.observe(view, { childList: true, subtree: false });
         }
     };

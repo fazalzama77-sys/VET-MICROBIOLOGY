@@ -49,6 +49,7 @@ var app = (function () {
     flame:     '<path d="M12 22c4 0 6.5-2.6 6.5-6 0-4.5-4.5-6-4.5-10 0 0-2.5 1.5-2.5 4.5 0 1.6-1 2.5-2 2.5s-1.5-.8-1.5-2C6.4 12.6 5.5 14.3 5.5 16c0 3.4 2.5 6 6.5 6z"/>',
     target:    '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
     clock:     '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    calendar:  '<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M8 3v5M16 3v5M3.5 10.5h17"/>',
     download:  '<path d="M12 3v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4.5 20h15"/>',
     upload:    '<path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4.5 20h15"/>',
     trash:     '<path d="M4.5 6.5h15"/><path d="M9 6.5V4.5h6v2"/><path d="M6.5 6.5 7.5 21h9l1-14.5"/>',
@@ -349,808 +350,243 @@ var app = (function () {
   }
 
   /* ============================================================
-     3D HOLOGRAPHIC CELLULAR & DIAGNOSTIC LATTICE CANVAS
+     HOME — today's study recommendation and spotter
      ============================================================ */
-  var landingCanvasLoopRunning = false;
-  function _initLandingCanvas() {
-    var canvas = document.getElementById("landing-canvas");
-    if (!canvas) return;
-
-    var ctx = canvas.getContext("2d");
-    var width = 0, height = 0;
-
-    function resize() {
-      if (!canvas) return;
-      width = canvas.width = canvas.clientWidth;
-      height = canvas.height = canvas.clientHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    // 3D Model Vertices and Edges for Cellular & Diagnostic Matrix
-    var vertices = [];
-    var edges = [];
-
-    // 1. Central Nucleus (Spherical core)
-    var coreRings = 3;
-    var coreSegs = 8;
-    var coreRadius = 18;
-    for (var r = 0; r < coreRings; r++) {
-      var phi = ((r + 1) / (coreRings + 1)) * Math.PI;
-      var y = Math.cos(phi) * coreRadius;
-      var ringR = Math.sin(phi) * coreRadius;
-      for (var s = 0; s < coreSegs; s++) {
-        var theta = (s / coreSegs) * Math.PI * 2;
-        vertices.push({
-          x: Math.cos(theta) * ringR,
-          y: y,
-          z: Math.sin(theta) * ringR,
-          type: "core"
-        });
-        var idx = vertices.length - 1;
-        if (s > 0) edges.push([idx - 1, idx]);
-        else edges.push([idx + coreSegs - 1, idx]);
-        if (r > 0) edges.push([idx - coreSegs, idx]);
-      }
-    }
-
-    // 2. Cellular Membrane & Icosahedral Diagnostic Cage
-    var t = (1 + Math.sqrt(5)) / 2;
-    var scale = 52;
-    var icoVerts = [
-      [-1,  t,  0], [ 1,  t,  0], [-1, -t,  0], [ 1, -t,  0],
-      [ 0, -1,  t], [ 0,  1,  t], [ 0, -1, -t], [ 0,  1, -t],
-      [ t,  0, -1], [ t,  0,  1], [-t,  0, -1], [-t,  0,  1]
-    ];
-    var baseIcoIdx = vertices.length;
-    icoVerts.forEach(function (v) {
-      vertices.push({ x: v[0] * scale, y: v[1] * scale, z: v[2] * scale, type: "membrane" });
-    });
-
-    var icoEdges = [
-      [0,11],[0,5],[0,1],[0,7],[0,10],[1,5],[1,9],[1,8],[1,7],[2,11],[2,4],[2,3],[2,6],[2,10],
-      [3,9],[3,4],[3,8],[3,6],[4,9],[4,5],[4,11],[5,9],[6,7],[6,8],[6,10],[7,8],[7,10],[8,9],
-      [10,11]
-    ];
-    icoEdges.forEach(function (pair) {
-      edges.push([baseIcoIdx + pair[0], baseIcoIdx + pair[1]]);
-    });
-
-    // 3. Diagnostic Antigenic Receptor Spikes (Radiating Y-shapes)
-    for (var k = 0; k < 6; k++) {
-      var angle = (k / 6) * Math.PI * 2;
-      var spikeLen = 85;
-      var sx = Math.cos(angle) * spikeLen;
-      var sy = (k % 2 === 0 ? -1 : 1) * 24;
-      var sz = Math.sin(angle) * spikeLen;
-      vertices.push({ x: sx, y: sy, z: sz, type: "spike-stem" });
-      var stemIdx = vertices.length - 1;
-      edges.push([baseIcoIdx + (k % icoVerts.length), stemIdx]);
-
-      // Y-arms
-      vertices.push({ x: sx + 14, y: sy - 12, z: sz + 10, type: "spike-arm" });
-      edges.push([stemIdx, vertices.length - 1]);
-      vertices.push({ x: sx - 14, y: sy - 12, z: sz - 10, type: "spike-arm" });
-      edges.push([stemIdx, vertices.length - 1]);
-    }
-
-    // Interaction & Animation State
-    var angleX = 0.25;
-    var angleY = 0.45;
-    var targetAngleX = 0.25;
-    var targetAngleY = 0.45;
-    var dragStartX = 0, dragStartY = 0;
-    var isDragging = false;
-
-    var heroEl = document.querySelector(".hero");
-    if (heroEl) {
-      heroEl.addEventListener("mousedown", function (e) {
-        if (e.target.closest(".hero__cta, a, button, input")) return;
-        isDragging = true;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-      });
-
-      window.addEventListener("mouseup", function () {
-        isDragging = false;
-      });
-
-      window.addEventListener("mousemove", function (e) {
-        if (isDragging) {
-          var dx = e.clientX - dragStartX;
-          var dy = e.clientY - dragStartY;
-          targetAngleY = angleY + dx * 0.008;
-          targetAngleX = angleX + dy * 0.008;
-          dragStartX = e.clientX;
-          dragStartY = e.clientY;
-          angleX = targetAngleX;
-          angleY = targetAngleY;
-        } else {
-          var rx = (e.clientX - window.innerWidth / 2) / window.innerWidth;
-          var ry = (e.clientY - window.innerHeight / 2) / window.innerHeight;
-          targetAngleY = angleY + rx * 0.15;
-          targetAngleX = angleX + ry * 0.15;
-        }
-      });
-
-      heroEl.addEventListener("touchstart", function (e) {
-        if (e.target.closest(".hero__cta, a, button, input")) return;
-        isDragging = true;
-        dragStartX = e.touches[0].clientX;
-        dragStartY = e.touches[0].clientY;
-      }, { passive: true });
-
-      heroEl.addEventListener("touchmove", function (e) {
-        if (isDragging && e.touches.length > 0) {
-          var dx2 = e.touches[0].clientX - dragStartX;
-          var dy2 = e.touches[0].clientY - dragStartY;
-          targetAngleY = angleY + dx2 * 0.008;
-          targetAngleX = angleX + dy2 * 0.008;
-          dragStartX = e.touches[0].clientX;
-          dragStartY = e.touches[0].clientY;
-          angleX = targetAngleX;
-          angleY = targetAngleY;
-        }
-      }, { passive: true });
-
-      heroEl.addEventListener("touchend", function () {
-        isDragging = false;
-      });
-    }
-
-    function renderLoop() {
-      var activeCanvas = document.getElementById("landing-canvas");
-      if (!activeCanvas) {
-        landingCanvasLoopRunning = false;
-        return;
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      if (!isDragging) {
-        angleY += 0.0035;
-        targetAngleY += 0.0035;
-      }
-
-      var smoothX = angleX + (targetAngleX - angleX) * 0.1;
-      var smoothY = angleY + (targetAngleY - angleY) * 0.1;
-
-      var cosX = Math.cos(smoothX), sinX = Math.sin(smoothX);
-      var cosY = Math.cos(smoothY), sinY = Math.sin(smoothY);
-
-      var isDark = store.getTheme() === "dark";
-      var fov = 380;
-      var centerX = width > 768 ? width * 0.72 : width * 0.5;
-      var centerY = height * 0.48;
-
-      var projected = vertices.map(function (v) {
-        var x1 = v.x * cosY - v.z * sinY;
-        var z1 = v.z * cosY + v.x * sinY;
-        var y2 = v.y * cosX - z1 * sinX;
-        var z2 = z1 * cosX + v.y * sinX;
-        var scale = fov / (fov + z2);
-        return {
-          x: x1 * scale + centerX,
-          y: y2 * scale + centerY,
-          z: z2,
-          type: v.type
-        };
-      });
-
-      // Orbit HUD Rings
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, 150, 0, Math.PI * 2);
-      ctx.strokeStyle = isDark ? "rgba(79, 195, 247, 0.08)" : "rgba(21, 101, 192, 0.08)";
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, 190, smoothY * 0.4, smoothY * 0.4 + Math.PI * 0.7);
-      ctx.strokeStyle = isDark ? "rgba(128, 203, 196, 0.12)" : "rgba(0, 137, 123, 0.12)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      // Draw Edges
-      ctx.lineWidth = 1.2;
-      edges.forEach(function (pair) {
-        var p1 = projected[pair[0]];
-        var p2 = projected[pair[1]];
-        if (!p1 || !p2) return;
-
-        var maxZ = 120;
-        var depthAlpha = Math.max(0.06, 1 - (p1.z + p2.z) / (2 * maxZ));
-        var baseOpacity = isDark ? 0.35 : 0.22;
-        var alpha = Math.min(1, depthAlpha * baseOpacity);
-
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        if (p1.type === "core") {
-          ctx.strokeStyle = isDark ? "rgba(179, 136, 255, " + alpha + ")" : "rgba(106, 72, 181, " + alpha + ")";
-        } else if (p1.type === "spike-stem" || p1.type === "spike-arm") {
-          ctx.strokeStyle = isDark ? "rgba(255, 183, 77, " + alpha + ")" : "rgba(178, 94, 0, " + alpha + ")";
-        } else {
-          ctx.strokeStyle = isDark ? "rgba(79, 195, 247, " + alpha + ")" : "rgba(21, 101, 192, " + alpha + ")";
-        }
-        ctx.stroke();
-      });
-
-      // Draw Nodes
-      projected.forEach(function (p) {
-        var radius = Math.max(1.2, (1 - p.z / 120) * 2.8);
-        var alpha = Math.max(0.12, (1 - p.z / 120) * (isDark ? 0.7 : 0.5));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        if (p.type === "core") {
-          ctx.fillStyle = isDark ? "rgba(179, 136, 255, " + alpha + ")" : "rgba(106, 72, 181, " + alpha + ")";
-        } else if (p.type === "spike-stem" || p.type === "spike-arm") {
-          ctx.fillStyle = isDark ? "rgba(255, 183, 77, " + alpha + ")" : "rgba(178, 94, 0, " + alpha + ")";
-        } else {
-          ctx.fillStyle = isDark ? "rgba(79, 195, 247, " + alpha + ")" : "rgba(21, 101, 192, " + alpha + ")";
-        }
-        ctx.fill();
-      });
-
-      // Clinical Telemetry Overlay Text
-      ctx.font = "10px JetBrains Mono, Courier New, monospace";
-      ctx.fillStyle = isDark ? "rgba(148, 163, 184, 0.45)" : "rgba(84, 110, 122, 0.45)";
-      var txtY = height - 24;
-      ctx.fillText("SYS_DIAGNOSTICS: ACTIVE [FOV_380]", 24, txtY);
-      ctx.fillText("CELLULAR_LATTICE: NODES=" + vertices.length + " EDGES=" + edges.length, 24, txtY + 13);
-
-      var yawDeg = Math.round(((smoothY % (Math.PI * 2)) * 180) / Math.PI);
-      if (width > 600) {
-        ctx.fillText("ROT_YAW: " + yawDeg + "\u00B0 // REF: VCI_MSVE_2016", width - 240, txtY);
-        ctx.fillText("VET_MICROBIOLOGY_STUDIO // UNITS_1_5_ONLINE", width - 240, txtY + 13);
-      }
-
-      requestAnimationFrame(renderLoop);
-    }
-
-    if (!landingCanvasLoopRunning) {
-      landingCanvasLoopRunning = true;
-      requestAnimationFrame(renderLoop);
-    }
-  }
-
-  /* ============================================================
-     SPOTTERS OF THE DAY (High-Yield Clinical Case Spotlight)
-     ============================================================ */
-  var SPOTTERS_OF_THE_DAY = [
+  var DAILY_SPOTTERS = [
     {
-      name: "Bacillus anthracis (Anthrax / Splenic Fever)",
-      organ: "Peripheral Blood / Ear Vein Smear (Bovine)",
-      etiology: "Bacillus anthracis (Gram-positive, capsulated spore-forming aerobic rod; poly-D-glutamic acid capsule).",
-      gross: "Dark, tarry, unclotted blood oozing from all natural body orifices; absence of rigor mortis; marked splenomegaly ('blackberry-jam' pulp). Post-mortem opening of carcass is strictly prohibited by law!",
-      micro: "Square-ended, boxcar-shaped Gram-positive bacilli in short chains surrounded by a pink-purple amorphous capsule against blue polychrome methylene blue background (McFadyean's reaction).",
-      viva: "Capsular antigen is poly-D-glutamic acid; tripartite exotoxin comprises Protective Antigen (PA), Lethal Factor (LF), and Edema Factor (EF). Spores NEVER form in live host tissues or unopened carcasses (require free atmospheric O2).",
-      unitId: "unit-1",
-      topicId: "u1-t17",
-      badge: "Bacterial Zoonosis"
+      clue: "A bovine lymph node contains firm, gritty nodules with dry, crumbly centres.",
+      answer: "Bovine tuberculosis",
+      explanation: "Caseous necrosis with mineralisation accounts for the dry, gritty centres of the granulomas.",
+      topicId: "u1-t18"
     },
     {
-      name: "Bovine Tuberculosis (Acid-Fast Granuloma / Pearl Disease)",
-      organ: "Retropharyngeal & Mediastinal Lymph Nodes (Bovine)",
-      etiology: "Mycobacterium bovis (Slender, acid-fast, strictly aerobic, slow-growing bacillus).",
-      gross: "Firm, nodular granulomas ('pearl disease') studded across pleura and peritoneum; lymph nodes show yellowish-white, dry, crumbly caseous necrosis with grittiness upon cutting due to dystrophic calcification.",
-      micro: "Ziehl-Neelsen (ZN) acid-fast stain reveals slender, beaded, bright carbol-fuchsin red bacilli arranged singly or in cords within epithelioid macrophages and multinucleated Langhans giant cells.",
-      viva: "High cell-wall mycolic acid content (60-70% lipid) confers acid-fastness (resists decolourisation with 20% H2SO4). Delayed-type hypersensitivity (Type IV) forms the immunological basis for the Single Intradermal Tuberculin Test (SID).",
-      unitId: "unit-1",
-      topicId: "u1-t18",
-      badge: "Acid-Fast Bacilli"
+      clue: "A young bovine has a swollen thigh that crackles when pressed. The affected muscle is dark and spongy.",
+      answer: "Blackleg",
+      explanation: "Gas in the affected muscle accounts for both the crackling and the spongy appearance.",
+      topicId: "u1-t19"
     },
     {
-      name: "Blackleg (Clostridial Emphysematous Myositis)",
-      organ: "Heavy Skeletal Thigh / Shoulder Muscle (Bovine)",
-      etiology: "Clostridium chauvoei (Gram-positive, anaerobic, spore-forming bacillus).",
-      gross: "Severe hot, painful swelling of large muscle masses turning cold, painless, and dry with subcutaneous crepitation on palpation (gas bubbles). Cut surface is dark reddish-black, spongy, and emits a pungent rancid-butter odor (butyric acid).",
-      micro: "Gram stain reveals Gram-positive pleomorphic rods with oval subterminal spores ('lemon' or 'citron' shapes). Muscle fibres exhibit extensive coagulation necrosis, fragmentation, and separation by gas bubbles.",
-      viva: "Endogenous infection: dormant ingested spores persist in reticuloendothelial cells and muscle until blunt trauma causes local ischemia and anoxia, triggering spore germination. Major toxin is necrotizing, leukocidal alpha toxin.",
-      unitId: "unit-1",
-      topicId: "u1-t19",
-      badge: "Anaerobic Spores"
+      clue: "A chick has yellow-green nodules in its lungs and patches of velvety growth on the air sacs.",
+      answer: "Avian aspergillosis",
+      explanation: "Fungal growth on the air sacs is the clue that points toward aspergillosis.",
+      topicId: "u2-t04"
     },
     {
-      name: "Brucella abortus (Contagious Bovine Abortion / Bang's Disease)",
-      organ: "Bovine Placenta & Aborted Foetal Abomasum",
-      etiology: "Brucella abortus (Gram-negative, non-motile, non-spore forming intracellular coccobacillus).",
-      gross: "Severe necrotic placentitis: necrotic, leathery, thickened cotyledons covered with yellowish-grey gummy exudate. Aborted foetus displays severe subcutaneous edema and turbid fibrinous abomasal contents.",
-      micro: "Modified Ziehl-Neelsen (Stamp's or Köster's stain) shows clumps of tiny, pale red/pink intracellular coccobacilli packed inside placental trophoblasts against a malachite green or blue background.",
-      viva: "Marked tissue tropism for placenta and male genital tract is stimulated by high concentrations of erythritol (4-carbon sugar). Screening relies on Rose Bengal Plate Test (RBPT) and confirmatory Standard Tube Agglutination Test (STAT).",
-      unitId: "unit-1",
-      topicId: "u1-t26",
-      badge: "Intracellular Zoonosis"
+      clue: "A brain section shows rounded, pink inclusions inside the cytoplasm of hippocampal neurons.",
+      answer: "Rabies",
+      explanation: "These neuronal inclusions are called Negri bodies.",
+      topicId: "u5-t13"
     },
     {
-      name: "Avian Aspergillosis ('Brooder Pneumonia')",
-      organ: "Avian Lungs & Abdominal Air Sacs",
-      etiology: "Aspergillus fumigatus (Thermotolerant saprophytic filamentous mould).",
-      gross: "Lungs and air sacs studded with multiple, discrete, pinhead-sized yellowish-green caseous nodules; air sac membranes thickened and lined with velvety grey-green fungal turf or fruiting colonies.",
-      micro: "Lactophenol Cotton Blue (LPCB) mount demonstrates septate, hyaline hyphae showing uniform 45-degree dichotomous branching; vesicles crowned by a single row of phialides bearing chains of round conidia (spores).",
-      viva: "Thermotolerant up to 45°C. Predisposition in birds is due to absence of epiglottis and alveolar macrophages, plus high avian body temperature (41-42°C). Inhalation of fungal spores from mouldy bedding or feed.",
-      unitId: "unit-2",
-      topicId: "u2-t04",
-      badge: "Veterinary Mycology"
-    },
-    {
-      name: "Rabies Negri Bodies (Intracytoplasmic Inclusion Bodies)",
-      organ: "Brain — Ammon's Horn (Hippocampus) & Purkinje Cells",
-      etiology: "Rabies Virus (Lyssavirus, Rhabdoviridae — enveloped, bullet-shaped negative-sense ssRNA).",
-      gross: "Gross brain examination shows minimal or non-specific changes (mild congestion/meningeal edema). Definitive confirmation requires direct laboratory demonstration of viral inclusions or viral antigen.",
-      micro: "Sellers' stain / H&E shows pathognomonic round to oval, eosinophilic, sharply defined intracytoplasmic 'Negri bodies' (1–27 µm) containing internal basophilic granules within neurons of Ammon's horn and cerebellar Purkinje cells.",
-      viva: "Negri bodies represent viral factories (viral nucleocapsid ribonucleoprotein aggregates). Gold-standard OIE reference test is the Direct Fluorescent Antibody Test (dFAT) on fresh impression smears of hippocampus and brainstem.",
-      unitId: "unit-5",
-      topicId: "u5-t13",
-      badge: "Diagnostic Virology"
-    },
-    {
-      name: "Foot-and-Mouth Disease (Vesicular Stomatitis & 'Tiger Heart')",
-      organ: "Bovine Tongue, Dental Pad & Neonatal Calf Myocardium",
-      etiology: "Foot-and-Mouth Disease Virus (Aphthovirus, Picornaviridae — non-enveloped, positive-sense ssRNA).",
-      gross: "Multiple ruptured vesicles (aphthae) leaving extensive, painful, raw red erosions on dorsal lingual mucosa and interdigital cleft. In young calves, acute myocarditis produces grey-yellow necrotic streaks on ventricular walls ('Tiger Heart').",
-      micro: "Ballooning degeneration of the stratum spinosum in oral epithelium with intracellular edema, leading to acantholysis and vesicle formation. Myocardium displays hyaline Zenker's degeneration with mononuclear infiltration.",
-      viva: "7 distinct serotypes (O, A, C, SAT-1, SAT-2, SAT-3, Asia-1) with NO cross-immunity. Extremely low infectious dose; transmitted via aerosols, milk, and direct contact. Highly significant transboundary animal disease (TAD).",
-      unitId: "unit-5",
-      topicId: "u5-t18",
-      badge: "Transboundary Virus"
+      clue: "Cattle develop oral and foot vesicles. An affected calf also has pale streaks in its heart muscle.",
+      answer: "Foot-and-mouth disease",
+      explanation: "The vesicles and the streaked ‘tiger heart’ appearance in the calf point toward foot-and-mouth disease.",
+      topicId: "u5-t18"
     }
   ];
 
-  function toggleSpotterDetails() {
-    var elDrawer = document.getElementById("spotter-details-drawer");
-    var elBtn = document.getElementById("spotter-toggle-btn");
-    if (!elDrawer) return;
-    var isExpanded = elDrawer.classList.toggle("is-open");
-    if (elBtn) {
-      elBtn.innerHTML = isExpanded 
-        ? icon("check") + " Hide Pathogenesis Details" 
-        : icon("sparkle") + " Reveal Diagnostic Hallmarks & Viva Key";
+  function lessonFocus(topic, reason, action, iconName) {
+    return { title: topic.title, reason: reason, action: action,
+      href: "#/topic/" + topic.id, icon: iconName || "book" };
+  }
+
+  function studyFocus() {
+    var savedQuiz = window.quizApp && quizApp.savedRun();
+    if (savedQuiz) {
+      return { title: savedQuiz.label || "Your unfinished quiz",
+        reason: "Your answers are saved. Finish the quiz to see what to review next.",
+        action: "Resume quiz", href: "#/quiz/resume", icon: "quiz" };
     }
-  }
 
-  function _renderWhyInner(w) {
-    if (!w) return '<p class="muted">No mechanism available.</p>';
-    return '<div class="home-why-q">' +
-      '<div class="row row--wrap mb-2">' +
-        '<span class="badge badge--purple">' + icon("why") + ' Comparative Mechanism #' + w.id + '</span>' +
-        (w.comparison ? '<span class="chip chip--accent push">' + esc(w.comparison) + '</span>' : '') +
-      '</div>' +
-      '<h3 class="home-why-title">' + esc(w.title) + '</h3>' +
-      '<div class="home-why-body mt-3">' + w.why + '</div>' +
-      (w.clinical ? '<div class="home-why-clinical mt-3"><b>' + icon("check") + ' Clinical Rule of Thumb:</b> ' + esc(w.clinical) + '</div>' : '') +
-      '<div class="row row--wrap mt-4">' +
-        '<a class="btn btn--sm btn--soft" href="#/why">' + icon("why") + ' Browse 100 WHY Mechanisms →</a>' +
-        '<button class="btn btn--sm btn--subtle push" onclick="app.shuffleWhyMechanism()">' + icon("sparkle") + ' Shuffle Mechanism</button>' +
-      '</div>' +
-    '</div>';
-  }
-
-  function shuffleWhyMechanism() {
-    var whyList = (window.whyData || []).filter(function (w) { return w && w.title; });
-    if (!whyList.length) return;
-    var rand = Math.floor(Math.random() * whyList.length);
-    var item = whyList[rand];
-    var container = document.getElementById("home-why-content");
-    if (!container) return;
-    container.innerHTML = _renderWhyInner(item);
-    toast("Loaded Mechanism #" + item.id + ": " + esc(shorten(item.title, 34)));
-  }
-
-  function _renderGlossaryInner(term, def) {
-    var cat = "General Bacteriology";
-    if (window.glossary && glossary.categories) {
-      for (var c in glossary.categories) {
-        if (glossary.categories[c].indexOf(term.toLowerCase()) !== -1) {
-          cat = c;
-          break;
-        }
-      }
+    var due = window.quizApp ? quizApp.dueQuestions().length : 0;
+    if (due) {
+      return { title: due === 1 ? "Review one flashcard" : "Review " + due + " flashcards",
+        reason: due === 1 ? "This card is due for spaced review." : "These cards are due for spaced review.",
+        action: "Start review", href: "#/quiz/review", icon: "repeat" };
     }
-    var safeTerm = esc(term).replace(/'/g, "\\'");
-    var totalGloss = (window.glossary && glossary.terms) ? Object.keys(glossary.terms).length : 600;
-    return '<div class="home-glossary-card-inner">' +
-      '<div class="row row--wrap mb-2">' +
-        '<span class="badge badge--teal">' + icon("book") + ' ' + esc(cat) + '</span>' +
-        '<button class="btn btn--sm btn--subtle push" onclick="app.speak(\'' + safeTerm + '\')" title="Listen to pronunciation">' +
-          icon("speaker") + ' Pronounce' +
-        '</button>' +
-      '</div>' +
-      '<h3 class="home-term-title">' + esc(term) + '</h3>' +
-      '<p class="home-term-def mt-2">' + esc(def) + '</p>' +
-      '<div class="row row--wrap mt-4">' +
-        '<a class="btn btn--sm btn--soft" href="#/library/glossary">' + icon("book") + ' Browse ' + totalGloss + '-Term Glossary →</a>' +
-        '<button class="btn btn--sm btn--subtle push" onclick="app.shuffleGlossaryTerm()">' + icon("sparkle") + ' Next Term</button>' +
-      '</div>' +
-    '</div>';
-  }
 
-  function shuffleGlossaryTerm() {
-    var termKeys = Object.keys((window.glossary && glossary.terms) || {});
-    if (!termKeys.length) return;
-    var rand = Math.floor(Math.random() * termKeys.length);
-    var term = termKeys[rand];
-    var def = glossary.terms[term];
-    var container = document.getElementById("home-glossary-content");
-    if (!container) return;
-    container.innerHTML = _renderGlossaryInner(term, def);
-    toast("High-Yield Term: " + esc(term));
-  }
-
-  /* ============================================================
-     HOME — Next-Gen Clinical Academic Workstation
-     ============================================================ */
-  function renderHome() {
+    var quiz = store.getQuiz();
     var readMap = store.getRead();
-    var allTopics = syllabus.allUnits.reduce(function (n, u) { return n + u.topics.length; }, 0);
-    var readCount = Object.keys(readMap).length;
-    var readPct = allTopics ? Math.round((readCount / allTopics) * 100) : 0;
-    var streak = store.computeStreak();
-    var q = store.getQuiz();
-    var last = store.getLastTopic();
-    var lastT = last ? syllabus.topicById[last] : null;
-
-    var totalQ = Object.keys(window.quizBank || {}).reduce(function (n, k) { return n + questionCount(k); }, 0);
-    var totalQa = Object.keys(window.qaBank || {}).reduce(function (n, k) { return n + qaCount(k); }, 0);
-    var totalWhy = (window.whyData || []).filter(function (w) { return w.title; }).length;
-
-    var accuracy = 0;
-    if (q.attempts.length) {
-      var tot = 0, cor = 0;
-      q.attempts.forEach(function (a) { tot += a.total; cor += a.correct; });
-      accuracy = tot ? Math.round((cor / tot) * 100) : 0;
-    }
-
-    var dueSrsList = store.dueSrs();
-    var dueSrsCount = dueSrsList.length;
-
-    // Dual-Paper breakdown
-    var p1Units = [1, 2, 3];
-    var p2Units = [4, 5];
-    var p1Topics = 0, p1Read = 0;
-    var p2Topics = 0, p2Read = 0;
-
-    syllabus.theory.forEach(function (u) {
-      if (p1Units.indexOf(u.no) !== -1) {
-        p1Topics += u.topics.length;
-        p1Read += u.topics.filter(function (t) { return readMap[t.id]; }).length;
-      } else if (p2Units.indexOf(u.no) !== -1) {
-        p2Topics += u.topics.length;
-        p2Read += u.topics.filter(function (t) { return readMap[t.id]; }).length;
+    var weakest = null;
+    Object.keys(quiz.byTopic).forEach(function (id) {
+      var record = quiz.byTopic[id];
+      if (!record || record.seen < 3 || readMap[id] >= record.lastAt || !hasContent(id)) return;
+      var accuracy = record.right / record.seen;
+      if (!Number.isFinite(accuracy) || accuracy >= 0.7) return;
+      if (!weakest || accuracy < weakest.accuracy ||
+          (accuracy === weakest.accuracy && record.seen > weakest.seen)) {
+        weakest = { topic: syllabus.topicById[id], accuracy: accuracy, seen: record.seen, right: record.right };
       }
     });
-    var p1Pct = p1Topics ? Math.round((p1Read / p1Topics) * 100) : 0;
-    var p2Pct = p2Topics ? Math.round((p2Read / p2Topics) * 100) : 0;
-
-    // Mastery XP Calculation (matching Dashboard system)
-    var srsMap = store.getSrs();
-    var masteredSrsCount = 0;
-    for (var sk in srsMap) {
-      if (srsMap[sk].box >= 4) masteredSrsCount++;
+    if (weakest) {
+      return lessonFocus(weakest.topic,
+        "You got " + weakest.right + " of " + weakest.seen + " questions right on this topic. Revisit the lesson before your next quiz.",
+        "Review lesson", "target");
     }
-    var xpRead = Math.round(readPct * 4.0);
-    var xpQuiz = Math.round(accuracy * 3.0);
-    var xpStreak = Math.min(150, streak.current * 15);
-    var xpSrs = Math.min(150, masteredSrsCount * 5);
-    var masteryXp = Math.min(1000, xpRead + xpQuiz + xpStreak + xpSrs);
 
-    var rankTitle = "Microbiology Apprentice";
-    if (masteryXp >= 800) rankTitle = "Master Microbiologist";
-    else if (masteryXp >= 550) rankTitle = "Senior Resident";
-    else if (masteryXp >= 300) rankTitle = "Junior Diagnostician";
+    var last = syllabus.topicById[store.getLastTopic()];
+    if (last && !readMap[last.id] && hasContent(last.id)) {
+      return lessonFocus(last, "Pick up where you left off and mark the lesson as read when you finish.", "Resume lesson");
+    }
 
-    // Dynamic greeting based on time of day
-    var hour = new Date().getHours();
-    var greeting = "Good evening";
-    if (hour < 12) greeting = "Good morning";
-    else if (hour < 17) greeting = "Good afternoon";
+    function isUnread(topic) { return !readMap[topic.id] && hasContent(topic.id); }
+    var next = last && syllabus.unitById[last.unitId].topics.slice(last.index).find(isUnread);
+    if (!next) {
+      next = syllabus.allUnits.flatMap(function (unit) { return unit.topics; }).find(isUnread);
+    }
+    if (next) {
+      var unit = syllabus.unitById[next.unitId];
+      return lessonFocus(next, "This is your next unread lesson in " + unit.short + ".", "Open lesson");
+    }
 
-    // Spotter of the Day selection
+    return { title: "Put your recall to the test",
+      reason: "You’ve read the available lessons. A mixed quiz can show you what still needs practice.",
+      action: "Set up a mixed quiz", href: "#/quiz/grand", icon: "quiz" };
+  }
+
+  var warmupRound = null;
+  var DISCOVERY_QUESTIONS = [
+    { id: "u4-t07", question: "Why does colostrum matter so much to a newborn calf?" },
+    { id: "u1-t03", question: "Can a microscope make an image bigger without revealing more detail?" },
+    { id: "u4-t02", question: "What can the bursa of a chicken tell us about B cells?" },
+    { id: "u1-t04", question: "Why do some bacteria stay purple after Gram staining?" },
+    { id: "u2-t01", question: "What makes a yeast different from a mould?" },
+    { id: "u4-t03", question: "Why can the immune system respond faster the second time?" }
+  ];
+
+  function mountDiscovery(panel, day, focusHref) {
+    var choices = DISCOVERY_QUESTIONS.filter(function (item) {
+      return hasContent(item.id) && "#/topic/" + item.id !== focusHref;
+    });
+    if (!choices.length) { panel.hidden = true; return; }
+    var index = day % choices.length;
+    var prompt = panel.querySelector(".home-discovery__prompt");
+    var link = panel.querySelector("a");
+    var shuffle = panel.querySelector("button");
+    function show() {
+      var item = choices[index];
+      prompt.textContent = item.question;
+      link.href = "#/topic/" + item.id;
+      link.setAttribute("aria-label", "Explore lesson: " + syllabus.topicById[item.id].title);
+    }
+    shuffle.hidden = choices.length < 2;
+    shuffle.onclick = function () { index = (index + 1) % choices.length; show(); };
+    show();
+  }
+
+  function mountWarmup(panel) {
+    var topics = ["u1-t02", "u1-t03", "u1-t04", "u1-t05", "u2-t01", "u4-t02", "u4-t03", "u4-t07"];
+    var pool = Object.values(window.quizBank || {}).flatMap(function (unit) { return unit.tf || []; })
+      .filter(function (q) { return topics.includes(q.topicId) && q.q && q.e && typeof q.a === "boolean"; });
+    if (pool.length < 3) { panel.hidden = true; return; }
+    function start() {
+      var fresh = pool.filter(function (q) { return !warmupRound || !warmupRound.questions.includes(q); });
+      var available = fresh.length >= 3 ? fresh : pool.slice();
+      var questions = [];
+      while (questions.length < 3) {
+        questions.push(available.splice(Math.floor(Math.random() * available.length), 1)[0]);
+      }
+      warmupRound = { questions: questions, answers: [], index: 0 };
+    }
+    if (!warmupRound) start();
+    var body = panel.querySelector(".home-warmup__body");
+    function paint(moveFocus) {
+      var round = warmupRound;
+      var question = round.questions[round.index];
+      var result = round.answers[round.index];
+      var score = round.answers.filter(function (answer, i) { return answer === round.questions[i].a; }).length;
+      var title = question ? "Question " + (round.index + 1) + " of 3" : "Round complete";
+      var progress = round.questions.map(function (q, i) {
+        var status = i < round.answers.length ? (round.answers[i] === q.a ? "correct" : "missed") : "pending";
+        return '<i class="' + status + '"></i>';
+      }).join("");
+      var message = question ? question.q : "You got " + score + " of 3 right.";
+      var controls = '<button type="button" class="btn" data-answer="true">True</button>' +
+        '<button type="button" class="btn" data-answer="false">False</button>';
+      var feedback = "";
+      if (!question) {
+        controls = '<button type="button" class="btn" data-step="restart">Play another round</button>';
+      } else if (result !== undefined) {
+        var correct = result === question.a;
+        feedback = '<p class="home-warmup__feedback"><b>' + (correct ? "Correct. " : "The answer is " + question.a + ". ") +
+          '</b>' + esc(question.e.replace(/^(true|false)[.:]\s*/i, "")) + '</p>';
+        controls = '<button type="button" class="btn" data-step="next">' +
+          (round.index === 2 ? "See my score" : "Next question") + '</button>';
+      }
+      body.innerHTML = '<p class="home-warmup__progress">' + title + '<span aria-hidden="true">' + progress + '</span></p>' +
+        '<p class="home-warmup__question" tabindex="-1">' + esc(message) + '</p>' + feedback +
+        '<div class="home-play__actions">' + controls + '</div>';
+      if (moveFocus) body.querySelector(result !== undefined && question ? "button" : ".home-warmup__question").focus({preventScroll:true});
+    }
+    body.onclick = function (event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.step === "restart") start();
+      else if (button.dataset.step === "next") warmupRound.index++;
+      else warmupRound.answers.push(button.dataset.answer === "true");
+      paint(true);
+    };
+    paint(false);
+  }
+
+  function renderHome() {
     var now = new Date();
-    var dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-    var spotter = SPOTTERS_OF_THE_DAY[dayOfYear % SPOTTERS_OF_THE_DAY.length];
-
-    // WHY mechanism of the Day
-    var whyList = (window.whyData || []).filter(function (w) { return w && w.title; });
-    var dailyWhy = whyList.length ? whyList[dayOfYear % whyList.length] : null;
-
-    // Glossary Term of the Day
-    var termKeys = Object.keys((window.glossary && glossary.terms) || {});
-    var dailyTermKey = termKeys.length ? termKeys[dayOfYear % termKeys.length] : "coagulative necrosis";
-    var dailyTermDef = (window.glossary && glossary.terms[dailyTermKey]) || "Premature, irreversible cell death in living tissue.";
-
-    // Prioritize resume card message
-    var resumeIcon = "theory";
-    var resumeTitle = "Ready to start studying?";
-    var resumeSubtitle = "Begin with Unit 1: General Veterinary Microbiology.";
-    var resumeBtnText = "Start Unit 1";
-    var resumeHref = "#/unit/unit-1";
-
-    if (q.incorrect && q.incorrect.length > 0) {
-      resumeIcon = "target";
-      resumeTitle = q.incorrect.length + (q.incorrect.length > 1 ? " Questions" : " Question") + " Need Review";
-      resumeSubtitle = "Reinforce weak spots and master tricky microbiology questions.";
-      resumeBtnText = "Review Questions";
-      resumeHref = "#/quiz";
-    } else if (lastT) {
-      var uLast = syllabus.unitById[lastT.unitId] || {};
-      resumeIcon = "book";
-      resumeTitle = "Resume studying: " + esc(shorten(lastT.title, 40));
-      resumeSubtitle = (uLast.short ? "Unit " + uLast.no + " · " + esc(uLast.short) + " — " : "") + "Pick up right where you left off.";
-      resumeBtnText = "Resume Lesson";
-      resumeHref = "#/topic/" + lastT.id;
-    } else if (streak.current > 0) {
-      resumeIcon = "flame";
-      resumeTitle = streak.current + "-Day Study Streak!";
-      resumeSubtitle = "Keep your daily momentum alive. Read a lesson or test yourself with a quiz.";
-      resumeBtnText = "Practice Now";
-      resumeHref = "#/quiz";
-    }
+    var day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+    var spotter = DAILY_SPOTTERS[day % DAILY_SPOTTERS.length];
+    var dateLabel = new Intl.DateTimeFormat("en-IN", {
+      weekday: "long", day: "numeric", month: "long"
+    }).format(now);
+    var focus = studyFocus();
 
     view.innerHTML =
-      /* 1. Scholar Command Bar */
-      '<div class="home-scholar-bar">' +
-        '<div class="home-scholar-greeting">' +
-          '<span class="home-greeting-badge">' + icon("sparkle") + ' VCI MSVE 2016</span>' +
-          '<h2 class="home-greeting-title">' + greeting + ', Scholar</h2>' +
-          '<p class="home-greeting-sub">Veterinary Microbiology Companion · B.V.Sc &amp; A.H. Year 2</p>' +
-        '</div>' +
-        '<div class="home-scholar-badges">' +
-          '<a class="scholar-badge-pill" href="#/dashboard" title="View Clinical Analytics &amp; Mastery">' +
-            '<span class="badge-icon badge-icon--xp">' + icon("trophy") + '</span>' +
-            '<span class="badge-content">' +
-              '<span class="badge-val">' + masteryXp + ' XP</span>' +
-              '<span class="badge-lbl">' + rankTitle + '</span>' +
-            '</span>' +
-          '</a>' +
-          '<div class="scholar-badge-pill ' + (streak.current > 0 ? 'is-active' : '') + '" title="Daily Study Streak">' +
-            '<span class="badge-icon badge-icon--streak">' + icon("flame") + '</span>' +
-            '<span class="badge-content">' +
-              '<span class="badge-val">' + streak.current + ' Days</span>' +
-              '<span class="badge-lbl">Daily Streak</span>' +
-            '</span>' +
-          '</div>' +
-          '<a class="scholar-badge-pill ' + (dueSrsCount > 0 ? 'is-alert' : '') + '" href="#/quiz/review" title="Review Due Spaced Memory Flashcards">' +
-            '<span class="badge-icon badge-icon--srs">' + icon("repeat") + '</span>' +
-            '<span class="badge-content">' +
-              '<span class="badge-val">' + dueSrsCount + ' Cards</span>' +
-              '<span class="badge-lbl">' + (dueSrsCount > 0 ? 'Due Today' : 'Queue Clean') + '</span>' +
-            '</span>' +
-          '</a>' +
-        '</div>' +
-      '</div>' +
-
-      /* 2. Hero Section */
-      '<section class="hero">' +
-        '<canvas id="landing-canvas" class="landing-canvas" aria-hidden="true"></canvas>' +
-        '<div class="hero__inner">' +
-          '<span class="eyebrow">' + icon("sparkle") + ' B.V.Sc &amp; A.H. · Second Year · VCI Syllabus</span>' +
-          '<h1 class="hero__title">Veterinary Microbiology<br><span class="hero__title-accent">Studio</span></h1>' +
-          '<p class="lede hero__lede">Five theory units, five practical units, a question bank and a quiz engine — ' +
-          'built for B.V.Sc &amp; A.H. second-year students. Works offline once loaded.</p>' +
-          '<div class="hero__cta">' +
-            (lastT
-              ? '<a class="btn btn--primary btn--lg" href="#/topic/' + lastT.id + '">' + icon("book") + ' Resume: ' + esc(shorten(lastT.title, 34)) + '</a>'
-              : '<a class="btn btn--primary btn--lg" href="#/theory">' + icon("theory") + ' Start with Unit 1</a>') +
-            '<a class="btn btn--lg" href="#/quiz/grand">' + icon("quiz") + ' Grand Mock Test</a>' +
-          '</div>' +
-
-          /* Hero Statistics Strip */
-          '<div class="hero-stats-strip">' +
-            '<div class="stat-item">' +
-              '<span class="stat-number">' + (totalQ + totalQa).toLocaleString() + '+</span>' +
-              '<span class="stat-label">Questions Ready</span>' +
-            '</div>' +
-            '<div class="stat-item-divider" aria-hidden="true"></div>' +
-            '<div class="stat-item">' +
-              '<span class="stat-number">5</span>' +
-              '<span class="stat-label">Theory Units</span>' +
-            '</div>' +
-            '<div class="stat-item-divider" aria-hidden="true"></div>' +
-            '<div class="stat-item">' +
-              '<span class="stat-number">5</span>' +
-              '<span class="stat-label">Practical Units</span>' +
-            '</div>' +
-            '<div class="stat-item-divider" aria-hidden="true"></div>' +
-            '<div class="stat-item">' +
-              '<span class="stat-number">' + allTopics + '</span>' +
-              '<span class="stat-label">Syllabus Topics</span>' +
-            '</div>' +
-            '<div class="stat-item-divider" aria-hidden="true"></div>' +
-            '<div class="stat-item">' +
-              '<span class="stat-number">100%</span>' +
-              '<span class="stat-label">Offline PWA</span>' +
-            '</div>' +
-          '</div>' +
-
-          /* Dynamic Resume Card */
-          '<div class="dynamic-resume-panel">' +
-            '<div class="resume-card">' +
-              '<div class="resume-card-body">' +
-                '<div class="resume-icon">' + icon(resumeIcon) + '</div>' +
-                '<div>' +
-                  '<div class="resume-text-title">' + resumeTitle + '</div>' +
-                  '<div class="resume-text-subtitle">' + resumeSubtitle + '</div>' +
-                '</div>' +
+      '<div class="home-today">' +
+        '<header class="home-today__header">' +
+          '<p class="home-today__date">' + icon("calendar") + ' ' + esc(dateLabel) + '</p>' +
+          '<h1>Veterinary Microbiology Studio</h1>' +
+        '</header>' +
+        '<div class="home-today__grid">' +
+          '<section class="home-focus" aria-labelledby="home-focus-title">' +
+            '<p class="home-focus__label">' + icon(focus.icon) + ' Today’s study focus</p>' +
+            '<h2 id="home-focus-title">' + esc(focus.title) + '</h2>' +
+            '<p class="home-focus__reason">' + esc(focus.reason) + '</p>' +
+            '<a class="btn home-focus__action" href="' + esc(focus.href) + '">' + esc(focus.action) + '</a>' +
+          '</section>' +
+          '<section class="home-spotter" aria-labelledby="home-spotter-title">' +
+            '<header class="home-spotter__header">' +
+              '<span class="home-spotter__icon">' + icon("microscope") + '</span>' +
+              '<span class="home-spotter__time">~1 min</span>' +
+            '</header>' +
+            '<h2 id="home-spotter-title">Daily spotter</h2>' +
+            '<p class="home-spotter__clue">' + esc(spotter.clue) + '</p>' +
+            '<p class="home-spotter__prompt">What’s the likely diagnosis? Name the clue that tipped you off.</p>' +
+            '<details class="home-spotter__reveal">' +
+              '<summary class="btn home-spotter__toggle">' +
+                '<span class="home-spotter__show">Reveal answer</span>' +
+                '<span class="home-spotter__hide">Hide answer</span>' +
+              '</summary>' +
+              '<div class="home-spotter__answer">' +
+                '<h3>' + esc(spotter.answer) + '</h3>' +
+                '<p>' + esc(spotter.explanation) + '</p>' +
+                '<a href="#/topic/' + esc(spotter.topicId) + '">Read the related lesson</a>' +
               '</div>' +
-              '<a class="resume-btn" href="' + resumeHref + '">' + resumeBtnText + ' →</a>' +
-            '</div>' +
-          '</div>' +
-
+            '</details>' +
+          '</section>' +
         '</div>' +
-      '</section>' +
-
-      /* 3. High-Yield Action Launchpad (4-Tile Power Strip) */
-      '<div class="home-actions-grid">' +
-        '<a class="home-action-tile" href="#/quiz/grand">' +
-          '<div class="action-tile-top">' +
-            '<div class="action-tile-ico ico--amber">' + icon("quiz") + '</div>' +
-            '<span class="action-tile-tag">Sprint</span>' +
-          '</div>' +
-          '<h3 class="action-tile-title">5-Min Rapid Drill</h3>' +
-          '<p class="action-tile-desc">Instant randomized 10-question microbiology sprint with real-time scoring.</p>' +
-          '<span class="action-tile-arrow">Start Sprint →</span>' +
-        '</a>' +
-
-        '<a class="home-action-tile" href="#/quiz/review">' +
-          '<div class="action-tile-top">' +
-            '<div class="action-tile-ico ico--blue">' + icon("repeat") + '</div>' +
-            '<span class="action-tile-tag">' + dueSrsCount + ' Due</span>' +
-          '</div>' +
-          '<h3 class="action-tile-title">Spaced Memory Review</h3>' +
-          '<p class="action-tile-desc">Leitner 5-box spaced repetition engine to counteract forgetting curves.</p>' +
-          '<span class="action-tile-arrow">Review Cards →</span>' +
-        '</a>' +
-
-        '<a class="home-action-tile" href="#/practical">' +
-          '<div class="action-tile-top">' +
-            '<div class="action-tile-ico ico--teal">' + icon("microscope") + '</div>' +
-            '<span class="action-tile-tag">Labs</span>' +
-          '</div>' +
-          '<h3 class="action-tile-title">Clinical Spotter Hub</h3>' +
-          '<p class="action-tile-desc">Staining methods, bacterial cultures, biochemical tests &amp; serology.</p>' +
-          '<span class="action-tile-arrow">Explore Labs →</span>' +
-        '</a>' +
-
-        '<a class="home-action-tile" href="#/qa">' +
-          '<div class="action-tile-top">' +
-            '<div class="action-tile-ico ico--purple">' + icon("qa") + '</div>' +
-            '<span class="action-tile-tag">Model Q&amp;A</span>' +
-          '</div>' +
-          '<h3 class="action-tile-title">Written Exam Studio</h3>' +
-          '<p class="action-tile-desc">138+ Solved VCI Board past questions with gold-standard model answers.</p>' +
-          '<span class="action-tile-arrow">Study Q&amp;A →</span>' +
-        '</a>' +
-      '</div>' +
-
-      /* 4. Microbiology Spotter of the Day (Clinical Case Spotlight) */
-      '<div class="home-spotter-card">' +
-        '<div class="spotter-header">' +
-          '<div>' +
-            '<span class="spotter-eyebrow">' + icon("sparkle") + ' MICROBIOLOGY SPOTTER OF THE DAY · ' + esc(spotter.badge) + '</span>' +
-            '<h3 class="spotter-title">' + esc(spotter.name) + '</h3>' +
-          '</div>' +
-          '<span class="spotter-organ-badge">' + icon("lab") + ' ' + esc(spotter.organ) + '</span>' +
-        '</div>' +
-
-        '<div class="spotter-gross-box">' +
-          '<h4>' + icon("eye") + ' Cardinal Macroscopic / Cultural Hallmark</h4>' +
-          '<p>' + esc(spotter.gross) + '</p>' +
-        '</div>' +
-
-        ((window.topicImages && window.topicImages[spotter.topicId] && window.topicImages[spotter.topicId][0])
-          ? '<div class="spotter-fig-wrap mt-3">' + renderFigureCard(window.topicImages[spotter.topicId][0], true) + '</div>'
-          : '') +
-
-        '<div id="spotter-details-drawer" class="spotter-details-drawer">' +
-          '<div class="spotter-details-grid">' +
-            '<div class="spotter-detail-item">' +
-              '<h5>' + icon("pulse") + ' Primary Etiology &amp; Pathogenesis</h5>' +
-              '<p>' + esc(spotter.etiology) + '</p>' +
-            '</div>' +
-            '<div class="spotter-detail-item">' +
-              '<h5>' + icon("microscope") + ' Microscopic &amp; Staining Hallmark</h5>' +
-              '<p>' + esc(spotter.micro) + '</p>' +
-            '</div>' +
-            '<div class="spotter-detail-item" style="grid-column: 1 / -1;">' +
-              '<h5>' + icon("target") + ' Practical Exam Viva Distinction &amp; Diagnostic Clue</h5>' +
-              '<p>' + esc(spotter.viva) + '</p>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-
-        '<div class="spotter-actions">' +
-          '<button id="spotter-toggle-btn" class="btn btn--soft btn--sm" onclick="app.toggleSpotterDetails()">' +
-            icon("sparkle") + ' Reveal Diagnostic Hallmarks &amp; Viva Key' +
-          '</button>' +
-          '<a class="btn btn--primary btn--sm" href="#/unit/' + spotter.unitId + '">' +
-            icon("book") + ' Read Unit Details →' +
-          '</a>' +
-          '<a class="btn btn--subtle btn--sm push" href="#/quiz/unit/' + spotter.unitId + '">' +
-            icon("quiz") + ' Practice This Unit' +
-          '</a>' +
-        '</div>' +
-      '</div>' +
-
-      /* 5. Core Learning Domains Grid */
-      '<h2 class="mt-10">Explore Microbiology Domains</h2>' +
-      '<p class="muted mt-1">Structured comprehensive curriculum following VCI MSVE 2016 guidelines.</p>' +
-      '<div class="home-domains-grid">' +
-        homeDomainCard("theory", "Theory Curriculum", "Five units · 106 topics", "General & systematic bacteriology, veterinary mycology, biotechnology, immunology, and veterinary virology.", readPct, readCount + " / " + allTopics + " read", "#/theory", "ico--blue") +
-        homeDomainCard("practical", "Practical Diagnostics", "Five units · 55 practical labs", "Staining techniques, bacterial culture, biochemical tests, serology and diagnostic virology.", null, "5 Practical Units", "#/practical", "ico--teal") +
-        homeDomainCard("quiz", "Diagnostic Quiz Studio", totalQ + " questions ready", "Unit-wise, paper-wise, grand mock test, timed exam mode and smart review.", accuracy, (q.attempts.length ? accuracy + "% accuracy" : "Untested"), "#/quiz", "ico--amber") +
-        homeDomainCard("qa", "Written Exam Studio", totalQa + " written model answers", "Short notes, long answers and differentiate-between tables for university exams.", null, totalQa + " Solved Q&A", "#/qa", "ico--purple") +
-        homeDomainCard("why", "WHY Mechanisms", totalWhy + " comparative explanations", "Comparative species pathophysiology. Why lesions look the way they do.", null, totalWhy + " Mechanisms", "#/why", "ico--purple") +
-        homeDomainCard("dashboard", "Clinical Dashboard", "Analytics & SRS pipeline", "Microbiology mastery gauge, 84-day heatmap, weak spots and Leitner memory queue.", Math.round(masteryXp / 10), masteryXp + " / 1000 XP", "#/dashboard", "ico--blue") +
-      '</div>' +
-
-      /* 6. Dual VCI Board Examination Structure */
-      '<h2 class="mt-12">VCI Annual Board Examination Structure</h2>' +
-      '<p class="muted mt-2">The Veterinary Council of India examination divides the five theory units across two papers (50 Marks Theory + 50 Marks Practical each).</p>' +
-      '<div class="home-exam-grid">' +
-        homePaperCard("Paper I", "Bacteriology, Mycology &amp; Biotech", [1, 2, 3], p1Read, p1Topics, p1Pct, "paper-1", "paper-badge--p1", "fill--blue") +
-        homePaperCard("Paper II", "Immunology, Serology &amp; Virology", [4, 5], p2Read, p2Topics, p2Pct, "paper-2", "paper-badge--p2", "fill--purple") +
-      '</div>' +
-
-      /* 7. Interactive WHY & Glossary Split */
-      '<div class="home-intel-grid">' +
-        '<div class="home-intel-card">' +
-          '<div id="home-why-content">' +
-            _renderWhyInner(dailyWhy) +
-          '</div>' +
-        '</div>' +
-        '<div class="home-intel-card">' +
-          '<div id="home-glossary-content">' +
-            _renderGlossaryInner(dailyTermKey, dailyTermDef) +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-
-      /* 8. Platform Developer Credits & Quick Tools */
-      '<div class="footer-credits-wrap">' +
-        '<div class="footer-credits">' +
-          '<div class="credit-col">' +
-            '<div class="credit-heading">' +
-              icon("me") + ' PLATFORM DEVELOPER' +
-            '</div>' +
-            '<ul class="credit-list">' +
-              '<li>' +
-                '<b>Mr. Fazal Zama</b>' +
-                '<span class="credit-role">Developer · B.V.Sc &amp; A.H. UG · Roll No. B0-350-2025</span>' +
-                '<a class="credit-contact" href="mailto:vet.fazalzama@gmail.com">' +
-                  icon("share") + ' vet.fazalzama@gmail.com' +
-                '</a>' +
-              '</li>' +
-            '</ul>' +
-          '</div>' +
-        '</div>' +
-
-        '<div class="footer-nav">' +
-          '<div class="footer-nav__head">Browse Veterinary Microbiology</div>' +
-          '<div class="footer-nav__links">' +
-            '<a href="#/theory">Theory Units 1–5</a>' +
-            '<a href="#/practical">Practical Units 1–5</a>' +
-            '<a href="#/qa">Written Exam Q&amp;A</a>' +
-            '<a href="#/quiz">Interactive Quizzes</a>' +
-            '<a href="#/why">WHY Mechanisms</a>' +
-            '<a href="#/dashboard">Progress Dashboard</a>' +
-            '<a href="#/library">My Library</a>' +
-          '</div>' +
-        '</div>' +
-
-        '<div class="footer-tools">' +
-          '<button class="footer-tool-btn" onclick="app.startOnboarding()">' +
-            icon("sparkle") + ' Welcome Tour' +
-          '</button>' +
-          '<button class="footer-tool-btn" onclick="app.openAbout()">' +
-            icon("target") + ' About the Platform' +
-          '</button>' +
-          '<button class="footer-tool-btn" onclick="app.resetCache()" title="Clear cache and reload latest files">' +
-            icon("clock") + ' Reset App Cache' +
-          '</button>' +
+        '<div class="home-play">' +
+          '<section class="home-warmup" aria-labelledby="warmup-title">' +
+            '<h2 id="warmup-title">' + icon("quiz") + ' True or false?</h2>' +
+            '<div class="home-warmup__body" aria-live="polite"></div>' +
+          '</section>' +
+          '<section class="home-discovery" aria-labelledby="discovery-title">' +
+            '<h2 id="discovery-title">' + icon("lightbulb") + ' Follow your curiosity</h2>' +
+            '<p class="home-discovery__prompt" aria-live="polite"></p>' +
+            '<div class="home-play__actions"><a class="btn" href="#/theory">Explore lesson</a>' +
+            '<button type="button" class="btn btn--ghost">' + icon("repeat") + ' Another topic</button></div>' +
+          '</section>' +
         '</div>' +
       '</div>';
-
-    _initLandingCanvas();
+    mountWarmup(view.querySelector(".home-warmup"));
+    mountDiscovery(view.querySelector(".home-discovery"), day, focus.href);
   }
 
   function shorten(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
@@ -1167,63 +603,6 @@ var app = (function () {
         '<span class="stat__value">' + value + '</span>' +
         '<span class="stat__hint">' + hint + '</span>' +
       '</div></div>';
-  }
-
-  function areaCard(sec, title, meta, desc, href) {
-    return '<a class="card card--link areacard" data-section="' + sec + '" href="' + href + '">' +
-      '<div class="areacard__icon">' + icon(sec) + '</div>' +
-      '<div class="card__title mt-4">' + title + '</div>' +
-      '<div class="chip chip--accent mt-2">' + meta + '</div>' +
-      '<p class="card__desc">' + desc + '</p>' +
-      '</a>';
-  }
-
-  function homeDomainCard(sec, title, meta, desc, progressPct, statText, href, icoClass) {
-    return '<a class="home-domain-card" href="' + href + '">' +
-      '<div class="domain-card-head">' +
-        '<div class="domain-card-ico ' + icoClass + '">' + icon(sec) + '</div>' +
-        '<span class="chip chip--accent">' + esc(meta) + '</span>' +
-      '</div>' +
-      '<h3 class="domain-card-title mt-2">' + esc(title) + '</h3>' +
-      '<p class="domain-card-desc">' + esc(desc) + '</p>' +
-      (progressPct !== null
-        ? '<div class="bar mt-2 mb-2"><div class="bar__fill" style="width:' + progressPct + '%"></div></div>'
-        : '') +
-      '<div class="domain-card-foot">' +
-        '<span>' + icon("check") + ' ' + esc(statText) + '</span>' +
-        '<span>Explore →</span>' +
-      '</div>' +
-    '</a>';
-  }
-
-  function homePaperCard(paperName, subtitle, unitNums, readDone, readTotal, pctVal, paperId, badgeClass, fillClass) {
-    var unitsHtml = unitNums.map(function (n) {
-      var u = syllabus.theory[n - 1] || {};
-      return '<li>' + icon("check") + ' Unit ' + n + ' — ' + esc(u.short || u.title || '') + '</li>';
-    }).join("");
-
-    return '<div class="home-paper-card">' +
-      '<div class="paper-card-top">' +
-        '<span class="paper-badge ' + badgeClass + '">' + paperName + '</span>' +
-        '<span class="chip">Weightage 50 Marks</span>' +
-      '</div>' +
-      '<h3 class="paper-card-title">' + subtitle + '</h3>' +
-      '<ul class="paper-card-units">' + unitsHtml + '</ul>' +
-      '<div class="paper-progress-wrap">' +
-        '<div class="paper-progress-labels">' +
-          '<span>Syllabus Coverage</span>' +
-          '<span>' + readDone + ' / ' + readTotal + ' Topics (' + pctVal + '%)</span>' +
-        '</div>' +
-        '<div class="paper-progress-bar">' +
-          '<div class="paper-progress-bar-fill ' + fillClass + '" style="width:' + pctVal + '%"></div>' +
-        '</div>' +
-        '<div class="row">' +
-          '<a class="btn btn--soft btn--sm" href="#/quiz/paper/' + paperId + '">' +
-            icon("quiz") + ' Simulate ' + paperName + ' Exam →' +
-          '</a>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
   }
 
   function paperCard(p) {
@@ -2183,10 +1562,10 @@ var app = (function () {
      ============================================================ */
   var onboardSlides = [
     {
-      kicker: "WELCOME TO THE PLATFORM",
-      title: "Veterinary Microbiology Studio",
-      body: "Built specifically for 2nd-year B.V.Sc &amp; A.H. students. Covers all 5 VCI Theory Units, 5 Practical Units, bacterial pathogens, mycology, biotechnology, immunology, and viral diseases.",
-      icon: "book"
+      kicker: "START HERE",
+      title: "Your study plan",
+      body: "Home suggests one next step based on your study activity. Try the daily spotter to practise explaining a diagnostic clue.",
+      icon: "target"
     },
     {
       kicker: "DUAL STUDY DEPTHS",
@@ -2277,14 +1656,6 @@ var app = (function () {
     if (!modal) return;
     modal._slide = Math.max((modal._slide || 0) - 1, 0);
     renderOnboardSlide();
-  }
-
-  function checkFirstVisitOnboarding() {
-    if (store.isOnboarded()) return;
-    if (location.hash && location.hash !== "#/" && location.hash !== "#") return;
-    setTimeout(function () {
-      startOnboarding();
-    }, 700);
   }
 
   /* ============================================================
@@ -4074,6 +3445,7 @@ var app = (function () {
         '<div class="mt-4 row row--wrap">' +
           '<button class="btn" onclick="app.replayOnboarding()">' + icon("sparkle") + 'Replay Welcome Tour</button>' +
           '<button class="btn" onclick="app.openAbout()">' + icon("target") + 'About Platform & Credits</button>' +
+          '<button class="btn" onclick="app.resetCache()">' + icon("clock") + 'Reset app cache</button>' +
         '</div>' +
       '</div>';
 
@@ -4809,7 +4181,6 @@ var app = (function () {
 
     route();
     setupInstallPrompt();
-    checkFirstVisitOnboarding();
     _scheduleNextSrsNotification();
     document.addEventListener("visibilitychange", function () {
       if (!document.hidden) {
@@ -4843,9 +4214,6 @@ var app = (function () {
     burstConfetti: burstConfetti, popMilestone: popMilestone,
     setNavPosition: setNavPosition, toggleSrsNotifications: toggleSrsNotifications,
     setSrsNotificationTime: setSrsNotificationTime,
-    toggleSpotterDetails: toggleSpotterDetails,
-    shuffleWhyMechanism: shuffleWhyMechanism,
-    shuffleGlossaryTerm: shuffleGlossaryTerm,
     openImageModal: openImageModal,
     closePasteModal: closePasteModal,
     closeImageModal: closeImageModal
