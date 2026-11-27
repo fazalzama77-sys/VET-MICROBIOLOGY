@@ -76,8 +76,9 @@ D:\VET MICROBIOLOGY APPLICATION\
 ├── 1-CLICK-PUSH-TO-GITHUB.bat 🌟 Auto-syncs, stages, commits & pushes to GitHub
 ├── SYNC-TO-REPO.bat           Local offline robocopy mirror into repo/
 ├── index.html                 Single-page app shell. All sections live here.
+├── version.json               Generated SHA-256 release hash for browser update checks
 ├── manifest.json              PWA manifest
-├── service-worker.js          Offline cache (CACHE_VERSION = "vmicro-v1")
+├── service-worker.js          Network-first offline cache, keyed by release hash
 ├── README.md                  Content writing guide
 ├── REPO.md                    GitHub repository guide
 ├── CLAUDE-CONTEXT.md          THIS FILE (AI reads this first)
@@ -101,6 +102,7 @@ D:\VET MICROBIOLOGY APPLICATION\
 ├── js/
 │   ├── store.js               localStorage layer. ALL keys prefixed "vmicro-"
 │   ├── app.js                 Router + shell + section renderers + highlighter + audio
+│   ├── pwa.js                 Release checks, automatic refresh, install and offline UI
 │   ├── quiz.js                Quiz engine (window.quizApp)
 │   ├── dashboard.js           Analytics (window.dashboardApp)
 │   ├── glossary.js            209+ term UG dictionary + tooltip decorator + SpeechSynthesis
@@ -119,6 +121,7 @@ D:\VET MICROBIOLOGY APPLICATION\
 ├── images/                    theory/ practical/ why/ qa/ figures
 └── tools/
     ├── devserver.py           Dev-only preview server that disables browser caching
+    ├── generate-version.py    Generates version.json and versions index.html asset URLs
     ├── start-server.bat       Double-click → http://localhost:5177
     ├── make-data-files.bat    Double-click → scaffolds new topic blocks
     ├── make-data-files.py     Python topic block scaffolding script
@@ -147,7 +150,14 @@ D:\VET MICROBIOLOGY APPLICATION\
 
 1. **Storage Prefix:** Every localStorage key uses `"vmicro-"` and is listed in `store.KEYS`.
 2. **Empty Template Rule:** Empty rows (`q: ""`, `question: ""`, `title: ""`) must always be filtered out when counting questions or topics.
-3. **Vanilla JS Only:** No npm, no frameworks, no build step. Static files running from `file:///` and HTTP servers.
+3. **Vanilla JS Only:** Static files run from `file:///` and HTTP servers with no framework or bundler. The release generator is a separate Python step.
 4. **Desktop Sidebar:** Hideable via `< Hide Sidebar` button, hamburger button, or <kbd>Ctrl</kbd>+<kbd>B</kbd>.
 5. **Mobile Bottom Nav:** Exactly 5 slots (Theory, Practical, Quiz FAB, Q&A, Progress).
 6. **Zero Console Errors:** Always verify with `node --check` after editing data files.
+
+### Website releases and offline updates
+
+- The preview launcher, mirror sync scripts, and one-click GitHub uploader run `tools/generate-version.py`. For a manual GitHub Desktop commit, run `SYNC-TO-REPO.bat` first and include the regenerated `version.json` and `index.html`. Use `python tools/generate-version.py --check` to verify them.
+- The generator hashes the site's HTML, CSS, JS and JSON files plus other files in `data/`. It excludes the `repo/` mirror and generated version values so unchanged inputs produce the same hash. The generated hash goes into `version.json`, the `app-version` meta tag, and local `<script>` and `<link>` URLs in `index.html`. Keep the worker's precache list current when adding a new core asset.
+- `js/pwa.js` checks the site's relative `version.json` on page load, window focus, reconnect and every two minutes. A changed hash shows a small notice, removes outdated app caches, updates the worker and fetches the current page fresh. The page reloads once when the new HTML is available and keeps saved progress, notes and settings in `localStorage`.
+- `service-worker.js` activates immediately and serves same-origin assets from the network first with `cache: 'no-store'`. Cached assets provide the offline fallback. Requests for `version.json` or with `update_check` go straight to the network. All registration URLs work under the GitHub Pages project subpath.

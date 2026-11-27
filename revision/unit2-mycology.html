@@ -1076,7 +1076,17 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
 <script>
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("../service-worker.js").catch(function () {});
+      var workers = navigator.serviceWorker;
+      workers.getRegistration().then(function (registration) {
+        if (registration) return;
+        return fetch("../version.json?t=" + Date.now(), { cache: "no-store" }).then(function (response) {
+          if (response.ok) return response.json();
+        }).then(function (release) {
+          if (release && /^[a-f0-9]{64}$/.test(release.hash)) {
+            return workers.register("../service-worker.js?v=" + release.hash, { updateViaCache: "none" });
+          }
+        });
+      }).catch(function () {});
     });
   }
 </script>

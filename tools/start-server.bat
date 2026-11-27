@@ -10,5 +10,8 @@ echo      http://localhost:5177
 echo.
 echo  Press Ctrl+C in this window to stop the server.
 echo.
+python tools\generate-version.py
+if errorlevel 1 goto :finish
 python -m http.server 5177
+:finish
 pause

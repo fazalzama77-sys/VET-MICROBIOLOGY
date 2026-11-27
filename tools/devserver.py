@@ -11,6 +11,7 @@ The real site on GitHub Pages is unaffected by this file.
 
 import sys
 import os
+import subprocess
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
@@ -28,6 +29,7 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 5177
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    subprocess.run([sys.executable, "tools/generate-version.py"], check=True)
     print("Veterinary Microbiology Studio — dev server")
     print("Open http://localhost:%d  (Ctrl+C to stop)" % port)
     ThreadingHTTPServer(("127.0.0.1", port), NoCacheHandler).serve_forever()

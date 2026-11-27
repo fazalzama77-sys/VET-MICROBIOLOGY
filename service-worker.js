@@ -1,27 +1,17 @@
 /* ============================================================
-   service-worker.js  —  Offline support
+   service-worker.js — Network-first offline support
    Veterinary Microbiology Studio
-   ------------------------------------------------------------
-   Strategy:
-     - App shell (HTML, CSS, JS, data files): cache first, then
-       update in the background. The site opens instantly and
-       works with no signal.
-     - Navigations: try the network, fall back to the cached
-       page, then to index.html, then to the offline page.
-     - Images: cache as they are used, up to a sensible limit.
-     - Google Fonts (revision sheets): cached on first use so the
-       sheets still look right offline.
-
-   IMPORTANT: bump CACHE_VERSION whenever you change any file in
-   PRECACHE, otherwise students keep seeing the old version.
    ============================================================ */
 
-var CACHE_VERSION = "vmicro-v38";
-var SHELL_CACHE = CACHE_VERSION + "-shell";
-var IMG_CACHE = CACHE_VERSION + "-img";
-var FONT_CACHE = CACHE_VERSION + "-font";
+var VERSION = new URL(self.location.href).searchParams.get("v") || "unversioned";
+var CACHE_PREFIX = "vmicro:" + self.registration.scope + ":";
+var RELEASE_PREFIX = CACHE_PREFIX + VERSION + ":";
+var SHELL_CACHE = RELEASE_PREFIX + "shell";
+var IMG_CACHE = RELEASE_PREFIX + "img";
+var FONT_CACHE = RELEASE_PREFIX + "font";
+var IMG_LIMIT = 220;
 
-var IMG_LIMIT = 220;      // most recently used images kept offline
+var VERSIONED_ASSET = /^(?:assets\/|data\/|js\/|manifest\.json$|images\/(?:apple-touch-icon\.png|favicon(?:-\d+\.png|\.ico))$)/;
 
 var PRECACHE = [
   "./",
@@ -73,175 +63,138 @@ var PRECACHE = [
   "images/icon-maskable-192.png",
   "images/icon-maskable-512.png",
   "images/apple-touch-icon.png",
-  "images/favicon.ico"
+  "images/favicon.ico",
+  "images/favicon-16.png",
+  "images/favicon-32.png"
 ];
 
-/* ---------- install: pre-cache the shell ---------- */
-self.addEventListener("install", function (e) {
-  self.skipWaiting();
-  e.waitUntil(
-    caches.open(SHELL_CACHE)
-      .then(function (c) {
-        // addAll fails entirely if one file 404s, so add them one by one.
-        return Promise.all(PRECACHE.map(function (url) {
-          return c.add(new Request(url, { cache: "reload" }))
-                  .catch(function () { /* skip missing file */ });
-        }));
-      })
-  );
-  // Deliberately NOT calling skipWaiting() here. On an update the new
-  // worker waits until the student taps "Refresh" on the toast, so a
-  // quiz in progress is never reloaded out from under them. The very
-  // first install has no old worker to wait for and activates at once.
+/* ---------- install and activate ---------- */
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(caches.open(SHELL_CACHE).then(function (cache) {
+    return Promise.all(PRECACHE.map(function (path) {
+      var url = new URL(path, self.registration.scope);
+      if (VERSION !== "unversioned" && VERSIONED_ASSET.test(path)) url.searchParams.set("v", VERSION);
+      // A missing optional file should not prevent the app from installing.
+      return cache.add(new Request(url, { cache: "no-store" })).catch(function () {});
+    }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 
-/* ---------- activate: drop old versions ---------- */
-self.addEventListener("activate", function (e) {
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) {
-        if (k.indexOf(CACHE_VERSION) !== 0) return caches.delete(k);
-      }));
-    }).then(function () {
-      if (self.registration.navigationPreload) {
-        return self.registration.navigationPreload.enable().catch(function () {});
-      }
-    }).then(function () { return self.clients.claim(); })
-  );
+self.addEventListener("activate", function (event) {
+  event.waitUntil(caches.keys().then(function (names) {
+    return Promise.all(names.filter(function (name) {
+      return (name.startsWith(CACHE_PREFIX) && !name.startsWith(RELEASE_PREFIX)) ||
+        /^vmicro-v\d+-(shell|img|font)$/.test(name);
+    }).map(function (name) { return caches.delete(name); }));
+  }).then(function () {
+    // A previous worker may have enabled preload without the no-store request option.
+    if (self.registration.navigationPreload) {
+      return self.registration.navigationPreload.disable().catch(function () {});
+    }
+  }).then(function () { return self.clients.claim(); }));
 });
 
-/* ---------- let the page trigger an immediate update ---------- */
-self.addEventListener("message", function (e) {
-  if (e.data === "SKIP_WAITING" || (e.data && e.data.type === "SKIP_WAITING")) {
-    self.skipWaiting();
-  }
-});
+/* ---------- cache helpers ---------- */
 
-/* ---------- helpers ---------- */
-function trimCache(name, max) {
-  return caches.open(name).then(function (c) {
-    return c.keys().then(function (keys) {
-      if (keys.length <= max) return;
-      return Promise.all(keys.slice(0, keys.length - max).map(function (k) {
-        return c.delete(k);
-      }));
-    });
+function shellMatch(path) {
+  return caches.match(new URL(path, self.registration.scope), { cacheName: SHELL_CACHE });
+}
+
+function offlinePage(req) {
+  return caches.match(req, { cacheName: SHELL_CACHE }).then(function (hit) {
+    return hit || shellMatch("index.html");
+  }).then(function (hit) {
+    return hit || shellMatch("./");
+  }).then(function (hit) {
+    return hit || shellMatch("offline.html");
+  }).then(function (hit) {
+    return hit || new Response(
+      "<!doctype html><meta charset=utf-8><title>Offline</title>" +
+      '<p style="font:16px system-ui;padding:24px">You are offline and this page has not been saved yet.',
+      { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
+    );
   });
 }
 
-function cacheFirst(req, cacheName) {
-  return caches.open(cacheName).then(function (c) {
-    return c.match(req).then(function (hit) {
+function offlineImage(req) {
+  return caches.match(req, { cacheName: IMG_CACHE }).then(function (hit) {
+    return hit || caches.match(req, { cacheName: SHELL_CACHE });
+  }).then(function (hit) {
+    // An image that has never been cached gets a transparent placeholder.
+    return hit || new Response(
+      Uint8Array.from(atob("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"),
+        function (ch) { return ch.charCodeAt(0); }),
+      { headers: { "Content-Type": "image/gif" } }
+    );
+  });
+}
+
+function networkFirst(event, cacheName, fallback) {
+  var req = event.request;
+  var network = fetch(req, { cache: "no-store" });
+  // Serve the network response immediately and let the cache write finish in the background.
+  event.waitUntil(network.then(function (response) {
+    if (response.status !== 200) return;
+    var copy = response.clone();
+    return caches.open(cacheName).then(function (cache) {
+      return cache.put(req, copy).then(function () {
+        if (cacheName !== IMG_CACHE) return;
+        return cache.keys().then(function (keys) {
+          return Promise.all(keys.slice(0, Math.max(0, keys.length - IMG_LIMIT)).map(function (key) {
+            return cache.delete(key);
+          }));
+        });
+      });
+    });
+  }).catch(function () {}));
+  event.respondWith(network.catch(fallback));
+}
+
+function cacheFont(req) {
+  return caches.open(FONT_CACHE).then(function (cache) {
+    return cache.match(req).then(function (hit) {
       if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && (res.status === 200 || res.type === "opaque")) {
-          c.put(req, res.clone());
+      return fetch(req).then(function (response) {
+        if (response.status === 200 || response.type === "opaque") {
+          cache.put(req, response.clone()).catch(function () {});
         }
-        return res;
+        return response;
       });
     });
   });
 }
 
 /* ---------- fetch ---------- */
-self.addEventListener("fetch", function (e) {
-  var req = e.request;
+
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
   if (req.method !== "GET") return;
 
-  var url;
-  try { url = new URL(req.url); } catch (err) { return; }
-  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+  var url = new URL(req.url);
+  if (!/^https?:$/.test(url.protocol)) return;
 
-  /* ---- Google Fonts used by the revision sheets ---- */
+  if (url.pathname.endsWith("/version.json") || url.searchParams.has("update_check")) {
+    event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
+
+  // Keep the existing offline behavior for the fonts used by revision sheets.
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(
-      cacheFirst(req, FONT_CACHE).catch(function () {
-        return caches.match(req).then(function (hit) {
-          return hit || new Response("", { status: 504, statusText: "Offline" });
-        });
-      })
-    );
+    event.respondWith(cacheFont(req));
     return;
   }
+  if (url.origin !== self.location.origin) return;
 
-  if (url.origin !== location.origin) return;   // never touch other third-party requests
-
-  /* ---- Navigations: network first, then cache, then offline page ---- */
   if (req.mode === "navigate") {
-    e.respondWith(
-      e.preloadResponse
-        .then(function (preload) { return preload || fetch(req); })
-        .then(function (res) {
-          if (res && res.status === 200) {
-            var copy = res.clone();
-            caches.open(SHELL_CACHE).then(function (c) { c.put(req, copy); });
-          }
-          return res;
-        })
-        .catch(function () {
-          // Each caches.match() returns a promise, so these have to be
-          // chained — a plain `a || b` would always pick the first
-          // promise even when it resolves to nothing.
-          return caches.match(req)
-            .then(function (hit) { return hit || caches.match("index.html"); })
-            .then(function (hit) { return hit || caches.match("./"); })
-            .then(function (hit) { return hit || caches.match("offline.html"); })
-            .then(function (hit) {
-              return hit || new Response(
-                "<!doctype html><meta charset=utf-8><title>Offline</title>" +
-                "<p style=\"font:16px system-ui;padding:24px\">You are offline and this page has not been saved yet.",
-                { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
-              );
-            });
-        })
-    );
-    return;
-  }
-
-  /* ---- Images: cache on first use, keep the most recent ones ---- */
-  if (/\.(png|jpg|jpeg|webp|gif|svg|ico|avif)$/i.test(url.pathname)) {
-    e.respondWith(
-      caches.open(IMG_CACHE).then(function (c) {
-        return c.match(req).then(function (hit) {
-          if (hit) return hit;
-          return fetch(req).then(function (res) {
-            if (res && res.status === 200) {
-              c.put(req, res.clone()).then(function () {
-                trimCache(IMG_CACHE, IMG_LIMIT);
-              });
-            }
-            return res;
-          }).catch(function () {
-            // Offline and never cached: a transparent pixel keeps the
-            // layout intact instead of showing a broken-image icon.
-            return new Response(
-              Uint8Array.from(atob(
-                "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-              ), function (ch) { return ch.charCodeAt(0); }),
-              { headers: { "Content-Type": "image/gif" } }
-            );
-          });
-        });
-      })
-    );
-    return;
-  }
-
-  /* ---- Everything else: cache first, refresh in background ---- */
-  e.respondWith(
-    caches.match(req).then(function (hit) {
-      var network = fetch(req).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(SHELL_CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
-        // Offline and not cached: fall back to the app shell so
-        // hash routes still resolve.
-        return hit || caches.match("index.html");
+    networkFirst(event, SHELL_CACHE, function () { return offlinePage(req); });
+  } else if (/\.(png|jpg|jpeg|webp|gif|svg|ico|avif)$/i.test(url.pathname)) {
+    networkFirst(event, IMG_CACHE, function () { return offlineImage(req); });
+  } else {
+    networkFirst(event, SHELL_CACHE, function () {
+      return caches.match(req, { cacheName: SHELL_CACHE }).then(function (hit) {
+        return hit || Response.error();
       });
-      return hit || network;
-    })
-  );
+    });
+  }
 });

@@ -9,9 +9,7 @@
                          installable; on iPhone/iPad it shows the
                          manual "Add to Home Screen" steps instead,
                          because Safari fires no install event.
-     2. Update toast   — appears when a new service worker is
-                         waiting, so students are never stuck on a
-                         stale copy of the notes.
+     2. Update toast   — appears while a new release is loading.
      3. Offline chip   — a quiet marker that the connection has
                          dropped. Everything still works.
 
@@ -149,7 +147,7 @@
     deferredPrompt = null;
     remember();
     if (card) hideCard();
-    toast("Installed. Open it from your home screen any time.", null);
+    toast("Installed. Open it from your home screen any time.");
   });
 
   // iPhone / iPad: no install event exists, so offer the manual steps.
@@ -161,18 +159,10 @@
 
   /* ---------- 2. toast (used for updates and confirmations) ---------- */
 
-  function toast(message, actionLabel, onAction) {
+  function toast(message, persistent) {
     var t = el("div", "pwa-toast");
+    t.setAttribute("role", "status");
     t.appendChild(el("span", "pwa-toast__text", null)).textContent = message;
-
-    if (actionLabel) {
-      var b = el("button", "pwa-btn pwa-btn--tiny", actionLabel);
-      b.addEventListener("click", function () {
-        close();
-        if (onAction) onAction();
-      });
-      t.appendChild(b);
-    }
 
     var x = el("button", "pwa-toast__close", "&times;");
     x.setAttribute("aria-label", "Dismiss");
@@ -182,7 +172,7 @@
     document.body.appendChild(t);
     openSoon(t);
 
-    var timer = actionLabel ? 0 : setTimeout(close, 5000);
+    var timer = persistent ? 0 : setTimeout(close, 5000);
 
     function close() {
       if (timer) clearTimeout(timer);
@@ -228,43 +218,122 @@
 
   /* ---------- service worker registration and updates ---------- */
 
-  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("service-worker.js").then(function (reg) {
+  var meta = document.querySelector('meta[name="app-version"]');
+  var loadedVersion = meta && meta.content;
+  if (!/^https?:$/.test(location.protocol) || !/^[a-f0-9]{64}$/.test(loadedVersion)) return;
 
-        function offerUpdate(worker) {
-          toast("A newer version of the notes is ready.", "Refresh", function () {
-            worker.postMessage("SKIP_WAITING");
-          });
-        }
+  var serviceWorkers = navigator.serviceWorker;
+  var latestVersion = loadedVersion;
+  var pendingCheck = null;
+  var updating = false;
+  var reloading = false;
 
-        // A new worker was already waiting when the page opened.
-        if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+  function reloadOnce() {
+    if (reloading) return;
+    reloading = true;
+    window.location.reload();
+  }
 
-        reg.addEventListener("updatefound", function () {
-          var sw = reg.installing;
-          if (!sw) return;
-          sw.addEventListener("statechange", function () {
-            // "installed" with an existing controller means: this is an update,
-            // not the very first install.
-            if (sw.state === "installed" && navigator.serviceWorker.controller) {
-              offerUpdate(sw);
-            }
-          });
-        });
+  function registerWorker(version) {
+    return serviceWorkers.register("./service-worker.js?v=" + version, { updateViaCache: "none" });
+  }
 
-        // Check for new material when the app is brought back to the front.
-        document.addEventListener("visibilitychange", function () {
-          if (!document.hidden) reg.update().catch(function () {});
-        });
-      }).catch(function () { /* offline support simply unavailable */ });
-
-      var reloading = false;
-      navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (reloading) return;
-        reloading = true;
-        location.reload();
-      });
+  function clearOldCaches(version) {
+    if (!("caches" in window)) return Promise.resolve();
+    var prefix = "vmicro:" + new URL("./", window.location.href).href + ":";
+    // Another tab may already have prepared the incoming release's offline files.
+    var incoming = prefix + version + ":";
+    return caches.keys().then(function (names) {
+      return Promise.all(names.filter(function (name) {
+        return (name.startsWith(prefix) && !name.startsWith(incoming)) || /^vmicro-v\d+-(shell|img|font)$/.test(name);
+      }).map(function (name) { return caches.delete(name); }));
     });
   }
+
+  function waitForActivation(registration) {
+    var worker = registration.installing || registration.waiting || registration.active;
+    if (!worker || worker.state === "activated" || worker.state === "redundant") return Promise.resolve();
+    return new Promise(function (resolve) {
+      var timer = setTimeout(finish, 20000);
+      worker.addEventListener("statechange", onStateChange);
+
+      function onStateChange() {
+        if (worker.state === "activated" || worker.state === "redundant") finish();
+      }
+
+      function finish() {
+        clearTimeout(timer);
+        worker.removeEventListener("statechange", onStateChange);
+        resolve();
+      }
+    });
+  }
+
+  function fetchReleasePage(version) {
+    return fetch(window.location.href, { cache: "no-store" }).then(function (response) {
+      if (response.ok) return response.text();
+    }).then(function (html) {
+      if (!html) return false;
+      var nextPage = new DOMParser().parseFromString(html, "text/html");
+      var nextMeta = nextPage.querySelector('meta[name="app-version"]');
+      return nextMeta && nextMeta.content === version;
+    });
+  }
+
+  function applyUpdate(version) {
+    updating = true;
+    var closeNotice = toast("Updating Vet Micro…", true);
+    var noticeTime = new Promise(function (resolve) { setTimeout(resolve, 350); });
+
+    // Keep the working offline cache if version.json arrives before the new HTML.
+    return fetchReleasePage(version).then(function (ready) {
+      if (!ready) return;
+      return clearOldCaches(version).catch(function () {}).then(function () {
+        if (!serviceWorkers) return;
+        // update() checks the registered URL. Use the incoming URL for content-only releases.
+        return registerWorker(version).then(function (registration) {
+          return Promise.all([registration.update().catch(function () {}), waitForActivation(registration)]);
+        }).catch(function () {});
+      }).then(function () {
+        return fetchReleasePage(version);
+      }).then(function (confirmed) {
+        if (confirmed) return noticeTime.then(reloadOnce);
+      });
+    }).finally(function () {
+      if (!reloading) closeNotice();
+      updating = false;
+    });
+  }
+
+  function checkVersion() {
+    if (pendingCheck) return pendingCheck;
+    if (reloading || navigator.onLine === false) return Promise.resolve();
+    pendingCheck = fetch("./version.json?t=" + Date.now(), { cache: "no-store" }).then(function (response) {
+      if (response.ok) return response.json();
+    }).then(function (release) {
+      if (!release || typeof release.hash !== "string" || !/^[a-f0-9]{64}$/.test(release.hash)) return;
+      latestVersion = release.hash;
+      if (!reloading && latestVersion !== loadedVersion) return applyUpdate(latestVersion);
+    }).catch(function () {
+      // Retry on the next poll if the network or deployment is unavailable.
+    }).finally(function () { pendingCheck = null; });
+    return pendingCheck;
+  }
+
+  if (serviceWorkers) {
+    serviceWorkers.addEventListener("controllerchange", function () {
+      if (!updating) reloadOnce();
+    });
+  }
+
+  window.addEventListener("load", function () {
+    checkVersion().then(function () {
+      if (serviceWorkers && !reloading && latestVersion === loadedVersion) {
+        return registerWorker(loadedVersion).catch(function () {});
+      }
+    });
+  });
+  window.addEventListener("focus", checkVersion);
+  window.addEventListener("online", checkVersion);
+  setInterval(checkVersion, 2 * 60 * 1000);
 })();

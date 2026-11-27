@@ -113,8 +113,6 @@
 }
 .pwa-btn--ghost:hover { background: var(--surface-hover); color: var(--text); }
 
-.pwa-btn--tiny { padding: 6px 13px; font-size: .8rem; }
-
 /* ---------------- update toast ---------------- */
 
 .pwa-toast {
@@ -144,9 +142,6 @@
 .pwa-toast.is-open { opacity: 1; transform: none; }
 
 .pwa-toast__text { flex: 1; min-width: 0; font-size: .85rem; line-height: 1.4; }
-
-.pwa-toast .pwa-btn { flex: none; background: var(--ivri-blue); }
-.pwa-toast .pwa-btn:hover { background: var(--ivri-blue-light); color: var(--ivri-blue-dark); }
 
 .pwa-toast__close {
   flex: none;

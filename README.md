@@ -1,6 +1,6 @@
 # Veterinary Microbiology Studio
 
-A modern, fast, offline-first curriculum companion for **B.V.Sc & A.H. second-year Veterinary Microbiology**, following the official VCI syllabus (Credit hours 3+2=5). Built in pure vanilla JavaScript, HTML, and CSS — zero build steps, zero npm dependencies, zero complex toolchains.
+A modern curriculum companion with offline access for **B.V.Sc & A.H. second-year Veterinary Microbiology**, following the official VCI syllabus (Credit hours 3+2=5). Built with vanilla JavaScript, HTML, and CSS. A Python script generates the release version.
 
 ---
 
@@ -25,8 +25,9 @@ Double-click **`index.html`** in File Explorer. Every route, lesson reader, quiz
 D:\VET MICROBIOLOGY APPLICATION\
 │
 ├── index.html                 Single-page application shell.
+├── version.json               Generated SHA-256 release version.
 ├── manifest.json              PWA manifest (installable, standalone, theme-color #1565c0).
-├── service-worker.js          Offline caching (CACHE_VERSION = "vmicro-v7").
+├── service-worker.js          Network-first requests with an offline cache.
 ├── offline.html               Shown if a never-visited page is opened with no signal.
 ├── 1-CLICK-PUSH-TO-GITHUB.bat Double-click → syncs repo, stages, commits, and pushes to GitHub!
 ├── SYNC-TO-REPO.bat           Double-click → mirrors all files into repo/ sequentially.
@@ -75,6 +76,7 @@ D:\VET MICROBIOLOGY APPLICATION\
 │
 ├── images/                    theory/ practical/ why/ qa/ figures
 └── tools/
+    ├── generate-version.py    Generates release metadata and updates asset URLs.
     ├── start-server.bat       Launches local Python server at localhost:5177
     ├── make-data-files.bat    Regenerates data blocks for newly added topics
     ├── make-data-files.py     Python topic block scaffolding script
@@ -134,13 +136,14 @@ bars, and no signal required.
 
 ### Keeping it up to date
 
-The app checks for new material each time it is brought to the front. When a
-newer version is found, a small bar offers **Refresh** — a quiz in progress is
-never interrupted; the update waits until the student taps it.
+The app checks for new material on load, when you return to the window, when
+the connection comes back, and every two minutes. When a release is ready, a
+small notice appears and the app refreshes automatically. Saved progress,
+notes, and settings stay on the device.
 
-> **For the author:** after changing any file listed in `PRECACHE` inside
-> `service-worker.js`, bump `CACHE_VERSION` (e.g. `vmicro-v7` → `vmicro-v8`).
-> Students keep seeing the old copy until that number changes.
+The one-click uploader generates `version.json` and refreshes the asset URLs
+in `index.html`. For a GitHub Desktop commit, run `SYNC-TO-REPO.bat` first and
+include both generated files in the commit.
 
 ---
 

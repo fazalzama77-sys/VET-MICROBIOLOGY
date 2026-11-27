@@ -53,42 +53,48 @@ if %ERRORLEVEL% NEQ 0 (
     git config user.email "fazalzama77@gmail.com"
 )
 
-:: Step 1: Synchronize offline repo folder
-echo [1/3] Synchronizing 'repo' folder...
-robocopy "%SRC%" "%DEST%" /MIR /XD .git .claude repo /XF SYNC-TO-REPO.bat 1-CLICK-PUSH-TO-GITHUB.bat *.tmp *.bak *.log >nul
+:: Update the source files before generating release metadata.
+echo [1/4] Syncing with GitHub...
+git pull --rebase --autostash origin main
+if errorlevel 1 goto :failed
 
-:: Step 2: Stage and commit local changes
-echo [2/3] Checking for modified files...
+echo [2/4] Generating the release version and synchronizing 'repo' folder...
+python "%ROOT%\tools\generate-version.py"
+if errorlevel 1 goto :failed
+robocopy "%SRC%" "%DEST%" /MIR /XD .git .claude repo /XF SYNC-TO-REPO.bat 1-CLICK-PUSH-TO-GITHUB.bat *.tmp *.bak *.log >nul
+if errorlevel 8 goto :failed
+
+echo [3/4] Checking for modified files...
 git add -A
+if errorlevel 1 goto :failed
 
 git diff --cached --quiet
+if errorlevel 2 goto :failed
 if %ERRORLEVEL% EQU 0 (
     echo No local changes to commit. Proceeding to sync with remote...
 ) else (
     echo Saving updates to local Git...
     git commit -m "Update Microbiology Studio content (%date% %time%)"
+    if errorlevel 1 goto :failed
 )
 
-:: Step 3: Upload to GitHub
-echo [3/3] Uploading to GitHub...
-git pull --rebase --autostash origin main >nul 2>&1
+echo [4/4] Uploading to GitHub...
 git push -u origin main
+if errorlevel 1 goto :failed
 
-if %ERRORLEVEL% EQU 0 (
-    color 0A
-    echo.
-    echo ============================================================
-    echo   [SUCCESS] ALL CHANGES UPLOADED TO GITHUB!
-    echo   Repository: %REPO_URL%
-    echo   Your website will update automatically in 1-2 minutes.
-    echo ============================================================
-) else (
-    color 0C
-    echo.
-    echo ============================================================
-    echo   [NOTICE] Upload encountered an issue. Check internet or Git.
-    echo ============================================================
-)
+color 0A
+echo.
+echo ============================================================
+echo   [SUCCESS] ALL CHANGES UPLOADED TO GITHUB!
+echo   Repository: %REPO_URL%
+echo   Your website will update automatically in 1-2 minutes.
+echo ============================================================
+goto :finish
+
+:failed
+color 0C
+echo.
+echo [ERROR] The update stopped. Review the error shown above.
 
 :finish
 echo.

@@ -14,6 +14,9 @@ if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
 set "SRC=%ROOT%"
 set "DEST=%ROOT%\repo"
 
+python "%ROOT%\tools\generate-version.py"
+if errorlevel 1 goto :error
+
 robocopy "%SRC%" "%DEST%" /MIR /XD .git .claude repo /XF SYNC-TO-REPO.bat 1-CLICK-PUSH-TO-GITHUB.bat *.tmp *.bak *.log >nul
 
 if %ERRORLEVEL% GEQ 8 goto :error
@@ -29,7 +32,7 @@ goto :end
 
 :error
 color 0C
-echo [ERROR] An error occurred during synchronization.
+echo [ERROR] Sync stopped. Review the error shown above.
 
 :end
 echo.
