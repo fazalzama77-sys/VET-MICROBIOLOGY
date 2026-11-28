@@ -23,7 +23,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Peptidoglycan (murein), a meshwork of alternating NAM and NAG linked by beta-1,4 glycosidic bonds and cross-linked by peptide bridges, provides osmotic protection and mechanical shape.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -37,7 +37,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Lysozyme (muramidase), present in tears, saliva, and egg white, hydrolyzes the beta-1,4 glycosidic linkages between NAM and NAG residues.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -51,7 +51,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Gram's iodine acts as a chemical mordant that binds with crystal violet inside the cell wall to form large, insoluble CV-I precipitates.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -65,7 +65,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Teichoic acids and lipoteichoic acids are polyol phosphate polymers anchored to peptidoglycan or the plasma membrane exclusively in Gram-positive bacteria.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -79,7 +79,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Mycolic acids are long-chain beta-hydroxy fatty acids (up to C60–C90) forming a waxy, hydrophobic lipid barrier that resists acid-alcohol decolorization.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -93,7 +93,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Dipicolinic acid (DPA) comprises 5–15% of spore dry weight, chelating calcium ions to dehydrate the core and stabilize bacterial DNA against thermal denaturation.",
-        "topicId": "u1-t04",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -107,7 +107,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In the Schaeffer-Fulton method, malachite green is driven into the impermeable spore coat using steam heat, followed by safranin counterstaining for vegetative cells.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -121,7 +121,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Monotrichous refers to a single polar flagellum (e.g., Pseudomonas aeruginosa or Vibrio cholerae).",
-        "topicId": "u1-t03",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -135,7 +135,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Bacterial flagella consist of helical filaments composed of the protein flagellin, which forms the basis of H-antigen serotyping in enterobacteria.",
-        "topicId": "u1-t03",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -149,7 +149,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Bacillus anthracis is unique in possessing a non-immunogenic poly-D-glutamic acid capsule encoded on the pXO2 plasmid.",
-        "topicId": "u1-t04",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -163,7 +163,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In the M'Fadyean reaction, polychrome methylene blue stains B. anthracis bacilli blue, surrounded by a distinct purplish-pink disintegrated capsular halo.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -177,7 +177,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Albert's stain (using toluidine blue and malachite green) stains metachromatic volutin (polyphosphate) granules bluish-black against light green cytoplasm in Corynebacterium.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -191,7 +191,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Type IV pili undergo ATP-dependent extension and retraction to propel bacteria via twitching motility (seen in Dichelobacter nodosus and Pseudomonas).",
-        "topicId": "u1-t03",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 3
       },
@@ -205,7 +205,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Mycoplasma (class Mollicutes) lack genes for peptidoglycan synthesis; their cell membranes incorporate exogenous sterols (cholesterol) from host fluids.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -219,7 +219,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Standard ZN staining uses acid-alcohol (3% concentrated HCl in 95% ethanol), which readily decolorizes non-acid-fast bacteria while mycobacteria retain carbol fuchsin.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -233,7 +233,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pleomorphism describes bacteria lacking rigid wall architecture (e.g., Mycoplasma and L-forms) exhibiting variable coccoid, filamentous, and pear shapes.",
-        "topicId": "u1-t01",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -247,7 +247,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Dark-field microscopy utilizes a central light stop so only light diffracted by the thin spirochetes enters the objective, rendering them brilliant silver against a dark field.",
-        "topicId": "u1-t05",
+        "topicId": "u1-t03",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -261,7 +261,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In spirochetes (Leptospira, Borrelia, Treponema), endoflagella reside entirely within the periplasmic space, wrapping around the protoplasmic cylinder.",
-        "topicId": "u1-t03",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 3
       },
@@ -275,7 +275,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "During the logarithmic (exponential) phase, bacteria synthesize cellular components at maximum velocity, doubling geometrically with constant generation time.",
-        "topicId": "u1-t08",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -289,7 +289,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Transformation, first demonstrated by Frederick Griffith (1928) using Streptococcus pneumoniae, requires physiological competence to transport exogenous naked DNA into the cell.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -303,12 +303,12 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Transduction occurs when a bacteriophage accidentally packages bacterial host DNA instead of viral DNA and injects it into a recipient bacterium.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 1
       },
       {
-        "q": "Methicillin-resistant Staphylococcus aureus (MRSA) confers resistance to all beta-lactam antibiotics via acquisition of the mecA gene, which encodes which altered penicillin-binding protein?",
+        "q": "Methicillin-resistant Staphylococcus aureus (MRSA) confers resistance to virtually all beta-lactam antibiotics via acquisition of the mecA gene, which encodes which altered penicillin-binding protein?",
         "o": [
           "PBP2a (PBP2')",
           "PBP1a transglycosylase/transpeptidase",
@@ -316,7 +316,7 @@ var quizBank = {
           "PBP4 carboxypeptidase/endopeptidase"
         ],
         "a": 0,
-        "e": "The mecA gene (located on Staphylococcal Cassette Chromosome SCCmec) encodes PBP2a, which has extremely low binding affinity for all beta-lactams.",
+        "e": "The mecA gene (located on Staphylococcal Cassette Chromosome SCCmec) encodes PBP2a, which has extremely low binding affinity for virtually all standard beta-lactams (except 5th-gen anti-MRSA cephalosporins).",
         "topicId": "u1-t12",
         "subSection": "u1-s2",
         "diff": 2
@@ -359,7 +359,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Microaerophiles (e.g., Campylobacter fetus, Helicobacter) thrive at lower oxygen tensions (3–5% O2) and are inhibited by atmospheric 21% O2.",
-        "topicId": "u1-t07",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -373,7 +373,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "A chemostat controls bacterial growth rate by limiting a single nutrient in continuous fresh feed, balancing growth rate with dilution rate.",
-        "topicId": "u1-t08",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 2
       },
@@ -415,7 +415,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "An Hfr strain arises when an F plasmid integrates into the main circular bacterial chromosome via homologous recombination at IS elements.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 2
       },
@@ -424,7 +424,7 @@ var quizBank = {
         "o": [
           "Minimum Inhibitory Concentration (MIC)",
           "Minimum Bactericidal Concentration (MBC)",
-          "Clinical breakpoint breakpoint diameter",
+          "Clinical breakpoint zone diameter",
           "Maximum tolerated therapeutic drug index"
         ],
         "a": 0,
@@ -457,7 +457,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "R plasmids (resistance factors) typically possess an RTF (resistance transfer factor) region for conjugative transfer and an r-determinant bearing multiple drug resistance genes.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -485,7 +485,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Psychrotrophs can replicate at refrigerator temperatures (0–7°C), allowing Listeria monocytogenes and Yersinia enterocolitica to multiply in chilled foods and cold enrichment media.",
-        "topicId": "u1-t07",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 2
       },
@@ -499,7 +499,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Generalized transduction occurs during lytic phage cycles when random fragments of host chromosome are packaged; specialized transduction transfers only adjacent flanking genes upon prophage excision.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 3
       },
@@ -569,7 +569,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "B. anthracis bacilli sporulate upon exposure to atmospheric oxygen; opening the carcass contaminates the soil with spores that survive for decades.",
-        "topicId": "u1-t15",
+        "topicId": "u1-t17",
         "subSection": "u1-s3",
         "diff": 1
       },
@@ -583,7 +583,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Anthrax toxin has three components: PA binds host receptors and translocates EF (calmodulin-dependent adenylate cyclase causing edema) and LF (cleaves MAPK kinases causing necrosis).",
-        "topicId": "u1-t15",
+        "topicId": "u1-t17",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -597,7 +597,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Low levels of penicillin inhibit cell wall synthesis in B. anthracis, causing young bacilli to round up into chains resembling a string of pearls.",
-        "topicId": "u1-t15",
+        "topicId": "u1-t17",
         "subSection": "u1-s3",
         "diff": 3
       },
@@ -611,7 +611,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Clostridium chauvoei spores germinate in bruised, anoxic skeletal muscle, producing necrotizing toxins that cause emphysematous, crepitant myonecrosis with a rancid butyric odor.",
-        "topicId": "u1-t16",
+        "topicId": "u1-t19",
         "subSection": "u1-s3",
         "diff": 1
       },
@@ -625,7 +625,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Tetanospasmin cleaves VAMP/synaptobrevin in inhibitory Renshaw interneurons, abolishing glycine and GABA release and resulting in spastic paralysis and tetanus.",
-        "topicId": "u1-t16",
+        "topicId": "u1-t19",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -639,7 +639,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Botulinum toxin blocks presynaptic acetylcholine release at the motor endplate, resulting in generalized lower motor neuron flaccid paralysis (limberneck in birds, shaker foal syndrome).",
-        "topicId": "u1-t16",
+        "topicId": "u1-t19",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -653,7 +653,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Type D C. perfringens proliferates upon grain overeating; its epsilon protoxin is cleaved by trypsin into a potent vascular toxin that causes rapid post-mortem kidney autolysis.",
-        "topicId": "u1-t16",
+        "topicId": "u1-t19",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -667,7 +667,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In the Nagler reaction, opalescence (lecithinase) around C. perfringens on egg yolk agar is selectively inhibited on the half of the plate spread with alpha-antitoxin.",
-        "topicId": "u1-t16",
+        "topicId": "u1-t19",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -681,7 +681,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Corynebacterium pseudotuberculosis produces phospholipase D and a waxy lipid coat, establishing chronic granulomatous abscesses with concentric laminated 'onion-ring' rings.",
-        "topicId": "u1-t17",
+        "topicId": "u1-t15",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -695,7 +695,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Rhodococcus equi is an obligate aerobe, partially acid-fast coccobacillus that produces distinctive salmon-pink/coral colonies and causes pyogranulomatous pneumonia in young foals.",
-        "topicId": "u1-t17",
+        "topicId": "u1-t15",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -709,7 +709,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "L. monocytogenes expresses 1–4 peritrichous flagella at 20–25°C (exhibiting tumbling motility and sub-surface umbrella growth), but flagella synthesis is downregulated at 37°C.",
-        "topicId": "u1-t17",
+        "topicId": "u1-t16",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -723,7 +723,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Erysipelothrix rhusiopathiae causes cutaneous vasculitis and thrombosis, producing pathognomonic raised, red-purple rhomboid or 'diamond-skin' lesions in pigs.",
-        "topicId": "u1-t17",
+        "topicId": "u1-t16",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -779,7 +779,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "F5 (formerly K99) pilus antigen mediates adherence of ETEC to specific glycoprotein receptors on the microvilli of small intestinal enterocytes in neonatal calves.",
-        "topicId": "u1-t19",
+        "topicId": "u1-t21",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -793,7 +793,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "MacConkey agar uses neutral red as a pH indicator; lactose fermentation produces acid, causing neutral red to turn deep pink/red.",
-        "topicId": "u1-t19",
+        "topicId": "u1-t21",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -807,7 +807,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Rapid vigorous fermentation of lactose by E. coli precipitates the eosin-methylene blue dye complex, producing an unmistakable iridescent green metallic sheen.",
-        "topicId": "u1-t19",
+        "topicId": "u1-t21",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -821,7 +821,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Salmonella Gallinarum is non-motile and causes Fowl Typhoid in adult poultry, marked by greenish-bronze enlarged livers and focal necrotic hepatitis.",
-        "topicId": "u1-t20",
+        "topicId": "u1-t22",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -835,7 +835,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The Kauffmann-White scheme categorizes >2,500 Salmonella serovars based on lipopolysaccharide somatic O antigens and biphasic flagellar protein H antigens.",
-        "topicId": "u1-t20",
+        "topicId": "u1-t22",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -848,8 +848,8 @@ var quizBank = {
           "-+-+ (Indole -, Methyl Red +, Voges-Proskauer -, Citrate +)"
         ],
         "a": 0,
-        "e": "E. coli produces indole from tryptophan (++), ferments mixed acids (MR +), does not form acetoin (VP -), and cannot use citrate as sole carbon source (Citrate -).",
-        "topicId": "u1-t19",
+        "e": "E. coli produces indole from tryptophan (+), ferments mixed acids (MR +), does not form acetoin (VP -), and cannot use citrate as sole carbon source (Citrate -).",
+        "topicId": "u1-t21",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -877,7 +877,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pasteurella multocida shows dense accumulation of dye at both poles with a clear unstained center, producing a 'safety-pin' appearance in peripheral blood smears.",
-        "topicId": "u1-t22",
+        "topicId": "u1-t24",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -891,7 +891,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Carter's Type B (specifically B:2) causes Asian hemorrhagic septicemia in cattle and buffaloes; Type E causes African HS; Type A causes fowl cholera.",
-        "topicId": "u1-t22",
+        "topicId": "u1-t24",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -905,7 +905,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Mannheimia haemolytica (serotype A1) expresses a potent repeats-in-toxin (RTX) leukotoxin that specifically lyses bovine alveolar macrophages and neutrophils in shipping fever.",
-        "topicId": "u1-t22",
+        "topicId": "u1-t24",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -919,7 +919,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Erythritol, a four-carbon polyol synthesized in high concentrations in ungulate placenta and chorionic trophoblasts, preferentially stimulates the growth of Brucella.",
-        "topicId": "u1-t23",
+        "topicId": "u1-t26",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -933,7 +933,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In the Milk Ring Test, hematoxylin-stained Brucella antigen binds to fat-associated secretory IgA antibodies; agglutinated complexes rise with cream globules to form a blue top ring.",
-        "topicId": "u1-t23",
+        "topicId": "u1-t26",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -947,7 +947,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Brucella melitensis is the most pathogenic and zoonotic Brucella species; unpasteurized goat milk or cheese is a major vehicle of transmission.",
-        "topicId": "u1-t23",
+        "topicId": "u1-t26",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -961,7 +961,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Campylobacter fetus subsp. venerealis colonizes the preputial crypts of bulls and produces subacute endometritis and early embryonic mortality in cows.",
-        "topicId": "u1-t24",
+        "topicId": "u1-t27",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -975,7 +975,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Moraxella bovis uses type IV fimbriae to adhere to corneal epithelial cells, producing an RTX corneal hemolysin that ulcerates the cornea and causes blindness.",
-        "topicId": "u1-t25",
+        "topicId": "u1-t28",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -989,7 +989,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The intradermo-palpebral mallein test involves injecting mallein into the lower eyelid; positive cases exhibit marked palpebral edema and purulent conjunctival discharge at 48 hours.",
-        "topicId": "u1-t26",
+        "topicId": "u1-t23",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -1003,7 +1003,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The Strauss reaction is severe purulent inflammation of the tunica vaginalis and testicles in male guinea pigs within 3–4 days after IP inoculation with B. mallei.",
-        "topicId": "u1-t26",
+        "topicId": "u1-t23",
         "subSection": "u1-s4",
         "diff": 3
       },
@@ -1017,7 +1017,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pyocyanin is a blue-green chloroform-soluble phenazine toxin produced by P. aeruginosa that generates reactive oxygen species and damages host cilia.",
-        "topicId": "u1-t27",
+        "topicId": "u1-t23",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -1031,7 +1031,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Fusobacterium necrophorum produces leukotoxin and endotoxin, causing necrotic lesions in mucous membranes (calf diphtheria) and metastatic liver abscesses secondary to rumenitis.",
-        "topicId": "u1-t28",
+        "topicId": "u1-t29",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1045,7 +1045,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Virulent D. nodosus produces heat-stable acidic elastase and extracellular proteases that digest hoof horn keratin and soft tissue, underrunning the hoof sole.",
-        "topicId": "u1-t28",
+        "topicId": "u1-t29",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1059,21 +1059,21 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Leptospira measures 0.1 x 6–20 um with tight regular coils and hooked terminal ends resembling a question mark or umbrella handle.",
-        "topicId": "u1-t29",
+        "topicId": "u1-t30",
         "subSection": "u1-s5",
         "diff": 1
       },
       {
-        "q": "What specialized liquid or semi-solid culture medium incorporating rabbit serum, bovine serum albumin, and polysorbate (Tween 80) is standard for isolating Leptospira?",
+        "q": "What specialized liquid or semi-solid oleic acid-albumin culture medium incorporating bovine serum albumin (BSA) and polysorbate (Tween 80) is standard for isolating Leptospira?",
         "o": [
           "Ellinghausen-McCullough-Johnson-Harris (EMJH) medium",
-          "Leptospira interrogans serovar Pomona",
-          "Leptospira interrogans serovar Canicola",
-          "Leptospira interrogans Icterohaemorrhagiae"
+          "Thiosulfate-citrate-bile salts-sucrose (TCBS) agar",
+          "Lowenstein-Jensen (LJ) egg-based medium",
+          "MacConkey bile-salt lactose agar"
         ],
         "a": 0,
         "e": "EMJH medium contains Tween 80 as a source of long-chain fatty acids (the sole energy and carbon source for Leptospira) and BSA to bind toxic free fatty acids.",
-        "topicId": "u1-t29",
+        "topicId": "u1-t30",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1087,7 +1087,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The MAT measures agglutination and lysis of live leptospiral reference cultures by patient sera under dark-field microscopy, determining serovar-specific titers.",
-        "topicId": "u1-t29",
+        "topicId": "u1-t30",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1213,7 +1213,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The Elementary Body (EB, 0.2–0.3 um) has a rigid cross-linked protein envelope, enabling it to survive extracellularly and attach to host cells to initiate infection.",
-        "topicId": "u1-t32",
+        "topicId": "u1-t33",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1227,7 +1227,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Inside the host phagosome, EBs differentiate into Reticulate Bodies (RBs, 0.8–1.0 um), which replicate by binary fission before condensing back into infective EBs.",
-        "topicId": "u1-t32",
+        "topicId": "u1-t33",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1241,7 +1241,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Chlamydia abortus selectively invades placental trophoblasts during late gestation, inducing diffuse necrotic placentitis, edema, and fetal death in sheep and goats.",
-        "topicId": "u1-t32",
+        "topicId": "u1-t33",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1255,7 +1255,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Coxiella burnetii produces small cell variants (SCV) that resist heat, drying, and disinfectants, contaminating sheep and goat milk, placenta, and birth fluids.",
-        "topicId": "u1-t33",
+        "topicId": "u1-t32",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1269,7 +1269,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Anaplasma marginale invades mature erythrocytes; infected RBCs undergo extravascular phagocytosis in the spleen, causing severe anemia and icterus without free hemoglobin in urine.",
-        "topicId": "u1-t34",
+        "topicId": "u1-t32",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -1535,7 +1535,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Enzootic = constantly present at the expected level. Epizootic = a sudden rise above the expected level (outbreak). Panzootic = spread over several continents. Sporadic = occasional, irregular cases.",
-        "topicId": "u1-t09",
+        "topicId": "u1-t08",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -1783,7 +1783,7 @@ var quizBank = {
         "q": "Gram-negative bacteria possess a thick multi-layered peptidoglycan layer that contains abundant lipoteichoic acids.",
         "a": false,
         "e": "False. Gram-negative bacteria possess a thin (2–7 nm) single-sheet peptidoglycan layer and completely lack teichoic or lipoteichoic acids.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -1791,7 +1791,7 @@ var quizBank = {
         "q": "Bacterial endospores are reproductive structures that result in net multiplication of bacterial numbers.",
         "a": false,
         "e": "False. Endospores are dormant survival structures; one vegetative cell forms one endospore, and one endospore germinates into one vegetative cell (no net multiplication).",
-        "topicId": "u1-t04",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -1799,7 +1799,7 @@ var quizBank = {
         "q": "Lipopolysaccharide (LPS), also known as endotoxin, is exclusively located in the outer membrane of Gram-negative bacteria.",
         "a": true,
         "e": "True. LPS forms the outer leaflet of the asymmetric outer membrane of Gram-negative bacteria; Lipid A represents the toxic endotoxin moiety.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -1807,7 +1807,7 @@ var quizBank = {
         "q": "In Gram staining, over-decolorization with acetone-alcohol can cause Gram-positive bacteria to appear Gram-negative (pink/red).",
         "a": true,
         "e": "True. Excessive washing with decolorizer strips crystal violet even from thick Gram-positive walls, causing them to take up safranin and appear falsely Gram-negative.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -1815,7 +1815,7 @@ var quizBank = {
         "q": "India ink preparation is a positive staining technique where the bacterial capsule absorbs the acidic colloidal carbon particles.",
         "a": false,
         "e": "False. India ink is a negative stain; carbon particles are repelled by the negative charges of the capsule, producing a clear refractive halo against a dark background.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -1823,7 +1823,7 @@ var quizBank = {
         "q": "Mesosomes are true specialized eukaryotic-like cytoplasmic organelles observed in live, unfixed bacterial cells.",
         "a": false,
         "e": "False. Electron microscopic and cryo-fixation studies have proven that mesosomes are chemical fixation artifacts formed by invagination of damaged plasma membranes.",
-        "topicId": "u1-t01",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -1831,7 +1831,7 @@ var quizBank = {
         "q": "Peritrichous bacteria possess flagella projecting in all directions over the entire surface of the cell body.",
         "a": true,
         "e": "True. Organisms like Proteus mirabilis and Salmonella enterica possess peritrichous flagella distributed across the whole cell body.",
-        "topicId": "u1-t03",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -1839,7 +1839,7 @@ var quizBank = {
         "q": "L-forms of bacteria are cell wall-deficient bacterial variants capable of replication in hypertonic media.",
         "a": true,
         "e": "True. L-forms (named after the Lister Institute) lose peptidoglycan through penicillin or lysozyme action but survive and divide in osmotically protective environments.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -1847,7 +1847,7 @@ var quizBank = {
         "q": "In the Schaeffer-Fulton spore stain, vegetative cells stain bright green while spores stain red.",
         "a": false,
         "e": "False. Endospores retain the primary dye malachite green (appearing green), while vegetative cells decolorize with water and counterstain pink/red with safranin.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -1855,7 +1855,7 @@ var quizBank = {
         "q": "During the lag phase of bacterial growth, cells are metabolically quiescent and do not synthesize any enzymes or macromolecules.",
         "a": false,
         "e": "False. In the lag phase, bacteria are intensely active metabolically, synthesizing enzymes, ATP, and structural components to adapt to new nutrients, though cell number does not increase.",
-        "topicId": "u1-t08",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -1879,7 +1879,7 @@ var quizBank = {
         "q": "Bacterial conjugation requires living donor and recipient cells to establish direct physical contact via a conjugative sex pilus.",
         "a": true,
         "e": "True. Unlike transformation and transduction, conjugation is strictly contact-dependent and driven by the plasmid-encoded tra operon.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -1895,7 +1895,7 @@ var quizBank = {
         "q": "Facultative anaerobes generate energy via aerobic respiration in the presence of oxygen, but can switch to fermentation or anaerobic respiration in its absence.",
         "a": true,
         "e": "True. Most enteric pathogens (E. coli, Salmonella) are facultative anaerobes, growing more rapidly with O2 but surviving and dividing in anoxic gut environments.",
-        "topicId": "u1-t07",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -1911,7 +1911,7 @@ var quizBank = {
         "q": "Bacterial plasmids are self-replicating, extrachromosomal circular dsDNA molecules that usually carry non-essential genes conferring selective survival advantages.",
         "a": true,
         "e": "True. Plasmids replicate independently of the bacterial chromosome and encode traits such as antimicrobial resistance, bacteriocins, and exotoxins.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -1935,7 +1935,7 @@ var quizBank = {
         "q": "Ascoli's thermoprecipitation test is a rapid diagnostic ring precipitation test used to detect heat-stable Anthrax antigens in decaying animal hides or tissues.",
         "a": true,
         "e": "True. Ascoli's test detects boiling-resistant B. anthracis polysaccharide antigen in extracts of putrefied hides using hyperimmune rabbit anti-anthrax serum.",
-        "topicId": "u1-t15",
+        "topicId": "u1-t17",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -1943,7 +1943,7 @@ var quizBank = {
         "q": "Clostridium tetani spores are characteristically round and situated terminally, giving the bacillus a classic 'drumstick' or 'tennis-racket' appearance.",
         "a": true,
         "e": "True. The round, terminal, bulging endospore creates the classic drumstick morphology of C. tetani on microscopic examination.",
-        "topicId": "u1-t16",
+        "topicId": "u1-t19",
         "subSection": "u1-s3",
         "diff": 1
       },
@@ -1951,7 +1951,7 @@ var quizBank = {
         "q": "Listeria monocytogenes can readily proliferate within host phagocytes by using the pore-forming hemolysin listeriolysin O (LLO) to escape from phagolysosomes into the host cytosol.",
         "a": true,
         "e": "True. LLO lyses the phagosomal membrane at acidic pH, allowing L. monocytogenes to escape into the cytosol and spread via actin polymerization (ActA).",
-        "topicId": "u1-t17",
+        "topicId": "u1-t16",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -1959,12 +1959,12 @@ var quizBank = {
         "q": "Erysipelothrix rhusiopathiae is a Gram-positive rod that is completely negative for hydrogen sulfide (H2S) production in Triple Sugar Iron (TSI) agar.",
         "a": false,
         "e": "False. Erysipelothrix rhusiopathiae is uniquely H2S-positive among non-sporing Gram-positive bacilli, producing blackening along the stab line in TSI agar.",
-        "topicId": "u1-t17",
+        "topicId": "u1-t16",
         "subSection": "u1-s3",
         "diff": 2
       },
       {
-        "q": "Mycobacterium bovis colonies on Lowenstein-Jensen medium are typically rough, crumbly, and pigmented a bright bright-yellow within 24 hours of incubation.",
+        "q": "Mycobacterium bovis colonies on Lowenstein-Jensen medium are typically rough, crumbly, and pigmented a bright-yellow within 24 hours of incubation.",
         "a": false,
         "e": "False. M. bovis is a slow-growing organism requiring 3 to 8 weeks for growth, forming small, smooth, off-white to cream-colored non-pigmented colonies.",
         "topicId": "u1-t18",
@@ -1983,7 +1983,7 @@ var quizBank = {
         "q": "Black disease (infectious necrotic hepatitis) in sheep is triggered by migrating immature liver flukes (Fasciola hepatica) creating anaerobic necrosis where Clostridium novyi Type B spores germinate.",
         "a": true,
         "e": "True. Liver fluke tunnels create localized hepatic anoxia, triggering dormant C. novyi Type B spores to germinate and produce lethal alpha-toxin.",
-        "topicId": "u1-t16",
+        "topicId": "u1-t19",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -1999,7 +1999,7 @@ var quizBank = {
         "q": "Pasteurella multocida grows luxuriantly on MacConkey agar, forming bright pink lactose-fermenting colonies.",
         "a": false,
         "e": "False. Pasteurella multocida is completely inhibited by bile salts and crystal violet in MacConkey agar; failure to grow on MacConkey differentiates it from Mannheimia and enteric rods.",
-        "topicId": "u1-t22",
+        "topicId": "u1-t24",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -2007,7 +2007,7 @@ var quizBank = {
         "q": "Rose Bengal Plate Test (RBPT) is an acidified antigen agglutination test (pH 3.65) designed to minimize non-specific agglutination while preserving diagnostic IgG1 antibody reactivity in brucellosis.",
         "a": true,
         "e": "True. At pH 3.65, non-specific IgM and agglutinins are inhibited, allowing specific Brucella-binding IgG1 to form visible agglutinates within 4 minutes.",
-        "topicId": "u1-t23",
+        "topicId": "u1-t26",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2015,7 +2015,7 @@ var quizBank = {
         "q": "Salmonella Pullorum causes acute pullorum disease (bacillary white diarrhea) in young chicks and is transmitted vertically through the egg.",
         "a": true,
         "e": "True. S. Pullorum infects the ovary of carrier hens, leading to vertical transovarial transmission into hatching chicks with high mortality.",
-        "topicId": "u1-t20",
+        "topicId": "u1-t22",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2023,7 +2023,7 @@ var quizBank = {
         "q": "Campylobacter jejuni grows optimally under standard atmospheric air containing 21% oxygen at a temperature of 25°C.",
         "a": false,
         "e": "False. C. jejuni is thermophilic (grows at 42°C, not 25°C) and microaerophilic (requiring 5% O2, 10% CO2, 85% N2).",
-        "topicId": "u1-t24",
+        "topicId": "u1-t27",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2031,7 +2031,7 @@ var quizBank = {
         "q": "Burkholderia mallei is a highly motile bacterium propelled by numerous peritrichous flagella.",
         "a": false,
         "e": "False. Unlike most pseudomonads and Burkholderia pseudomallei (which is motile), Burkholderia mallei is completely non-motile.",
-        "topicId": "u1-t26",
+        "topicId": "u1-t23",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2039,7 +2039,7 @@ var quizBank = {
         "q": "Pseudomonas aeruginosa is cytochrome oxidase-positive, which differentiates it from members of the family Enterobacteriaceae.",
         "a": true,
         "e": "True. P. aeruginosa is oxidase-positive (turns tetramethyl-p-phenylenediamine reagent deep purple in 10 seconds), whereas all Enterobacteriaceae are oxidase-negative.",
-        "topicId": "u1-t27",
+        "topicId": "u1-t23",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -2047,7 +2047,7 @@ var quizBank = {
         "q": "Shiga toxin-producing Escherichia coli (STEC / EHEC) serotype O157:H7 typically ferments sorbitol within 24 hours on Sorbitol MacConkey (SMAC) agar.",
         "a": false,
         "e": "False. E. coli O157:H7 is sorbitol-negative (colorless colonies on SMAC agar at 24 hr), unlike >95% of commensal E. coli which ferment sorbitol (pink colonies).",
-        "topicId": "u1-t19",
+        "topicId": "u1-t21",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2055,15 +2055,15 @@ var quizBank = {
         "q": "Mannheimia haemolytica colonies produce a distinct narrow zone of beta-hemolysis on ruminant blood agar and can grow on MacConkey agar.",
         "a": true,
         "e": "True. M. haemolytica produces clear beta-hemolysis on sheep blood agar and pinpoint lactose-fermenting colonies on MacConkey agar, distinguishing it from P. multocida.",
-        "topicId": "u1-t22",
+        "topicId": "u1-t24",
         "subSection": "u1-s4",
         "diff": 2
       },
       {
         "q": "Brucella ovis is a smooth Brucella species that expresses abundant O-polysaccharide chains on its outer membrane lipopolysaccharide.",
         "a": false,
-        "e": "False. Brucella ovis and Brucella canis are naturally rough species lacking O-polysaccharide chains, giving rough colonies on crystal violet and 2-mercaptoethanol tests.",
-        "topicId": "u1-t23",
+        "e": "False. Brucella ovis and Brucella canis are naturally rough species lacking O-polysaccharide chains, demonstrating rough colony characteristics in crystal violet staining (White-Wilson test) and acriflavine agglutination.",
+        "topicId": "u1-t26",
         "subSection": "u1-s4",
         "diff": 3
       },
@@ -2071,7 +2071,7 @@ var quizBank = {
         "q": "Fusobacterium necrophorum is an obligate aerobe that can only proliferate on the well-oxygenated surfaces of epithelial tissues.",
         "a": false,
         "e": "False. Fusobacterium necrophorum is an obligate anaerobe; it requires low oxidation-reduction potential (Eh) and necrotic, devitalized tissue to initiate infection.",
-        "topicId": "u1-t28",
+        "topicId": "u1-t29",
         "subSection": "u1-s5",
         "diff": 1
       },
@@ -2079,7 +2079,7 @@ var quizBank = {
         "q": "Leptospires can penetrate intact host mucous membranes or abraded skin and rapidly disseminate hematogenously to the kidneys and liver.",
         "a": true,
         "e": "True. Motile leptospires penetrate moist mucosal barriers or water-softened skin, producing leptospiremia and localizing in renal proximal convoluted tubules.",
-        "topicId": "u1-t29",
+        "topicId": "u1-t30",
         "subSection": "u1-s5",
         "diff": 1
       },
@@ -2103,7 +2103,7 @@ var quizBank = {
         "q": "Chlamydia psittaci infection in psittacine birds and turkeys is non-zoonotic and presents zero respiratory risk to human veterinarians or poultry workers.",
         "a": false,
         "e": "False. C. psittaci is a dangerous zoonotic pathogen; aerosol inhalation of dried bird droppings or feather dust causes severe psittacosis (atypical pneumonia) in humans.",
-        "topicId": "u1-t32",
+        "topicId": "u1-t33",
         "subSection": "u1-s5",
         "diff": 1
       },
@@ -2111,7 +2111,7 @@ var quizBank = {
         "q": "Coxiella burnetii is so heat-resistant that standard commercial milk high-temperature short-time (HTST) pasteurization protocols (71.7°C for 15 seconds) were specifically designed to ensure its destruction.",
         "a": true,
         "e": "True. C. burnetii is the most heat-tolerant non-spore-forming pathogen in raw milk; industrial pasteurization parameters are calibrated to achieve complete thermal inactivation of C. burnetii.",
-        "topicId": "u1-t33",
+        "topicId": "u1-t32",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -2119,7 +2119,7 @@ var quizBank = {
         "q": "Anaplasma marginale causes severe intravascular hemolysis with massive hemoglobinuria, resulting in bright red urine in adult dairy cattle.",
         "a": false,
         "e": "False. Anaplasmosis causes extravascular hemolysis (phagocytosis of parasitized RBCs in the spleen), producing marked icterus and anemia WITHOUT hemoglobinuria ('redwater' is seen in Babesia).",
-        "topicId": "u1-t34",
+        "topicId": "u1-t32",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -2127,7 +2127,7 @@ var quizBank = {
         "q": "Ehrlichia canis replicates inside canine circulating monocytes, forming distinctive membrane-bound intracytoplasmic microcolony clusters known as morulae.",
         "a": true,
         "e": "True. In Romanowsky-stained blood or buffy coat smears, E. canis appears as dark blue or purple mulberries (morulae) inside the cytoplasm of infected monocytes.",
-        "topicId": "u1-t34",
+        "topicId": "u1-t32",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -2135,7 +2135,7 @@ var quizBank = {
         "q": "Fontana's silver impregnation staining stains spirochetes brownish-black by reducing and depositing metallic silver salts onto the bacterial surface.",
         "a": true,
         "e": "True. Because spirochetes are too thin to resolve well under standard bright-field optics with basic dyes, silver impregnation coats the cells, increasing their optical diameter.",
-        "topicId": "u1-t29",
+        "topicId": "u1-t04",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -2285,7 +2285,7 @@ var quizBank = {
         ],
         "a_display": "Lipid A",
         "e": "Lipid A consists of phosphorylated glucosamine disaccharides linked to fatty acids, triggering massive release of TNF-alpha and IL-1 from macrophages.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -2298,7 +2298,7 @@ var quizBank = {
         ],
         "a_display": "N-acetylmuramic acid (NAM)",
         "e": "NAM carries the lactyl ether side chain to which the tetrapeptide stems are attached for cross-linking.",
-        "topicId": "u1-t02",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -2311,7 +2311,7 @@ var quizBank = {
         ],
         "a_display": "Carbol fuchsin",
         "e": "Carbol fuchsin is a phenolic solution of basic fuchsin that penetrates the lipid-rich mycolic acid cell wall when assisted by steam heat.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -2323,7 +2323,7 @@ var quizBank = {
         ],
         "a_display": "Hanging drop",
         "e": "Hanging drop examination distinguishes true directional bacterial motility from non-directional Brownian motion.",
-        "topicId": "u1-t05",
+        "topicId": "u1-t03",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -2335,7 +2335,7 @@ var quizBank = {
         ],
         "a_display": "Superoxide dismutase (SOD)",
         "e": "Superoxide dismutase protects aerobic cells from toxic superoxide radicals generated during respiratory electron transport.",
-        "topicId": "u1-t07",
+        "topicId": "u1-t06",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -2349,7 +2349,7 @@ var quizBank = {
         ],
         "a_display": "Sex pilus (F-pilus)",
         "e": "The sex pilus, encoded by the tra operon on the F plasmid, establishes physical contact between F+ and F- cells.",
-        "topicId": "u1-t03",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -2360,8 +2360,8 @@ var quizBank = {
           "murein"
         ],
         "a_display": "Peptidoglycan",
-        "e": "The spore cortex contains modified peptidoglycan lacking peptide side chains, which maintains core dehydration and heat resistance.",
-        "topicId": "u1-t04",
+        "e": "The spore cortex contains modified peptidoglycan with reduced peptide cross-linking (~50% of NAM residues converted to muramic-delta-lactam), which maintains core dehydration and heat resistance.",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 3
       },
@@ -2374,7 +2374,7 @@ var quizBank = {
         ],
         "a_display": "Safranin",
         "e": "Safranin stains decolorized Gram-negative cells pink or red without masking the purple crystal violet in Gram-positive cells.",
-        "topicId": "u1-t06",
+        "topicId": "u1-t04",
         "subSection": "u1-s1",
         "diff": 1
       },
@@ -2386,7 +2386,7 @@ var quizBank = {
         ],
         "a_display": "Sarcina",
         "e": "Sarcina divides in three regular planes to generate cuboidal packets of 8, 16, or 32 cells (e.g., Sarcina lutea).",
-        "topicId": "u1-t01",
+        "topicId": "u1-t05",
         "subSection": "u1-s1",
         "diff": 2
       },
@@ -2398,7 +2398,7 @@ var quizBank = {
         ],
         "a_display": "Generation (Doubling) time",
         "e": "Generation time varies by species, ranging from ~20 minutes in E. coli to ~20 hours in Mycobacterium tuberculosis.",
-        "topicId": "u1-t08",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -2409,7 +2409,7 @@ var quizBank = {
         ],
         "a_display": "Conjugation",
         "e": "Conjugation is the primary mode of spreading multidrug-resistant R plasmids among enterobacteria.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -2421,7 +2421,7 @@ var quizBank = {
         ],
         "a_display": "Competence",
         "e": "Competence can be natural (e.g., Bacillus subtilis, Streptococcus) or induced artificially via CaCl2 treatment and heat shock or electroporation.",
-        "topicId": "u1-t10",
+        "topicId": "u1-t11",
         "subSection": "u1-s2",
         "diff": 2
       },
@@ -2432,7 +2432,7 @@ var quizBank = {
         ],
         "a_display": "Catalase",
         "e": "The catalase test (2H2O2 -> 2H2O + O2) produces vigorous effervescence in staphylococci but is negative in streptococci.",
-        "topicId": "u1-t07",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -2456,7 +2456,7 @@ var quizBank = {
         ],
         "a_display": "Stationary phase",
         "e": "In the stationary phase, nutrient exhaustion and accumulation of toxic metabolic by-products cause viable cell counts to reach a plateau.",
-        "topicId": "u1-t08",
+        "topicId": "u1-t06",
         "subSection": "u1-s2",
         "diff": 1
       },
@@ -2481,7 +2481,7 @@ var quizBank = {
         ],
         "a_display": "Pathogenicity islands (PAIs)",
         "e": "Pathogenicity islands differ in G+C content from the host genome and are often flanked by direct repeats and tRNA genes.",
-        "topicId": "u1-t11",
+        "topicId": "u1-t09",
         "subSection": "u1-s2",
         "diff": 3
       },
@@ -2520,7 +2520,7 @@ var quizBank = {
         ],
         "a_display": "Inverted fir-tree",
         "e": "Lateral spikes of growth with greatest length near the surface produce the classic inverted fir-tree pattern in gelatin stabs.",
-        "topicId": "u1-t15",
+        "topicId": "u1-t17",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -2533,7 +2533,7 @@ var quizBank = {
         ],
         "a_display": "Circling disease (Silage sickness)",
         "e": "L. monocytogenes migrates via cranial nerves to cause microabscesses in the brainstem, producing unilateral ataxia and circular walking.",
-        "topicId": "u1-t17",
+        "topicId": "u1-t16",
         "subSection": "u1-s3",
         "diff": 1
       },
@@ -2564,15 +2564,16 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "The primary exotoxin responsible for the alpha-hemolytic, gas gangrene, and dermonecrotic lesions of Clostridium perfringens Type A is ______ (lecithinase C).",
+        "q": "The primary exotoxin responsible for the outer-zone target hemolytic, gas gangrene, and dermonecrotic lesions of Clostridium perfringens Type A is ______ (lecithinase C).",
         "a": [
           "alpha toxin",
           "alpha-toxin",
-          "lecithinase"
+          "lecithinase",
+          "phospholipase c"
         ],
         "a_display": "Alpha-toxin (Phospholipase C / Lecithinase)",
         "e": "Alpha-toxin hydrolyzes phosphatidylcholine and sphingomyelin in host cell membranes, causing massive cell lysis and vascular permeability.",
-        "topicId": "u1-t16",
+        "topicId": "u1-t19",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -2583,7 +2584,7 @@ var quizBank = {
         ],
         "a_display": "Corynebacterium pseudotuberculosis",
         "e": "C. pseudotuberculosis causes pectoral abscesses ('pigeon fever') in equids and chronic suppurative lymphadenitis in sheep and goats.",
-        "topicId": "u1-t17",
+        "topicId": "u1-t15",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -2609,7 +2610,7 @@ var quizBank = {
         ],
         "a_display": "Test-tube brush (Pipe-cleaner)",
         "e": "In 12% gelatin stabs incubated at 22°C, E. rhusiopathiae produces fine lateral filaments resembling a test-tube cleaning brush.",
-        "topicId": "u1-t17",
+        "topicId": "u1-t16",
         "subSection": "u1-s3",
         "diff": 2
       },
@@ -2622,7 +2623,7 @@ var quizBank = {
         ],
         "a_display": "Cyclic AMP (cAMP)",
         "e": "LT ADP-ribosylates the Gs regulatory protein, activating adenylate cyclase to produce excess cAMP, driving hypersecretion of electrolytes and water.",
-        "topicId": "u1-t19",
+        "topicId": "u1-t21",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2636,7 +2637,7 @@ var quizBank = {
         ],
         "a_display": "Selenite F (or Tetrathionate) broth",
         "e": "Selenite F and Tetrathionate broths selectively suppress commensal coliforms while allowing rapid multiplying of Salmonella before plating.",
-        "topicId": "u1-t20",
+        "topicId": "u1-t22",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2662,7 +2663,7 @@ var quizBank = {
         ],
         "a_display": "Mousy odor",
         "e": "Fresh colonies of P. multocida produce an indole-associated musty or mousy aroma that is recognizable during diagnostic plating.",
-        "topicId": "u1-t22",
+        "topicId": "u1-t24",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2675,7 +2676,7 @@ var quizBank = {
         ],
         "a_display": "Strain 19 (S19)",
         "e": "B. abortus S19 is a smooth attenuated vaccine given subcutaneously to 4–8 month old female calves to protect against abortion.",
-        "topicId": "u1-t23",
+        "topicId": "u1-t26",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -2687,7 +2688,7 @@ var quizBank = {
         ],
         "a_display": "Darting motility",
         "e": "Single unsheathed polar flagella at one or both poles propel Campylobacter in rapid, tumbling darting movements.",
-        "topicId": "u1-t24",
+        "topicId": "u1-t27",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -2698,7 +2699,7 @@ var quizBank = {
         ],
         "a_display": "Farcy",
         "e": "Farcy represents the lymphatic and cutaneous form of B. mallei infection, showing 'farcy pipes' (thickened lymphatics) and 'farcy buds' (abscesses).",
-        "topicId": "u1-t26",
+        "topicId": "u1-t23",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2711,7 +2712,7 @@ var quizBank = {
         ],
         "a_display": "Grape-like (Fruity) odor",
         "e": "Production of 2-aminoacetophenone gives P. aeruginosa cultures an unmistakable sweet grape juice aroma.",
-        "topicId": "u1-t27",
+        "topicId": "u1-t23",
         "subSection": "u1-s4",
         "diff": 1
       },
@@ -2723,7 +2724,7 @@ var quizBank = {
         ],
         "a_display": "Pyoverdine (Fluorescein)",
         "e": "Pyoverdine fluoresces bright yellow-green under ultraviolet illumination (366 nm) and scavenges host iron to supply P. aeruginosa.",
-        "topicId": "u1-t27",
+        "topicId": "u1-t23",
         "subSection": "u1-s4",
         "diff": 2
       },
@@ -2736,7 +2737,7 @@ var quizBank = {
         ],
         "a_display": "Calf diphtheria (Necrotic laryngitis)",
         "e": "F. necrophorum invades damaged mucous membranes to form deep necrotic ulcers on the arytenoid cartilages, causing roaring and dyspnea.",
-        "topicId": "u1-t28",
+        "topicId": "u1-t29",
         "subSection": "u1-s5",
         "diff": 1
       },
@@ -2750,7 +2751,7 @@ var quizBank = {
         ],
         "a_display": "Proximal convoluted tubules",
         "e": "Maintenance hosts harbor leptospires within proximal renal tubular lumens, shedding millions of viable organisms into the environment.",
-        "topicId": "u1-t29",
+        "topicId": "u1-t30",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -2801,7 +2802,7 @@ var quizBank = {
         ],
         "a_display": "Margin (Periphery)",
         "e": "A. marginale appears as dense round purplish inclusions situated right on the margin of the erythrocyte, distinguishing it from central A. centrale.",
-        "topicId": "u1-t34",
+        "topicId": "u1-t32",
         "subSection": "u1-s5",
         "diff": 1
       },
@@ -2815,7 +2816,7 @@ var quizBank = {
         ],
         "a_display": "Stamp's (or Gimenez) stain",
         "e": "Stamp's stain uses dilute carbol fuchsin with 0.5% acetic acid; obligate intracellular chlamydial elementary bodies stain bright red against a green background.",
-        "topicId": "u1-t32",
+        "topicId": "u1-t33",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -2827,7 +2828,7 @@ var quizBank = {
         ],
         "a_display": "Rhipicephalus sanguineus",
         "e": "The brown dog tick Rhipicephalus sanguineus transmits E. canis transstadially during larval, nymphal, and adult feeding.",
-        "topicId": "u1-t34",
+        "topicId": "u1-t32",
         "subSection": "u1-s5",
         "diff": 2
       },
@@ -2839,7 +2840,7 @@ var quizBank = {
         ],
         "a_display": "Coxiella burnetii",
         "e": "Coxiella burnetii replicates within eukaryotic phagolysosomes at acidic pH, shedding in milk and lochia.",
-        "topicId": "u1-t33",
+        "topicId": "u1-t32",
         "subSection": "u1-s5",
         "diff": 1
       },
@@ -2884,7 +2885,6 @@ var quizBank = {
           "10",
           "ten",
           "10 um",
-          "10 m",
           "10 micrometres",
           "10 micrometers"
         ],
@@ -3147,7 +3147,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Amphotericin B binds ergosterol molecules to form hydrophilic transmembrane pores, causing rapid leakage of monovalent ions (K+, Na+) and cell death.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -3161,7 +3161,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Azoles inhibit lanosterol 14-alpha-demethylase, depleting ergosterol and accumulating toxic 14-methylated sterols that disrupt membrane function.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -3175,7 +3175,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Echinocandins inhibit 1,3-beta-glucan synthase, weakening cell wall integrity and inducing osmotic lysis in Candida and Aspergillus.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 3
       },
@@ -3188,7 +3188,7 @@ var quizBank = {
           "Heterothallic mating shift"
         ],
         "a": 0,
-        "e": "Thermal dimorphism is exhibited by systemic fungal pathogens (Histoplasma, Blastomyces, Coccidioides, Sporothrix): mold in soil, yeast in host tissue.",
+        "e": "Thermal dimorphism is exhibited by systemic fungal pathogens (Histoplasma, Blastomyces, Coccidioides, Sporothrix): mold in soil, yeast (or spherules in Coccidioides) in host tissue.",
         "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 1
@@ -3217,7 +3217,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Arthroconidia form by the disarticulation of vegetative hyphal septa, seen in Coccidioides immitis and dermatophytes in hair shafts.",
-        "topicId": "u2-t01",
+        "topicId": "u2-t02",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -3231,7 +3231,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Chlamydospores are enlarged, thick-walled asexual survival spores packed with nutrient reserves, characteristic of Candida albicans on cornmeal agar.",
-        "topicId": "u2-t01",
+        "topicId": "u2-t02",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -3245,12 +3245,12 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In the phylum Ascomycota, karyogamy and meiosis result in the formation of typically eight endogenous ascospores within a sac-like ascus.",
-        "topicId": "u2-t01",
+        "topicId": "u2-t02",
         "subSection": "u2-s1",
         "diff": 2
       },
       {
-        "q": "Sexual spores formed exogenously upon the tips of club-shaped microscopic projection structures called sterigmata belong to which phylum?",
+        "q": "Sexual spores formed exogenously upon slender peg-like projections (sterigmata) atop club-shaped basidia belong to which phylum?",
         "o": [
           "Basidiomycota",
           "Ascomycota",
@@ -3259,7 +3259,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Basidiomycota (e.g., Cryptococcus neoformans, mushrooms) produce sexual basidiospores on the exterior of a basidium.",
-        "topicId": "u2-t01",
+        "topicId": "u2-t02",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -3273,7 +3273,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Terbinafine inhibits squalene epoxidase, accumulating toxic intracellular squalene and depleting downstream ergosterol synthesis in dermatophytes.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -3287,7 +3287,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Griseofulvin concentrates in newly formed keratin precursor cells and binds to fungal tubulin, disrupting mitotic spindle microtubules and arresting mitosis.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -3301,7 +3301,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Fungi express cytosine deaminase, converting non-toxic 5-FC into 5-fluorouracil (5-FU), which inhibits thymidylate synthase and halts fungal DNA synthesis.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 3
       },
@@ -3343,7 +3343,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CLSI M27-A3 specifies RPMI-1640 buffered to pH 7.0 with morpholinepropanesulfonic acid (MOPS) for reproducible in vitro antifungal MIC determination.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 3
       },
@@ -3357,7 +3357,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Sporangiospores (characteristic of Zygomycetes / Mucorales) form internally within a sac-like sporangium supported by a central columella.",
-        "topicId": "u2-t01",
+        "topicId": "u2-t02",
         "subSection": "u2-s1",
         "diff": 1
       },
@@ -3385,7 +3385,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In serum at 37°C within 2–3 hours, C. albicans produces true germ tubes (slender, parallel-walled hyphal outgrowths lacking constrictions at origin).",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -3399,7 +3399,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Cornmeal agar + Tween 80 stimulates C. albicans to form pseudohyphae with clusters of blastospores and distinctive thick-walled terminal chlamydospores.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3412,8 +3412,8 @@ var quizBank = {
           "Dark chocolate-brown hue"
         ],
         "a": 0,
-        "e": "C. albicans cleaves chromogenic beta-galactosidase/hexosaminidase substrates in CHROMagar to produce light green colonies, distinguishing it from C. tropicalis (blue) and C. krusei (pink).",
-        "topicId": "u2-t04",
+        "e": "C. albicans cleaves chromogenic hexosaminidase (beta-N-acetylgalactosaminidase) substrates in CHROMagar to produce light green colonies, distinguishing it from C. tropicalis (blue) and C. krusei (pink).",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3427,7 +3427,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Avian candidiasis ('sour crop' or moniliasis) produces corrugated, curd-like diphtheritic patches resembling a Turkish towel on crop and esophageal mucosa.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -3441,7 +3441,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Cryptococcus neoformans possesses a thick acidic polysaccharide capsule consisting of glucuronoxylomannan (GXM, 90%) and galactoxylomannan (GalXM).",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3455,7 +3455,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pigeon droppings contain abundant creatinine, urea, and salts that favor C. neoformans growth without sickening the birds (whose 42°C body temp protects them).",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -3469,7 +3469,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "C. neoformans expresses laccase (phenoloxidase), an essential virulence factor that oxidizes diphenolic compounds (caffeic acid) into protective melanin pigment.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3483,7 +3483,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Feline cryptococcosis primarily invades the nasal cavity, causing chronic mucopurulent discharge, polypoid nasal masses, and firm facial swelling ('Roman nose').",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3497,7 +3497,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Malassezia pachydermatis is a commensal of canine skin and ears; overgrowth produces pruritic, greasy, malodorous dermatitis and otitis with classic footprint-shaped budding yeasts.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t05",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -3511,7 +3511,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "M. pachydermatis can synthesize its own fatty acids, allowing it to grow on plain SDA, unlike lipid-obligate species (M. furfur, M. sympodialis) requiring lipid overlays.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t05",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3525,7 +3525,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aspergillus fumigatus produces slender (3–5 um) septate hyphae with progressive 45-degree branching, causing acute mycotic pneumonia and yellow nodular lung granulomas in brooder chicks.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -3539,7 +3539,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "A. fumigatus conidiophores terminate in a conical to dome-shaped vesicle with uniseriate phialides covering the upper half to two-thirds, producing compact columnar spore chains.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3553,7 +3553,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aspergillus plaques on the caudodorsal roof of the guttural pouch invade the internal or external carotid arteries, precipitating fatal epistaxis (nasal bleeding).",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3567,7 +3567,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aspergillus fumigatus accounts for >60–75% of bovine mycotic abortions; fungal hyphae invade maternal caruncles and fetal cotyledons, causing thickened leathery placentitis.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t09",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3581,7 +3581,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Mucorales hyphae are broad, pleomorphic, thin-walled, non-septate ribbons that branch irregularly at 90-degree angles and show intense angioinvasion and infarction.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t08",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3595,7 +3595,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Rhizopus possesses root-like rhizoids arising at nodes directly opposite the sporangiophores, whereas Mucor completely lacks rhizoids and stolons.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t08",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3609,7 +3609,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Lactic acidosis damages the ruminal stratified squamous epithelium, allowing ingested Mucorales and Aspergillus spores to invade blood vessels, causing thrombosis and necrosis.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t08",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3623,7 +3623,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Cryptococcus neoformans produces active urease, splitting urea to ammonia and turning Christensen's urea agar bright pink, while Candida albicans is urease-negative.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -3637,7 +3637,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "A. fumigatus causes canine sinonasal aspergillosis in dolichocephalic breeds, marked by profuse sanguinopurulent discharge, turbinate destruction, and ulceration.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3645,13 +3645,13 @@ var quizBank = {
         "q": "Which non-invasive serological biomarker test detects fungal cell wall galactomannan antigen in serum for the early diagnosis of invasive aspergillosis?",
         "o": [
           "Platelia Aspergillus sandwich ELISA",
-          "Aspergillus lateral flow galactomannan assay",
+          "Complement fixation anti-Aspergillus antibody assay",
           "Indirect hemagglutination antibody test",
           "Agar gel immunodiffusion precipitation test"
         ],
         "a": 0,
         "e": "The serum galactomannan ELISA detects circulating fungal cell wall polysaccharide released by Aspergillus hyphae during angioinvasion.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 3
       },
@@ -3665,7 +3665,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "A. fumigatus is thermotolerant, growing rapidly between 37°C and 50°C, which explains its proliferation in self-heating agricultural compost and grain piles.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3679,7 +3679,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aspergillus niger produces biseriate phialides with dense, carbon-black conidia covering the entire spherical vesicle.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -3693,7 +3693,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Inhalation of small (1–2 um) unencapsulated yeasts or basidiospores from pigeon roosts into the respiratory tract initiates cryptococcal infection.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -3707,7 +3707,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Microsporum canis produces a fluorescent pteridine metabolite in hair shafts, causing approximately 50% of active feline infections to glow bright green under Wood's light.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -3721,7 +3721,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "M. canis produces large spindle-shaped macroconidia with thick, distinctly echinulate/verrucose walls, >6 internal septa, and a terminal curved knob.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3735,7 +3735,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Microsporum gypseum is geophilic; its macroconidia are thin-walled, finely verrucose, symmetrical, and contain fewer cells (4–6) than M. canis.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3749,7 +3749,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Trichophyton verrucosum is the principal agent of bovine dermatophytosis, causing heavy, coalescing, circumscribed crusts around the eyes and dewlap in calves.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -3763,7 +3763,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Most strains of T. verrucosum require both inositol and thiamine for growth; addition of yeast extract or specific vitamins to SDA is essential for isolation.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 3
       },
@@ -3777,7 +3777,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "T. mentagrophytes produces innumerable spherical microconidia in dense clusters, spiral hyphal coils, and smooth, thin-walled cigar-shaped macroconidia.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3791,7 +3791,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "T. mentagrophytes produces wedge-shaped conical perforations penetrating perpendicular to the hair shaft in vitro, while T. rubrum merely erodes the hair surface.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 3
       },
@@ -3805,7 +3805,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Dermatophytes preferentially consume proteins, releasing alkaline ammonium ions that shift the phenol red indicator from yellow to red within 3–7 days.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3819,7 +3819,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Ectothrix fungi (e.g., M. canis, T. verrucosum) produce arthroconidia on the exterior surface of the hair shaft, destroying the cuticle; endothrix spores stay internal.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3833,7 +3833,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Histoplasma capsulatum replicates as tiny (2–4 um) oval budding yeasts inside host reticuloendothelial macrophages, causing chronic granulomatous organomegaly.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3847,7 +3847,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "At 25°C, H. capsulatum produces characteristic large (8–15 um) tuberculate macroconidia with prominent rounded, finger-like projections.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3861,7 +3861,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "B. dermatitidis yeasts possess a thick refractile double wall and form daughter buds connected by a broad, flat neck of attachment.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3875,7 +3875,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In tissue, inhaled barrel-shaped arthroconidia of Coccidioides enlarge into giant thick-walled spherules filled with hundreds of internal endospores.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3889,7 +3889,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Coccidioides hyphae fragment into barrel-shaped arthroconidia separated by thin, non-viable disjunctor cells; these airborne arthrospores are highly infectious BSL-3 agents.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -3944,7 +3944,7 @@ var quizBank = {
           "Basidiomycetous encapsulated yeast fungus"
         ],
         "a": 0,
-        "e": "Molecular phylogenetic analysis of 18S rDNA demonstrated that Rhinosporidium seeberi is an aquatic mesomycetozoan fish parasite, not a true fungus.",
+        "e": "Molecular phylogenetic analysis of 18S rDNA demonstrated that Rhinosporidium seeberi is an aquatic mesomycetozoan protist (in a clade including fish parasites), not a true fungus.",
         "topicId": "u2-t07",
         "subSection": "u2-s3",
         "diff": 3
@@ -3973,7 +3973,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Paracoccidioides brasiliensis produces a large central yeast surrounded by multiple narrow-necked radiating buds, resembling a ship's steering wheel.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 3
       },
@@ -3987,7 +3987,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Trichophyton equinum is the primary cause of equine dermatophytosis (girth itch) and typically requires nicotinic acid (niacin) for in vitro growth.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -4001,7 +4001,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Microsporum nanum is a geophilic dermatophyte host-adapted to pigs, producing small two-celled pear-shaped (pyriform) macroconidia.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -4015,7 +4015,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aflatoxin B1 is epoxidized by hepatic cytochrome P450 into reactive aflatoxin-8,9-epoxide, which binds DNA guanine residues, causing acute liver necrosis and hepatocellular carcinoma.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -4029,7 +4029,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Hepatic 4-hydroxylation of Aflatoxin B1 in lactating ruminants generates Aflatoxin M1, which is directly secreted into milk.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4043,7 +4043,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aflatoxins are designated B and G based on their fluorescence under 365 nm UV light: B toxins fluoresce bright Blue, G toxins fluoresce Green.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4057,7 +4057,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Zearalenone binds host cytoplasmic estrogen receptors with high affinity, inducing clinical estrus, vulvovaginitis, mammary enlargement, and rectal prolapse in pigs.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4071,7 +4071,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Fumonisin B1 inhibits ceramide synthase, disrupting sphingolipid metabolism in equine cerebral vascular endothelium, causing edema, liquefactive malacia, and death.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4085,7 +4085,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Fumonisins induce acute left-sided heart failure and pulmonary hypertension in pigs, leading to fatal acute pulmonary edema and heavy hydrothorax.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4099,7 +4099,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "T-2 toxin binds the 60S ribosomal subunit to block peptidyl transferase, causing radiomimetic damage: contact necrosis, enteritis, and lymphoid depletion.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4113,7 +4113,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Ochratoxin A is primarily nephrotoxic; it impairs phenylalanine-tRNA synthetase and promotes lipid peroxidation, causing tubular atrophy and interstitial fibrosis in pigs.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4127,7 +4127,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Ergot alkaloids (ergotamine, ergocristine) stimulate alpha-1 adrenergic receptors, causing persistent peripheral arteriolar spasm, endothelial thrombosis, and ischemic dry gangrene.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -4141,7 +4141,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pithomyces chartarum produces sporidesmin in dead rye pasture litter; the toxin causes cholangiohepatitis and biliary occlusion, preventing excretion of the photodynamic agent phylloerythrin.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4155,7 +4155,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Rumen microbes degrade chlorophyll into phylloerythrin, normally cleared by the liver; biliary occlusion by sporidesmin leads to cutaneous accumulation and solar photosensitization.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4169,7 +4169,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pythium insidiosum is an Oomycete (Kingdom Stramenopila); it possesses cellulose and beta-glucan in its wall but completely lacks chitin and ergosterol.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4183,7 +4183,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "As an Oomycete, P. insidiosum incorporates host or exogenous sterols into its plasma membrane and does NOT synthesize ergosterol, conferring intrinsic resistance to polyenes and azoles.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 3
       },
@@ -4197,7 +4197,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Kunkers are irregular, coral-like calcified necrotic masses (1–5 cm) composed of degranulated eosinophils, necrotic debris, and embedded Pythium hyphae.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4211,7 +4211,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Eumycetoma granules contain wide (2–6 um) true septate fungal hyphae and swollen chlamydospores, whereas actinomycetoma granules contain thin (<1 um) bacterial filaments.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4225,7 +4225,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Stachybotrys chartarum synthesizes macrocyclic trichothecenes (satratoxins G and H) that cause severe mucosal ulceration, hemorrhage, and severe pancytopenia.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 3
       },
@@ -4239,7 +4239,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Penitrem A inhibits calcium-activated potassium channels and GABA transmission, triggering severe muscle tremors, ataxia, paddling, and seizures in dogs.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4253,7 +4253,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aspergillus terreus possesses an affinity for bone and intervertebral discs, causing osteomyelitis and discospondylitis predominantly in German Shepherd dogs.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t04",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4267,7 +4267,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Diaporthe toxica (formerly Phomopsis leptostromiformis) produces phomopsins that arrest mitosis in hepatic parenchymal cells, causing severe liver atrophy and jaundice.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 3
       },
@@ -4281,7 +4281,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Chromoblastomycosis (caused by dematiaceous fungi like Fonsecaea, Cladophialophora) features pigmented muriform (sclerotic / medlar) bodies dividing by internal septation.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 3
       },
@@ -4295,7 +4295,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aflatoxicosis causes acute hepatic steatosis, centrilobular necrosis, intense bile duct hyperplasia, and coagulopathy in young broilers and ducklings.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4309,7 +4309,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Slaframine is converted by hepatic metabolism into a potent muscarinic acetylcholine agonist that stimulates extreme exocrine salivary hypersecretion ('slobbers').",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       }
@@ -4351,7 +4351,7 @@ var quizBank = {
         "q": "Polyene antifungals exhibit selective toxicity because they bind with significantly higher affinity to fungal ergosterol than to mammalian cholesterol.",
         "a": true,
         "e": "True. Amphotericin B binds ergosterol with ~10-fold greater affinity than cholesterol, though high doses can still cross-react and cause mammalian nephrotoxicity.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -4375,7 +4375,7 @@ var quizBank = {
         "q": "Echinocandins are actively bactericidal against Gram-negative bacteria due to outer membrane disruption.",
         "a": false,
         "e": "False. Echinocandins target fungal 1,3-beta-D-glucan synthase; bacteria lack glucan entirely and are completely unaffected.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -4383,7 +4383,7 @@ var quizBank = {
         "q": "Conidiophores are specialized reproductive hyphae that support and bear non-motile asexual spores termed conidia.",
         "a": true,
         "e": "True. Conidiophores differentiate from vegetative hyphae to elevate conidiogenous cells (phialides) and release conidia into the air.",
-        "topicId": "u2-t01",
+        "topicId": "u2-t02",
         "subSection": "u2-s1",
         "diff": 1
       },
@@ -4399,7 +4399,7 @@ var quizBank = {
         "q": "A macroconidium is a large, multicellular, often spindle- or club-shaped asexual conidium divided by transverse or longitudinal septa.",
         "a": true,
         "e": "True. Macroconidia (abundant in Microsporum and Trichophyton) are multi-celled spores that provide primary taxonomic criteria for dermatophyte identification.",
-        "topicId": "u2-t01",
+        "topicId": "u2-t02",
         "subSection": "u2-s1",
         "diff": 1
       },
@@ -4407,7 +4407,7 @@ var quizBank = {
         "q": "Antifungal E-test strips determine the Minimum Inhibitory Concentration (MIC) by creating a continuous stable exponential concentration gradient of the drug on an agar plate.",
         "a": true,
         "e": "True. The intersection of the symmetrical elliptical zone of inhibition with the calibrated plastic strip indicates the exact quantitative MIC value.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -4415,7 +4415,7 @@ var quizBank = {
         "q": "Candida albicans is an obligate environmental mold that cannot survive as a normal commensal on mammalian mucosal surfaces.",
         "a": false,
         "e": "False. C. albicans is a common mucosal commensal of the mammalian digestive and genital tracts, transforming into a pathogen when host defenses or flora are disrupted.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4423,7 +4423,7 @@ var quizBank = {
         "q": "The germ tube test is positive when Candida albicans produces tubular hyphal extensions with distinct constrictions at their point of emergence from the blastoconidium.",
         "a": false,
         "e": "False. True germ tubes have parallel walls and NO constriction at the origin; pseudohyphal budding exhibits definite constrictions.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4431,7 +4431,7 @@ var quizBank = {
         "q": "Cryptococcus neoformans is an encapsulated yeast that forms extensive mycelial mats and aerial conidiophores in infected mammalian tissues.",
         "a": false,
         "e": "False. In host tissues, C. neoformans grows exclusively as a round to oval, single or narrow-based budding yeast surrounded by a wide gelatinous capsule (no hyphae).",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4439,7 +4439,7 @@ var quizBank = {
         "q": "Cryptococcal capsular polysaccharide glucuronoxylomannan (GXM) directly suppresses host T-cell proliferation and inhibits leukocyte migration into the lesion.",
         "a": true,
         "e": "True. Soluble GXM sheds into host fluids, impairing neutrophil chemotaxis, reducing phagocytosis, and inducing immune tolerance.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4447,7 +4447,7 @@ var quizBank = {
         "q": "Malassezia pachydermatis infection in dogs is typically contagious and spreads rapidly from dog to dog via direct contact in boarding kennels.",
         "a": false,
         "e": "False. M. pachydermatis is a normal non-contagious skin commensal; clinical disease is triggered by underlying allergic dermatitis (atopy, food allergy) or endocrine disease.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t05",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4455,7 +4455,7 @@ var quizBank = {
         "q": "Aspergillus fumigatus produces abundant, heavy chlamydospores that are spread solely through standing water puddles.",
         "a": false,
         "e": "False. A. fumigatus produces trillions of tiny (2–3 um) airborne conidia that are inhaled deep into alveoli and avian air sacs.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4463,7 +4463,7 @@ var quizBank = {
         "q": "Brooder pneumonia in poultry chicks is characterized by nodular yellowish-white granulomas throughout the lungs and air sacs, caused by Aspergillus fumigatus.",
         "a": true,
         "e": "True. Inhaled spores germinate in warm, humid brooders, causing acute mycotic pneumonia and airsacculitis with high chick mortality.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4471,7 +4471,7 @@ var quizBank = {
         "q": "In guttural pouch mycosis of horses, profuse epistaxis results from mycotic erosion through the wall of the internal or external carotid arteries.",
         "a": true,
         "e": "True. Aspergillus hyphae invade through the guttural pouch roof directly into the carotid arterial wall, creating aneurysm and catastrophic hemorrhage.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4479,7 +4479,7 @@ var quizBank = {
         "q": "Members of the order Mucorales (Zygomycetes) are characteristically susceptible to voriconazole in clinical therapy.",
         "a": false,
         "e": "False. Mucorales fungi are inherently resistant to voriconazole; amphotericin B and posaconazole or isavuconazole are required for clinical treatment.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t08",
         "subSection": "u2-s2",
         "diff": 3
       },
@@ -4487,7 +4487,7 @@ var quizBank = {
         "q": "In direct tape strip cytology of canine skin, Malassezia pachydermatis cells appear as characteristic dark purple, peanut-shaped unipolar budding yeasts with Diff-Quik stain.",
         "a": true,
         "e": "True. Tape strip cytology readily visualizes the characteristic footprint- or peanut-shaped budding yeasts adhering to keratinocytes.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t05",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4495,7 +4495,7 @@ var quizBank = {
         "q": "Candida glabrata readily produces long pseudohyphae and abundant terminal chlamydospores on cornmeal agar.",
         "a": false,
         "e": "False. Unlike C. albicans, Candida glabrata produces strictly yeast cells and never forms pseudohyphae or chlamydospores.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4503,7 +4503,7 @@ var quizBank = {
         "q": "Microsporum canis macroconidia are thin-walled, smooth, and possess 2 to 4 cells with blunt rounded ends.",
         "a": false,
         "e": "False. M. canis macroconidia are thick-walled, distinctly rough/verrucose, spindle-shaped with an asymmetrical curved terminal beak, and contain 6–12 cells.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -4511,7 +4511,7 @@ var quizBank = {
         "q": "A negative Wood's lamp examination completely rules out dermatophyte infection in a cat exhibiting circular alopecia and scaling.",
         "a": false,
         "e": "False. Only ~50% of M. canis strains fluoresce, and other dermatophytes (e.g., Trichophyton) never fluoresce under Wood's light; fungal culture is required.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -4519,7 +4519,7 @@ var quizBank = {
         "q": "Dermatophytes are keratinophilic fungi capable of utilizing keratin as their sole nitrogen and carbon source via specialized keratinase enzymes.",
         "a": true,
         "e": "True. Dermatophytes secrete endo- and exo-keratinases and sulfitolytic enzymes that break disulfide bonds and digest insoluble cornified keratin.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -4527,7 +4527,7 @@ var quizBank = {
         "q": "Histoplasma capsulatum yeasts survive and proliferate inside host phagolysosomes by actively raising the phagosomal pH and capturing host iron.",
         "a": true,
         "e": "True. H. capsulatum maintains an alkaline intraphagosomal pH (approx. 6.5) to neutralize lysosomal acid hydrolases, proliferating inside macrophages.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 3
       },
@@ -4535,7 +4535,7 @@ var quizBank = {
         "q": "Blastomyces dermatitidis yeast cells are distinguished in tissue cytology by their extremely narrow, thread-like neck of daughter bud attachment.",
         "a": false,
         "e": "False. B. dermatitidis is pathognomonic for BROAD-based budding, where the junction between parent cell and daughter bud is wide and flat (4–5 um).",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -4543,7 +4543,7 @@ var quizBank = {
         "q": "Coccidioides immitis arthroconidia are easily killed by routine room-temperature drying and pose zero aerosol biohazard in diagnostic mycology laboratories.",
         "a": false,
         "e": "False. Coccidioides arthroconidia are extremely resistant, light, airborne, and infectious (BSL-3 pathogen); opening petri plates can cause lethal laboratory-acquired infection.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -4567,7 +4567,7 @@ var quizBank = {
         "q": "Trichophyton verrucosum ringworm is common in housed dairy calves during winter, spreading via contaminated grooming tools and barn walls.",
         "a": true,
         "e": "True. T. verrucosum arthroconidia remain viable on wooden stanchions and fences for years, spreading rapidly in crowded, unlit winter housing.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -4583,7 +4583,7 @@ var quizBank = {
         "q": "In fungal wet mounts of dermatophyte skin scrapings, the addition of dimethyl sulfoxide (DMSO) to KOH accelerates keratin dissolution without requiring heat.",
         "a": true,
         "e": "True. Formulations containing 20% KOH in 40% DMSO rapidly penetrate and clear thick keratin flakes in 5–10 minutes without bunsen burner heating.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -4591,7 +4591,7 @@ var quizBank = {
         "q": "Aflatoxins are heat-stable molecules that easily survive standard cooking, baking, and feed pelleting temperatures.",
         "a": true,
         "e": "True. Aflatoxins resist thermal destruction up to 250–300°C; standard feed extrusion and cooking processes fail to inactivate them.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -4599,7 +4599,7 @@ var quizBank = {
         "q": "Zearalenone toxicity causes acute hepatic failure and severe pulmonary edema in adult dairy cows.",
         "a": false,
         "e": "False. Zearalenone is non-hepatotoxic and acts as an estrogen analog, producing vulvovaginitis, nymphomania, and reproductive dysfunction in swine.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -4607,7 +4607,7 @@ var quizBank = {
         "q": "Fumonisin B1 inhibits ceramide synthase, causing the intracellular accumulation of toxic free sphinganine and sphingosine.",
         "a": true,
         "e": "True. Fumonisin B1 is a structural analog of sphingoid bases; its competitive inhibition of ceramide synthase elevates the sphinganine-to-sphingosine ratio.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 3
       },
@@ -4615,7 +4615,7 @@ var quizBank = {
         "q": "Ergot sclerotia represent the hardened, dark purple overwintering resting bodies of Claviceps purpurea that replace normal grass seeds in the seed head.",
         "a": true,
         "e": "True. Sclerotia (ergots) are compact masses of hardened fungal mycelium that mimic grain kernels and contain high concentrations of ergot alkaloids.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -4623,7 +4623,7 @@ var quizBank = {
         "q": "Sporidesmin causes primary photosensitization by directly absorbing ultraviolet light in non-pigmented skin without liver involvement.",
         "a": false,
         "e": "False. Facial eczema is a secondary (hepatogenous) photosensitization: sporidesmin damages bile ducts, preventing phylloerythrin biliary excretion.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4631,7 +4631,7 @@ var quizBank = {
         "q": "Pythium insidiosum produces motile, biflagellate aquatic zoospores that are chemotactically attracted to mammalian hair and damaged skin.",
         "a": true,
         "e": "True. In warm water bodies, P. insidiosum releases motile biflagellate zoospores that encyst upon horse or dog skin, invading tissues.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4639,7 +4639,7 @@ var quizBank = {
         "q": "Aflatoxin M1 in dairy milk is completely destroyed by routine commercial batch or HTST pasteurization.",
         "a": false,
         "e": "False. Aflatoxin M1 is heat-stable and survives pasteurization and cheese-making, requiring strict regulatory limits in raw milk (<0.5 ppb).",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4647,7 +4647,7 @@ var quizBank = {
         "q": "Ochratoxin A is primarily excreted unchanged by the kidneys and causes prominent degeneration of renal proximal convoluted tubules.",
         "a": true,
         "e": "True. Ochratoxin A concentrates in proximal renal tubular epithelial cells, causing progressive tubular atrophy, interstitial fibrosis, and glycosuria.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4655,7 +4655,7 @@ var quizBank = {
         "q": "Pythiosis lesions in dogs typically manifest as non-healing cutaneous ulcerations and severe segmental transmural eosinophilic gastrointestinal granulomas.",
         "a": true,
         "e": "True. Ingested zoospores penetrate the canine gastric or intestinal wall, forming dense transmural fibrotic granulomas causing chronic obstruction.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4663,7 +4663,7 @@ var quizBank = {
         "q": "Trichothecene mycotoxins (such as T-2 toxin) are dangerous solely through chronic ingestion and cannot be absorbed through intact skin.",
         "a": false,
         "e": "False. T-2 toxin is a potent dermal contact toxin that rapidly penetrates intact skin, producing contact dermatitis, blistering, and systemic toxicity.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -4671,7 +4671,7 @@ var quizBank = {
         "q": "Slaframine toxicity ('slobbers') in horses is life-threatening and causes immediate bilateral blindness within hours of ingestion.",
         "a": false,
         "e": "False. Slaframine toxicity is rarely fatal; it produces profuse salivation that resolves spontaneously within 24–48 hours upon removing moldy red clover hay.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       }
@@ -4703,9 +4703,10 @@ var quizBank = {
         "q": "The standard primary growth medium used worldwide for the routine isolation and cultivation of pathogenic fungi is ______ Dextrose Agar.",
         "a": [
           "sabouraud",
-          "sda"
+          "sabouraud's",
+          "sabourauds"
         ],
-        "a_display": "Sabouraud Dextrose Agar (SDA)",
+        "a_display": "Sabouraud",
         "e": "Formulated by Raymond Sabouraud in 1892, SDA remains the international benchmark fungal isolation medium.",
         "topicId": "u2-t02",
         "subSection": "u2-s1",
@@ -4743,15 +4744,14 @@ var quizBank = {
         ],
         "a_display": "CYP51 (ERG11)",
         "e": "Point mutations or overexpression of CYP51/ERG11 represent a major mechanism of acquired clinical resistance to azole drugs.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 3
       },
       {
         "q": "A chemical clearing agent commonly used at 10% to 20% concentration to dissolve animal epithelial keratin in skin scrapings is potassium ______.",
         "a": [
-          "hydroxide",
-          "koh"
+          "hydroxide"
         ],
         "a_display": "Potassium hydroxide (KOH)",
         "e": "KOH clears tissue keratin without degrading the alkali-resistant fungal chitin cell wall.",
@@ -4767,7 +4767,7 @@ var quizBank = {
         ],
         "a_display": "Echinocandins (e.g., Caspofungin)",
         "e": "Echinocandins are lipopeptides that act as non-competitive inhibitors of the beta-1,3-glucan synthase enzyme complex.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -4779,7 +4779,7 @@ var quizBank = {
         ],
         "a_display": "Arthroconidia (Arthrospores)",
         "e": "Arthroconidia represent the infectious form of dermatophytes inside hair shafts and Coccidioides in the environment.",
-        "topicId": "u2-t01",
+        "topicId": "u2-t02",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -4803,7 +4803,7 @@ var quizBank = {
         ],
         "a_display": "Griseofulvin",
         "e": "Griseofulvin halts dermatophyte mitosis in metaphase and is incorporated into newly developing keratin.",
-        "topicId": "u2-t03",
+        "topicId": "u2-t01",
         "subSection": "u2-s1",
         "diff": 2
       },
@@ -4827,7 +4827,7 @@ var quizBank = {
         ],
         "a_display": "Reynolds-Braude phenomenon (Germ tube test)",
         "e": "Described by Reynolds and Braude in 1956, germ tube production in serum differentiates C. albicans and C. dubliniensis from other yeasts.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4839,7 +4839,7 @@ var quizBank = {
         ],
         "a_display": "Chlamydospores",
         "e": "Terminal chlamydospores are spherical, thick-walled, and highly refractile, serving as a diagnostic hallmark of C. albicans.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4852,7 +4852,7 @@ var quizBank = {
         ],
         "a_display": "India ink",
         "e": "Colloidal carbon particles in India ink cannot penetrate the large polysaccharide capsule, delineating it clearly against a dark field.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4865,7 +4865,7 @@ var quizBank = {
         ],
         "a_display": "Staib (Birdseed) agar",
         "e": "Guizotia abyssinica seeds contain caffeic acid, which cryptococcal phenoloxidase converts into melanin, coloring colonies dark brown.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4876,7 +4876,7 @@ var quizBank = {
         ],
         "a_display": "Malassezia pachydermatis",
         "e": "M. pachydermatis displays a broad budding base with a distinct collar, producing the classic 'footprint' appearance.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t05",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4888,7 +4888,7 @@ var quizBank = {
         ],
         "a_display": "Brooder pneumonia",
         "e": "Aspergillus fumigatus spores proliferating in damp, warm brooder bedding cause high mortality from nodular pneumonic aspergillosis.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4897,11 +4897,12 @@ var quizBank = {
         "a": [
           "45",
           "forty five",
+          "forty-five",
           "45°"
         ],
         "a_display": "45 degrees",
         "e": "Progressive, symmetric 45-degree dichotomous branching distinguishes Aspergillus from Mucorales (which branch at 90 degrees).",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4914,7 +4915,7 @@ var quizBank = {
         ],
         "a_display": "Epistaxis (Nasal hemorrhage)",
         "e": "Mycotic invasion degrades the arterial wall elastic lamina, producing sudden, massive, and potentially fatal epistaxis.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t04",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4926,7 +4927,7 @@ var quizBank = {
         ],
         "a_display": "Mucorales (Zygomycetes)",
         "e": "Rhizopus, Mucor, and Lichtheimia invade necrotic ruminal blood vessels after acidosis, causing infarction and thrombosis.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t08",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4937,7 +4938,7 @@ var quizBank = {
         ],
         "a_display": "Rhizoids",
         "e": "Rhizoids anchor the fungus to the substrate and arise directly opposite the sporangiophores in Rhizopus.",
-        "topicId": "u2-t05",
+        "topicId": "u2-t08",
         "subSection": "u2-s2",
         "diff": 2
       },
@@ -4949,7 +4950,7 @@ var quizBank = {
         ],
         "a_display": "Sour crop (Moniliasis)",
         "e": "Sour crop occurs after prolonged oral antibiotic therapy or malnutrition, allowing commensal C. albicans to form diphtheritic plaques.",
-        "topicId": "u2-t04",
+        "topicId": "u2-t03",
         "subSection": "u2-s2",
         "diff": 1
       },
@@ -4962,7 +4963,7 @@ var quizBank = {
         ],
         "a_display": "Wood's lamp",
         "e": "Wood's lamp utilizes a nickel oxide filter emitting long-wave UV (365 nm) to excite pteridine pigments in M. canis-infected hair.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -4973,7 +4974,7 @@ var quizBank = {
         ],
         "a_display": "Trichophyton verrucosum",
         "e": "T. verrucosum produces large arthrospores in chains (ectothrix) around hair shafts in cattle.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -4985,7 +4986,7 @@ var quizBank = {
         ],
         "a_display": "Phenol red",
         "e": "Alkaline nitrogenous metabolites released from peptone breakdown shift the phenol red indicator from acidic yellow to red.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -4996,7 +4997,7 @@ var quizBank = {
         ],
         "a_display": "Tuberculate macroconidia",
         "e": "Tuberculate macroconidia (7–15 um) with distinct cylindrical protuberances are diagnostic of H. capsulatum mycelial culture.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -5009,7 +5010,7 @@ var quizBank = {
         ],
         "a_display": "Broad-based budding",
         "e": "The broad neck of attachment (4–5 um) and thick refractile double-contoured wall are characteristic of B. dermatitidis.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -5021,7 +5022,7 @@ var quizBank = {
         ],
         "a_display": "Spherules",
         "e": "Rupture of mature spherules releases hundreds of infectious endospores, each capable of developing into a new spherule.",
-        "topicId": "u2-t07",
+        "topicId": "u2-t06",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -5057,7 +5058,7 @@ var quizBank = {
         ],
         "a_display": "Ectothrix",
         "e": "In ectothrix infections (e.g., M. canis, T. verrucosum), hyphae grow inside the shaft while chains of arthrospores coat the outside cuticle.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 2
       },
@@ -5068,7 +5069,7 @@ var quizBank = {
         ],
         "a_display": "Geophilic",
         "e": "Geophilic dermatophytes inhabit soil, decomposing animal keratin; dogs acquire M. gypseum by digging in contaminated dirt.",
-        "topicId": "u2-t06",
+        "topicId": "u2-t05",
         "subSection": "u2-s3",
         "diff": 1
       },
@@ -5092,7 +5093,7 @@ var quizBank = {
         ],
         "a_display": "Aflatoxin M1",
         "e": "Aflatoxin M1 (M for milk) is a toxic 4-hydroxy metabolite regulated with strict zero-tolerance or <0.5 ppb limits in commercial dairy supplies.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -5105,7 +5106,7 @@ var quizBank = {
         ],
         "a_display": "Zearalenone (F-2 toxin)",
         "e": "Zearalenone mimics 17-beta-estradiol, inducing precocious estrus, ovarian atrophy, and uterine hyperplasia in prepubertal swine.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -5117,20 +5118,20 @@ var quizBank = {
         ],
         "a_display": "Fumonisin B1",
         "e": "Fumonisin B1 disrupts sphingolipid metabolism, causing necrosis in cerebral white matter (ELEM in horses) and acute pulmonary edema (PPE in swine).",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
       {
         "q": "The mycotoxin produced by Claviceps purpurea that causes peripheral vasoconstriction, ischemia, and dry gangrene of the extremities is ______.",
         "a": [
-          "ergot",
-          "ergot alkaloids",
-          "ergotamine"
+          "ergotamine",
+          "ergot alkaloid",
+          "ergot alkaloids"
         ],
         "a_display": "Ergot alkaloids (Ergotamine)",
         "e": "Ergot alkaloids stimulate alpha-adrenergic receptors and serotonin receptors, inducing intense sustained peripheral arterial vasoconstriction.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -5141,7 +5142,7 @@ var quizBank = {
         ],
         "a_display": "Sporidesmin",
         "e": "Sporidesmin causes severe pericholangitis and obliterative cholangitis in the liver, leading to phylloerythrin retention and facial photosensitization.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -5152,7 +5153,7 @@ var quizBank = {
         ],
         "a_display": "Phylloerythrin",
         "e": "Phylloerythrin is a potent endogenous photosensitizing porphyrin that absorbs sunlight in non-pigmented skin, generating cytotoxic free radicals.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -5163,7 +5164,7 @@ var quizBank = {
         ],
         "a_display": "Pythium insidiosum",
         "e": "Pythium insidiosum is an aquatic stramenopile whose motile zoospores encyst in equine skin wounds, producing chronic granulomas.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 1
       },
@@ -5175,7 +5176,7 @@ var quizBank = {
         ],
         "a_display": "Kunkers (Leeches)",
         "e": "Kunkers are firm masses of eosinophilic major basic protein, necrotic cells, and Pythium hyphae that can be enucleated from sinus tracts.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -5187,7 +5188,7 @@ var quizBank = {
         ],
         "a_display": "Tubules",
         "e": "Ochratoxin A causes progressive loss of tubular brush borders, interstitial fibrosis, and renal failure in swine (porcine nephropathy).",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 2
       },
@@ -5199,20 +5200,18 @@ var quizBank = {
         ],
         "a_display": "Slobbers syndrome",
         "e": "Slaframine acts as a parasympathomimetic secretagogue, inducing excessive salivary flow (slobbering) within hours of hay consumption.",
-        "topicId": "u2-t08",
+        "topicId": "u2-t10",
         "subSection": "u2-s4",
         "diff": 1
       },
       {
         "q": "The dark brown, thick-walled, muriform (medlar) bodies that divide by internal septation in chromoblastomycosis are also known as ______ bodies.",
         "a": [
-          "sclerotic",
-          "medlar",
-          "muriform"
+          "sclerotic"
         ],
-        "a_display": "Sclerotic (Medlar / Muriform) bodies",
+        "a_display": "Sclerotic bodies",
         "e": "Sclerotic cells (medlar bodies) are chestnut-brown, thick-walled cells dividing by internal cleavage rather than budding.",
-        "topicId": "u2-t09",
+        "topicId": "u2-t08",
         "subSection": "u2-s4",
         "diff": 3
       }
@@ -5286,7 +5285,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Insertion of foreign DNA into the MCS disrupts the lacZ alpha-peptide open reading frame; without alpha-complementation, inactive beta-galactosidase cannot cleave X-gal to form blue indigo.",
-        "topicId": "u3-t02",
+        "topicId": "u3-t03",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -5300,7 +5299,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "IPTG acts as a non-metabolizable gratuitous inducer; it binds the LacI repressor to induce lac promoter transcription without being degraded by beta-galactosidase.",
-        "topicId": "u3-t02",
+        "topicId": "u3-t03",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -5314,7 +5313,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Active beta-galactosidase hydrolyzes X-gal to galactose and a substituted indoxyl monomer that spontaneously dimerizes into an intense blue insoluble indigo dye.",
-        "topicId": "u3-t02",
+        "topicId": "u3-t03",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -5487,7 +5486,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Which enzyme is added to synthetic oligonucleotide linkers or foreign DNA to add single protruding 3'-adenine (A) overhangs for non-restriction 'TA cloning'?",
+        "q": "Which enzyme is added to blunt-ended PCR amplicons or DNA fragments to add single protruding 3'-adenine (A) overhangs for non-restriction 'TA cloning'?",
         "o": [
           "Taq DNA Polymerase (terminal transferase activity)",
           "Pfu DNA Polymerase (3'-to-5' proofreading domain)",
@@ -5510,7 +5509,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The imidazole rings of six consecutive histidine residues form coordination bonds with immobilized divalent nickel ions (Ni2+-nitrilotriacetic acid / Ni-NTA).",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -5524,7 +5523,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The GST tag binds immobilized reduced glutathione beads; competitive elution with excess free reduced glutathione displaces the recombinant fusion protein.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -5538,7 +5537,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In pET vectors, the gene is under a T7 promoter; IPTG derepresses lacUV5 in BL21(DE3) hosts to express T7 RNA polymerase, which transcribes target mRNA at extreme rates.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -5636,7 +5635,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "High-level overexpression in E. coli often overwhelms host molecular chaperones, causing recombinant polypeptides to aggregate into insoluble inclusion bodies.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -5650,7 +5649,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Southern blotting transfers restriction-digested DNA fragments from an agarose gel to a nitrocellulose or nylon membrane, followed by hybridizing with labeled DNA/RNA probes.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -5664,7 +5663,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Alkaline treatment disrupts hydrogen bonds, converting double-stranded DNA into single-stranded targets that can bind the single-stranded labeled hybridization probe.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5678,7 +5677,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Northern blotting separates RNA on formaldehyde-agarose denaturing gels and transfers it to nylon membranes to measure transcript size and abundance.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -5692,7 +5691,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Western blotting transfers proteins from SDS-PAGE to PVDF or nitrocellulose membranes, using specific antibodies (primary antibody + enzyme-conjugated secondary antibody) for detection.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -5706,7 +5705,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Blocking prevents non-specific adsorption of antibodies to free membrane binding sites, eliminating background noise and false-positive signals.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5720,7 +5719,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Southwestern blotting detects DNA-binding proteins (e.g., transcription factors) separated by SDS-PAGE and blotted onto membranes by probing with labeled double-stranded DNA.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 3
       },
@@ -5734,7 +5733,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Denaturation at 94–95°C melts the hydrogen bonds between complementary strands, producing single-stranded DNA templates for primer binding.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -5748,7 +5747,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Taq polymerase has an enzymatic temperature optimum of 72–75°C, synthesizing approximately 1,000 bases per minute at this temperature.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -5761,8 +5760,8 @@ var quizBank = {
           "Terminal transferase non-templated adenylation"
         ],
         "a": 0,
-        "e": "Taq polymerase possesses 5'->3' exonuclease activity (nicking translation) but lacks 3'->5' exonuclease proofreading, causing misincorporations.",
-        "topicId": "u3-t06",
+        "e": "Taq polymerase possesses 5'->3' exonuclease activity (nick translation) but lacks 3'->5' exonuclease proofreading, causing misincorporations.",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5776,7 +5775,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The Wallace rule estimates Tm for oligonucleotides <=20 nt by counting 2°C for each A or T (two H-bonds) and 4°C for each G or C (three H-bonds).",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5790,7 +5789,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Setting the annealing temperature 3–5°C below the lowest primer Tm ensures stable hybrid formation while minimizing non-specific secondary priming.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5804,7 +5803,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Reverse transcriptase uses an oligo(dT) primer, random hexamers, or specific reverse primer to synthesize a first-strand cDNA copy of RNA genomes or transcripts.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -5818,7 +5817,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The Ct value is the fractional PCR cycle number at which the fluorescent signal emerges above the calculated baseline threshold; lower Ct indicates higher starting target copy number.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5832,7 +5831,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Because PCR amplifies exponentially, a sample with 10-fold more starting template reaches the threshold ~3.32 cycles earlier (lower Ct value).",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5846,7 +5845,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "SYBR Green I fluoresces upon binding the minor groove of ANY double-stranded DNA; non-specific amplicons or primer-dimers generate false-positive fluorescence.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5860,7 +5859,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "A melt curve gradually heats the product; specific amplicons melt cooperatively at a single characteristic Tm peak, whereas primer-dimers melt earlier at lower temperatures.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5874,7 +5873,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In intact TaqMan probes, the 3' quencher absorbs the emission energy of the 5' fluorophore via FRET; cleavage by Taq's 5'->3' exonuclease separates them, releasing fluorescence.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t06",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5888,7 +5887,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "As Taq polymerizes the new strand, its 5'->3' exonuclease activity cleaves the downstream dual-labeled TaqMan probe annealed to the target template.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t06",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5902,7 +5901,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Nested PCR uses two primer sets; even if non-specific products are primed in the first round, the inner primers amplify only the authentic target, providing ultra-high sensitivity and specificity.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5916,7 +5915,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Multiplex PCR incorporates multiple distinct primer pairs in one tube, producing amplicons of different sizes distinguishable on gel or distinct fluorescent probes in qPCR.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -5930,7 +5929,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Touchdown PCR initiates at an annealing temperature higher than primer Tm; only perfectly matched duplexes prime, outcompeting non-specific products as temperature steps down.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5944,7 +5943,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Hot-start uses antibodies, aptamers, or chemical modifications to block Taq polymerase activity at room temperature; Taq is activated only after the initial 95°C heating step.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5958,7 +5957,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Bromophenol blue runs at ~300–500 bp in 1% agarose, providing a visible blue tracking band to monitor electrophoretic progress; xylene cyanol runs at ~4,000 bp.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -5972,7 +5971,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Ethidium bromide inserts between stacked planar base pairs; excitation by UV light transfers energy to the dye, producing intense orange-red fluorescence.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -5986,7 +5985,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Mg2+ coordinates with dNTPs and active-site aspartate residues in Taq polymerase; insufficient Mg2+ yields no product, while excess Mg2+ causes non-specific amplification.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6000,7 +5999,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Primer-dimers result when primers anneal to each other at their 3' ends and are extended by Taq polymerase, creating short (~30–50 bp) competing artifacts.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6014,7 +6013,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Because each cycle ideally doubles the target DNA template, the amplification factor after n cycles is 2ⁿ (yielding ~10⁹-fold amplification after 30 cycles).",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6028,7 +6027,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "LAMP utilizes Bst polymerase (from Geobacillus stearothermophilus), which has high strand-displacement activity, synthesizing loop-forming concatemers isothermally without a thermocycler.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 3
       },
@@ -6042,7 +6041,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The NTC (containing sterile water instead of DNA) must remain completely free of amplification to confirm that reagents and workspace are uncontaminated.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6056,7 +6055,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "DAB is oxidized by HRP in the presence of hydrogen peroxide to form an insoluble brown-black precipitate directly at the site of the immobilized target protein.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6140,7 +6139,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "RFLP detects single-nucleotide polymorphisms or insertions/deletions that create or abolish specific restriction enzyme recognition sites.",
-        "topicId": "u3-t09",
+        "topicId": "u3-t08",
         "subSection": "u3-s3",
         "diff": 1
       },
@@ -6154,7 +6153,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "RAPD uses single 10-mer primers of arbitrary sequence that anneal at low stringency (35–40°C) across random loci throughout unsequenced genomes.",
-        "topicId": "u3-t09",
+        "topicId": "u3-t08",
         "subSection": "u3-s3",
         "diff": 2
       },
@@ -6168,7 +6167,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "MLST sequences ~500 bp internal fragments of seven conserved housekeeping genes; each distinct allele is assigned an integer, generating an allelic profile (Sequence Type).",
-        "topicId": "u3-t09",
+        "topicId": "u3-t08",
         "subSection": "u3-s3",
         "diff": 2
       },
@@ -6406,7 +6405,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "AFLP combines restriction digestion (rare cutter + frequent cutter) with adapter ligation and selective PCR, generating hundreds of reproducible polymorphic bands.",
-        "topicId": "u3-t09",
+        "topicId": "u3-t08",
         "subSection": "u3-s3",
         "diff": 2
       },
@@ -6443,7 +6442,7 @@ var quizBank = {
         "o": [
           "The use of genetically disabled host organisms (e.g., auxotrophic E. coli K-12) and specialized vectors that cannot survive outside controlled laboratory media",
           "The installation of specialized Class III biosafety cabinets, sealed negative-pressure airlocks, and certified high-efficiency HEPA exhaust filtration systems",
-          "Mandatory chemical and thermal decontamination of all effluent liquid streams, sharp instruments, and solid solid-waste bags via certified pressure autoclaving",
+          "Mandatory chemical and thermal decontamination of all effluent liquid streams, sharp instruments, and solid-waste bags via certified pressure autoclaving",
           "Compulsory annual medical surveillance, pre-exposure immunological vaccination, and baseline serum banking for all personnel handling hazardous biological agents"
         ],
         "a": 0,
@@ -6475,7 +6474,7 @@ var quizBank = {
           "A terminal post-transcriptionally added tail of two hundred adenosine residues essential for eukaryotic messenger RNA stability and export"
         ],
         "a": 0,
-        "e": "An ORF begins with a start codon (typically AUG), continues in-frame without premature stops for at least 100 codons, and concludes with a stop codon.",
+        "e": "An ORF begins with a start codon (typically AUG), continues in-frame without internal stop codons (commonly filtered at >=100 codons in genome annotation), and concludes with a stop codon.",
         "topicId": "u3-t09",
         "subSection": "u3-s3",
         "diff": 1
@@ -6502,12 +6501,12 @@ var quizBank = {
         "q": "In blue-white screening, bacterial colonies harboring empty vector plasmids without any foreign insert develop an intense blue color on X-gal plates.",
         "a": true,
         "e": "True. Empty vectors maintain an intact lacZ gene; alpha-complementation occurs, producing active beta-galactosidase that cleaves X-gal into blue indigo.",
-        "topicId": "u3-t02",
+        "topicId": "u3-t03",
         "subSection": "u3-s1",
         "diff": 1
       },
       {
-        "q": "T4 DNA ligase can join blunt-ended DNA fragments as well as cohesive cohesive-ended fragments.",
+        "q": "T4 DNA ligase can join blunt-ended DNA fragments as well as cohesive-ended fragments.",
         "a": true,
         "e": "True. While cohesive end ligation is thermodynamically favored, high concentrations of T4 DNA ligase and PEG can efficiently join blunt DNA ends.",
         "topicId": "u3-t01",
@@ -6566,7 +6565,7 @@ var quizBank = {
         "q": "Histidine-tagged recombinant proteins can be gently eluted from Ni-NTA affinity chromatography columns using high concentrations of free imidazole.",
         "a": true,
         "e": "True. Imidazole structurally resembles the histidine side chain and competitively displaces the polyhistidine-tagged protein from the coordinated nickel ions.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -6582,7 +6581,7 @@ var quizBank = {
         "q": "The lacZ gene segment used for alpha-complementation encodes only the first ~146 amino acids (alpha-peptide) of beta-galactosidase.",
         "a": true,
         "e": "True. The plasmid supplies the short N-terminal alpha-peptide, while the host chromosome supplies the defective omega fragment (lacZDeltaM15) to reconstitute active tetrameric enzyme.",
-        "topicId": "u3-t02",
+        "topicId": "u3-t03",
         "subSection": "u3-s1",
         "diff": 3
       },
@@ -6590,7 +6589,7 @@ var quizBank = {
         "q": "In recombinant expression vectors, the Shine-Dalgarno sequence provides the specific binding site for the host bacterial 30S ribosomal subunit on the transcribed mRNA.",
         "a": true,
         "e": "True. The polypurine Shine-Dalgarno consensus (5'-AGGAGG-3') base-pairs with the 16S rRNA 3' end to align the ribosome on the AUG start codon.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -6598,7 +6597,7 @@ var quizBank = {
         "q": "Inclusion bodies composed of aggregated recombinant protein can be solubilized using strong denaturing agents such as 6 M guanidine-HCl or 8 M urea.",
         "a": true,
         "e": "True. High concentrations of chaotropic denaturants unfold aggregated protein chains; subsequent controlled dialysis allows refolding into biologically active native conformations.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -6606,7 +6605,7 @@ var quizBank = {
         "q": "Northern blotting uses intact genomic double-stranded DNA to detect specific restriction enzyme fragment lengths.",
         "a": false,
         "e": "False. Southern blotting analyzes DNA; Northern blotting specifically analyzes cellular RNA to evaluate gene expression and transcript size.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6614,7 +6613,7 @@ var quizBank = {
         "q": "During PCR cycling, the DNA extension step is typically performed at 72°C because this corresponds to the optimal enzymatic activity of Taq DNA polymerase.",
         "a": true,
         "e": "True. 72°C represents the catalytic optimum where Taq incorporates ~1,000 nucleotides per minute with maximum processivity.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6622,7 +6621,7 @@ var quizBank = {
         "q": "In Real-Time PCR, a higher starting copy number of target template produces a higher Cycle Threshold (Ct) value.",
         "a": false,
         "e": "False. Higher starting target template copies reach the fluorescence threshold in FEWER cycles, resulting in a LOWER Ct value.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6630,7 +6629,7 @@ var quizBank = {
         "q": "TaqMan hydrolysis probes produce a fluorescent signal only after the probe is cleaved by the 5' to 3' exonuclease activity of Taq DNA polymerase.",
         "a": true,
         "e": "True. Cleavage physically separates the 5' reporter fluorophore from the 3' quencher, ending FRET and liberating fluorescence proportional to amplicon accumulation.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t06",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6638,7 +6637,7 @@ var quizBank = {
         "q": "SYBR Green I dye discriminates between authentic target PCR amplicons and primer-dimer artifacts, fluorescing only with the authentic target.",
         "a": false,
         "e": "False. SYBR Green I binds non-specifically to the minor groove of ANY double-stranded DNA; primer-dimers fluoresce identically, necessitating melting curve analysis.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6646,7 +6645,7 @@ var quizBank = {
         "q": "Reverse transcriptase enzyme possesses DNA-dependent RNA polymerase activity.",
         "a": false,
         "e": "False. Reverse transcriptase is an RNA-dependent DNA polymerase; it uses an RNA template to synthesize complementary DNA (cDNA).",
-        "topicId": "u3-t06",
+        "topicId": "u3-t07",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6654,7 +6653,7 @@ var quizBank = {
         "q": "Nested PCR requires two separate, consecutive rounds of PCR amplification using two distinct sets of oligonucleotide primers.",
         "a": true,
         "e": "True. The second round uses 'internal' primers that anneal inside the first-round amplicon, ensuring that only genuine target sequences amplify.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6662,7 +6661,7 @@ var quizBank = {
         "q": "In primer design, the 3' end of the primer must have significant complementarity with itself to promote primer-dimer formation.",
         "a": false,
         "e": "False. Primer 3' self-complementarity must be strictly avoided because 3' complementarity drives severe primer-dimer artifacts and template amplification failure.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6670,7 +6669,7 @@ var quizBank = {
         "q": "A single discrete peak on a SYBR Green dissociation melt curve indicates a pure, homogenous PCR amplicon.",
         "a": true,
         "e": "True. A sharp, single melting curve peak confirms that a single specific double-stranded DNA product with uniform melting temperature was generated.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6678,7 +6677,7 @@ var quizBank = {
         "q": "In Western blotting, secondary antibodies are commonly conjugated to enzymes such as Horseradish Peroxidase (HRP) or Alkaline Phosphatase (AP) for signal detection.",
         "a": true,
         "e": "True. Enzyme-conjugated secondary antibodies recognize the Fc region of the primary antibody, catalyzing chemiluminescent (ECL) or chromogenic reactions.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -6686,7 +6685,7 @@ var quizBank = {
         "q": "Touchdown PCR increases reaction specificity by gradually increasing the annealing temperature from 50°C to 70°C over successive cycles.",
         "a": false,
         "e": "False. Touchdown PCR DECREASES the annealing temperature (e.g., from 65°C down to 55°C) across initial cycles to favor specific priming first.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6694,15 +6693,15 @@ var quizBank = {
         "q": "Ethidium bromide is a known potent mutagen and teratogen because it intercalates between adjacent stacked planar base pairs of double-stranded DNA.",
         "a": true,
         "e": "True. Intercalation unwinds the DNA helix and distorts its spatial geometry, causing frameshift mutations during replication and transcription.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
       {
-        "q": "Hot-Start PCR is accomplished by adding Taq polymerase to the reaction tube after the denaturation step has already been completed.",
+        "q": "Modern automated Hot-Start PCR requires opening the reaction tube to add Taq polymerase after the denaturation step has already been completed.",
         "a": false,
         "e": "False. Modern hot-start uses chemical or antibody inhibitors that release active Taq upon heating to 95°C, allowing all reagents to be assembled in advance.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6710,7 +6709,7 @@ var quizBank = {
         "q": "Loop-Mediated Isothermal Amplification (LAMP) requires a sophisticated automated thermal cycler to alternate temperatures between 95°C and 55°C.",
         "a": false,
         "e": "False. LAMP operates ISOTHERMALLY at a single steady temperature (60–65°C) in a simple water bath or heating block, eliminating the need for a thermocycler.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6718,7 +6717,7 @@ var quizBank = {
         "q": "In Western blotting, transfer of proteins from polyacrylamide gel to PVDF membrane is driven by an electric current flowing toward the positive anode.",
         "a": true,
         "e": "True. Because SDS coats proteins with a uniform negative charge, proteins migrate toward the positive electrode (anode), embedding into the membrane.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -6750,7 +6749,7 @@ var quizBank = {
         "q": "Multilocus Sequence Typing (MLST) relies on sequencing hypervariable outer surface protein genes that change rapidly under host immune pressure.",
         "a": false,
         "e": "False. MLST analyzes highly CONSERVED essential housekeeping metabolic genes that accumulate neutral point mutations slowly, establishing stable evolutionary lineages.",
-        "topicId": "u3-t09",
+        "topicId": "u3-t08",
         "subSection": "u3-s3",
         "diff": 2
       },
@@ -6830,7 +6829,7 @@ var quizBank = {
         "q": "Random Amplified Polymorphic DNA (RAPD) markers are codominant markers capable of distinguishing heterozygotes from homozygotes on an agarose gel.",
         "a": false,
         "e": "False. RAPD markers are DOMINANT markers (presence vs absence of a band); they cannot differentiate between homozygous present and heterozygous individuals.",
-        "topicId": "u3-t09",
+        "topicId": "u3-t08",
         "subSection": "u3-s3",
         "diff": 3
       },
@@ -6888,7 +6887,7 @@ var quizBank = {
         ],
         "a_display": "lacZ (Beta-galactosidase)",
         "e": "Foreign DNA insertion disrupts the lacZ reading frame, abolishing alpha-complementation and forming white colonies on X-gal.",
-        "topicId": "u3-t02",
+        "topicId": "u3-t03",
         "subSection": "u3-s1",
         "diff": 1
       },
@@ -6900,7 +6899,7 @@ var quizBank = {
         ],
         "a_display": "X-gal (5-bromo-4-chloro-3-indolyl-beta-D-galactopyranoside)",
         "e": "X-gal cleavage releases free indoxyl monomers that oxidize to form an insoluble 5,5'-dibromo-4,4'-dichloro-indigo blue pigment.",
-        "topicId": "u3-t02",
+        "topicId": "u3-t03",
         "subSection": "u3-s1",
         "diff": 1
       },
@@ -6911,7 +6910,7 @@ var quizBank = {
         ],
         "a_display": "IPTG (Isopropyl-beta-D-1-thiogalactopyranoside)",
         "e": "IPTG binds the lac repressor without being broken down by beta-galactosidase, ensuring sustained promoter transcription.",
-        "topicId": "u3-t02",
+        "topicId": "u3-t03",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -6983,11 +6982,12 @@ var quizBank = {
           "his",
           "his-tag",
           "polyhistidine",
+          "histidine",
           "6xhis"
         ],
         "a_display": "His-tag (6xHis)",
         "e": "His-tagged proteins are bound to Ni-NTA agarose beads and eluted using competitive concentrations of imidazole.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 1
       },
@@ -6998,7 +6998,7 @@ var quizBank = {
         ],
         "a_display": "Imidazole",
         "e": "Imidazole mimics the histidine side chain and displaces polyhistidine tags from coordinated Ni2+ ions on the resin.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -7022,7 +7022,7 @@ var quizBank = {
         ],
         "a_display": "Inclusion bodies",
         "e": "Inclusion bodies require solubilization with denaturants (urea or guanidine-HCl) and refolding to recover native enzymatic activity.",
-        "topicId": "u3-t04",
+        "topicId": "u3-t02",
         "subSection": "u3-s1",
         "diff": 2
       },
@@ -7035,7 +7035,7 @@ var quizBank = {
         ],
         "a_display": "Southern blotting",
         "e": "Southern blotting revolutionized molecular genetics by permitting identification of specific restriction fragments among millions of genomic fragments.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7048,7 +7048,7 @@ var quizBank = {
         ],
         "a_display": "Northern blotting",
         "e": "Northern blotting measures gene transcription, alternative splicing variants, and mRNA size in target tissues.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7061,7 +7061,7 @@ var quizBank = {
         ],
         "a_display": "Western blotting",
         "e": "Western blotting (immunoblotting) confirms diagnostic antibody responses (e.g., in Lyme disease, BSE, and retroviral infections).",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7073,7 +7073,7 @@ var quizBank = {
         ],
         "a_display": "Taq DNA polymerase",
         "e": "Isolated by Thomas Brock and Chien, Taq polymerase remains stable at 95°C, automating PCR cycling.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7085,7 +7085,7 @@ var quizBank = {
         ],
         "a_display": "Annealing",
         "e": "During annealing, thermodynamic conditions allow forward and reverse primers to hybridize specifically to flanking template regions.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7098,7 +7098,7 @@ var quizBank = {
         ],
         "a_display": "Wallace rule",
         "e": "The Wallace rule estimates oligonucleotide Tm by accounting for 2 hydrogen bonds in AT pairs and 3 in GC pairs.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -7112,7 +7112,7 @@ var quizBank = {
         ],
         "a_display": "Cycle threshold (Ct / Cq)",
         "e": "Ct values are inversely proportional to target quantity; lower Ct values reflect higher initial target DNA copies.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -7125,7 +7125,7 @@ var quizBank = {
         ],
         "a_display": "SYBR Green I",
         "e": "SYBR Green I fluoresces >1,000-fold more when bound to dsDNA than when free in solution, tracking bulk amplicon accumulation.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7137,7 +7137,7 @@ var quizBank = {
         ],
         "a_display": "Energy (FRET)",
         "e": "In FRET, excitation energy of the 5' reporter fluorophore is non-radiatively absorbed by the nearby 3' quencher molecule.",
-        "topicId": "u3-t07",
+        "topicId": "u3-t06",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -7149,7 +7149,7 @@ var quizBank = {
         ],
         "a_display": "Nested PCR",
         "e": "Nested PCR dramatically increases diagnostic sensitivity and specificity, detecting single pathogen copies.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -7161,7 +7161,7 @@ var quizBank = {
         ],
         "a_display": "Multiplex PCR",
         "e": "Multiplex PCR permits simultaneous detection of multiple viral or bacterial pathogens in a single clinical diagnostic run.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7173,7 +7173,7 @@ var quizBank = {
         ],
         "a_display": "Touchdown PCR",
         "e": "Touchdown PCR enriches for specific target amplicons in early high-stringency cycles before lower-stringency extension.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 2
       },
@@ -7185,7 +7185,7 @@ var quizBank = {
         ],
         "a_display": "Primer-dimers",
         "e": "Primer-dimers compete with the target template for Taq polymerase and dNTPs, reducing target detection sensitivity.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7193,12 +7193,12 @@ var quizBank = {
         "q": "In Western blotting, the blocking reagent commonly prepared at 5% concentration to saturate non-specific protein binding sites on the membrane is non-fat dry ______.",
         "a": [
           "milk",
-          "bovine serum albumin",
-          "bsa"
+          "skim milk",
+          "milk powder"
         ],
-        "a_display": "Milk (or BSA)",
+        "a_display": "Milk",
         "e": "Casein proteins in non-fat dry milk coat vacant membrane binding sites, blocking non-specific antibody adsorption.",
-        "topicId": "u3-t05",
+        "topicId": "u3-t04",
         "subSection": "u3-s2",
         "diff": 1
       },
@@ -7210,7 +7210,7 @@ var quizBank = {
         ],
         "a_display": "Bst DNA polymerase",
         "e": "Bst polymerase displaces downstream DNA strands during synthesis, enabling isothermal loop-mediated exponential amplification.",
-        "topicId": "u3-t06",
+        "topicId": "u3-t05",
         "subSection": "u3-s2",
         "diff": 3
       },
@@ -7227,7 +7227,7 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "In Sanger sequencing, dideoxynucleotides lack a ______ group at the 3' position of the ribose ring, preventing subsequent phosphodiester bond formation.",
+        "q": "In Sanger sequencing, dideoxynucleotides lack a ______ group at the 3' position of the deoxyribose ring, preventing subsequent phosphodiester bond formation.",
         "a": [
           "hydroxyl",
           "oh",
@@ -7259,7 +7259,7 @@ var quizBank = {
         ],
         "a_display": "Multilocus Sequence Typing (MLST)",
         "e": "MLST profiles define discrete Sequence Types (ST), providing global molecular epidemiology standards for Salmonella, MRSA, and Campylobacter.",
-        "topicId": "u3-t09",
+        "topicId": "u3-t08",
         "subSection": "u3-s3",
         "diff": 2
       },
@@ -7294,7 +7294,7 @@ var quizBank = {
           "expect"
         ],
         "a_display": "E-value (Expect value)",
-        "e": "Lower E-values reflect higher statistical significance; an E-value of zero denotes an exact match.",
+        "e": "Lower E-values reflect higher statistical significance; an E-value approaching zero denotes an extremely significant, non-random alignment.",
         "topicId": "u3-t09",
         "subSection": "u3-s3",
         "diff": 1
@@ -7391,7 +7391,7 @@ var quizBank = {
         ],
         "a_display": "RAPD",
         "e": "RAPD quickly generates DNA fingerprints across unsequenced bacterial or fungal genomes at low annealing temperatures.",
-        "topicId": "u3-t09",
+        "topicId": "u3-t08",
         "subSection": "u3-s3",
         "diff": 2
       }
@@ -7520,7 +7520,7 @@ var quizBank = {
           "Properdin factor P stabilizer"
         ],
         "a": 0,
-        "e": "The collagenous stalks of C1q bind to adjacent Fc domains of antigen-complexed IgM or clustered IgG, activating C1r and C1s serine proteases.",
+        "e": "The globular heads of C1q bind to adjacent Fc domains of antigen-complexed IgM or clustered IgG, activating C1r and C1s serine proteases.",
         "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 1
@@ -7722,7 +7722,7 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "Which antibody class is the principal immunoglobulin present in mucosal secretions (saliva, tears, bile, colostrum) and is protected from proteolytic cleavage by a Secretory Component?",
+        "q": "Which antibody class is the principal immunoglobulin present in mucosal secretions (saliva, tears, bile, intestinal and respiratory mucus) and is protected from proteolytic cleavage by a Secretory Component?",
         "o": [
           "Secretory IgA (sIgA)",
           "Pentameric IgM (pIgM)",
@@ -8035,7 +8035,7 @@ var quizBank = {
           "Interferon-gamma (IFN-gamma)",
           "Interleukin-4 (IL-4 cytokine)",
           "Interleukin-10 (IL-10 factor)",
-          "Transforming Growth Factor-b"
+          "Transforming Growth Factor-beta (TGF-beta)"
         ],
         "a": 0,
         "e": "IFN-gamma is the signature Th1 cytokine; it activates microbicidal nitric oxide (iNOS) and ROI synthesis in macrophages to eliminate intracellular microbes.",
@@ -8186,7 +8186,7 @@ var quizBank = {
       {
         "q": "What is the primary shock organ that suffers acute venous pooling and hepatic congestion during systemic anaphylaxis in the dog?",
         "o": [
-          "Liver and hepatic veins (hepatic hepatic outflow sphincter constriction)",
+          "Liver and hepatic veins (hepatic outflow sphincter constriction)",
           "Lungs and bronchial airways (intense smooth muscle bronchoconstriction)",
           "Heart and right atrium (severe myocardial conduction nodal depression)",
           "Urinary bladder and urethra (intense detrusor muscle hypercontraction)"
@@ -8268,7 +8268,7 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "The transient bilateral corneal edema ('Blue Eye' phenomenon) observed in dogs infected with or vaccinated with unmodified live Canine Adenovirus Type 1 (CAV-1) is a manifestation of:",
+        "q": "The transient corneal edema (unilateral or bilateral, 'Blue Eye' phenomenon) observed in dogs infected with or vaccinated with unmodified live Canine Adenovirus Type 1 (CAV-1) is a manifestation of:",
         "o": [
           "Type III Hypersensitivity (immune complex deposition in the anterior uvea and corneal endothelium)",
           "Type I Hypersensitivity (mast cell degranulation triggering acute ocular edema and conjunctival chemosis)",
@@ -8422,7 +8422,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "In Agar Gel Immunodiffusion (AGID / Ouchterlony assay), what precipitin line pattern is observed when two adjacent antigen wells contain identical, cross-reactive epitopes?",
+        "q": "In Agar Gel Immunodiffusion (AGID / Ouchterlony assay), what precipitin line pattern is observed when two adjacent antigen wells contain serologically identical epitopes?",
         "o": [
           "A smooth, continuous arc of identity without any spur formation",
           "Two intersecting crossed precipitation lines of non-identity",
@@ -8450,7 +8450,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "In diagnostic serology, what false-negative phenomenon occurs in tube agglutination tests when extreme antibody excess inhibits cross-linking and precipitation?",
+        "q": "In diagnostic serology, what false-negative phenomenon occurs in tube agglutination tests when extreme antibody excess inhibits cross-linking and agglutination?",
         "o": [
           "Prozone phenomenon",
           "Postzone phenomenon",
@@ -8670,9 +8670,9 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "In chickens, surgical removal of the Bursa of Fabricius on the day of hatching abolishes humoral antibody responses while leaving cell-mediated immunity intact.",
+        "q": "In chickens, surgical removal of the Bursa of Fabricius on the day of hatching severely impairs humoral antibody responses while leaving cell-mediated immunity intact.",
         "a": true,
-        "e": "True. Classic experiments by Bruce Glick demonstrated that neonatal bursectomy prevents B-cell development, abolishing antibody synthesis without impairing T cells.",
+        "e": "True. Classic experiments by Bruce Glick demonstrated that neonatal bursectomy severely impairs B-cell development and antibody synthesis without impairing T cells (complete abolition requires embryonic or chemical bursectomy before peripheral seeding).",
         "topicId": "u4-t01",
         "subSection": "u4-s1",
         "diff": 2
@@ -9054,7 +9054,7 @@ var quizBank = {
           "porcine"
         ],
         "a_display": "Pig (Swine)",
-        "e": "Pigs possess inverted lymph nodes; lymphocytes exit directly into blood capillaries rather than through efferent lymphatic vessels.",
+        "e": "Pigs possess inverted lymph nodes; lymphocytes re-enter the bloodstream directly via high endothelial venules, leaving efferent lymph nearly acellular.",
         "topicId": "u4-t01",
         "subSection": "u4-s1",
         "diff": 1
@@ -9280,7 +9280,8 @@ var quizBank = {
       {
         "q": "The official genetic designation for the Bovine Major Histocompatibility Complex is ______.",
         "a": [
-          "bola"
+          "bola",
+          "bovine leukocyte antigen"
         ],
         "a_display": "BoLA (Bovine Leukocyte Antigen)",
         "e": "BoLA genes determine disease resistance and vaccine responses in cattle.",
@@ -9353,7 +9354,10 @@ var quizBank = {
         "a": [
           "fcepsilonri",
           "fc epsilon ri",
-          "fc-epsilon-ri"
+          "fc-epsilon-ri",
+          "fceri",
+          "fcer1",
+          "fc epsilon r1"
         ],
         "a_display": "FcepsilonRI",
         "e": "FcepsilonRI binds monomeric IgE with sub-nanomolar affinity, sensitizing mast cells for allergic triggering.",
@@ -9547,8 +9551,7 @@ var quizBank = {
         "q": "The most common mineral adjuvant incorporated into veterinary vaccines to form an antigen depot is aluminum ______ (alum).",
         "a": [
           "hydroxide",
-          "phosphate",
-          "oxide"
+          "phosphate"
         ],
         "a_display": "Hydroxide (Alum)",
         "e": "Alum precipitates antigen into microscopic particles that recruit dendritic cells and stimulate high antibody titers.",
@@ -9631,7 +9634,7 @@ var quizBank = {
       {
         "q": "What cytopathic effect (CPE) is defined by the fusion of infected neighboring cell membranes, producing massive multinucleated giant cells?",
         "o": [
-          "Syncytium formation (Polykayocyte formation)",
+          "Syncytium formation (Polykaryocyte formation)",
           "Pyknosis and karyorrhexis of infected nuclei",
           "Discrete micro-plaque focal clearing formation",
           "Cell rounding and detachment from monolayer"
@@ -9819,7 +9822,7 @@ var quizBank = {
           "Contain foreign host-derived oncogenes that induce rapid neoplastic cellular transformation and contact-inhibition loss in primary fibroblast cultures"
         ],
         "a": 0,
-        "e": "DI particles carry truncated genomes that replicate rapidly by parasiting wild-type helper virus replication enzymes, interfering with normal viral yields.",
+        "e": "DI particles carry truncated genomes that replicate rapidly by parasitizing wild-type helper virus replication enzymes, interfering with normal viral yields.",
         "topicId": "u5-t05",
         "subSection": "u5-s1",
         "diff": 3
@@ -10189,7 +10192,7 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "In young calves, piglets, and lambs infected with Foot-and-Mouth Disease Virus, sudden death without blister formation is caused by acute acute myocardial necrosis producing which pathognomonic lesion?",
+        "q": "In young calves, piglets, and lambs infected with Foot-and-Mouth Disease Virus, sudden death without blister formation is caused by acute myocardial necrosis producing which pathognomonic lesion?",
         "o": [
           "'Tiger Heart' (myocarditis with grayish-yellow striped myocardial degeneration)",
           "'Blackleg' (crepitant emphysematous necrotizing myositis of the upper hindquarter muscles)",
@@ -10315,7 +10318,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Which alphavirus transmitted by mosquitoes produces the highest equine and human case-fatality rate (70–90%) among the equine encephalitides?",
+        "q": "Which alphavirus transmitted by mosquitoes produces the highest equine (70–90%) and human (30–70%) case-fatality rate among the equine encephalitides?",
         "o": [
           "Eastern Equine Encephalomyelitis Virus (EEEV)",
           "Western Equine Encephalomyelitis Virus (WEEV)",
@@ -10525,7 +10528,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "In young puppies under 8 weeks of age infected in utero or during early neonacy, Canine Parvovirus-2 can cause sudden death due to:",
+        "q": "In young puppies under 8 weeks of age infected in utero or during the early neonatal period, Canine Parvovirus-2 can cause sudden death due to:",
         "o": [
           "Acute non-suppurative myocarditis with basophilic intranuclear inclusion bodies",
           "Massive acute hepatocellular necrosis with widespread icterus and hepatic lipidosis",
@@ -10547,7 +10550,7 @@ var quizBank = {
           "Thoracolumbar spina bifida (due to defective vertebral arch formation in early gestation)"
         ],
         "a": 0,
-        "e": "FPV destroys dividing neuroblasts in the subplasial external germinal layer of the neonatal cerebellum, resulting in permanent cerebellar hypoplasia and ataxia.",
+        "e": "FPV destroys dividing neuroblasts in the subpial external germinal layer of the neonatal cerebellum, resulting in permanent cerebellar hypoplasia and ataxia.",
         "topicId": "u5-t27",
         "subSection": "u5-s4",
         "diff": 2
@@ -10567,7 +10570,7 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "In cattle, Bovine Papillomavirus Type 2 (BPV-2) and Type 4 (BPV-4) act as co-carcinogens with which toxic pasture plant to induce bladder cancer and Enzootic Hematuria?",
+        "q": "In cattle, Bovine Papillomavirus Type 2 (BPV-2) acts as a co-carcinogen with which toxic pasture plant to induce urinary bladder cancer and Enzootic Hematuria (while BPV-4 induces alimentary carcinoma)?",
         "o": [
           "Bracken fern (Pteridium aquilinum / ptaquiloside)",
           "Sweet clover (Melilotus alba / dicoumarol toxin)",
@@ -11272,7 +11275,7 @@ var quizBank = {
           "The only site where fully infectious, cell-free virus is produced and shed in feather dander",
           "The exclusive primary anatomical site where the lyophilized commercial vaccine is administered",
           "The principal site of multicentric malignant lymphoma formation and organomegaly in adult hens",
-          "The only avian tissue suitable for collecting diagnostic diagnostic agar gel immunodiffusion serum"
+          "The only avian tissue suitable for collecting diagnostic agar gel immunodiffusion serum"
         ],
         "a": 0,
         "e": "Elsewhere MDV is strongly cell-associated. Dander from infected birds carries virus that stays infective in poultry houses for months.",
@@ -11355,7 +11358,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Syncytia formation occurs when viral fusion proteins expressed on the host plasma membrane promote fusion between adjacent uninfected cells.",
+        "q": "Syncytia formation occurs when viral fusion proteins expressed on the host plasma membrane promote fusion between infected cells and adjacent cells.",
         "a": true,
         "e": "True. Paramyxoviruses (NDV, PPR, CDV) express F proteins that fuse plasma membranes at physiological pH, forming multinucleated giant syncytia.",
         "topicId": "u5-t06",
@@ -11469,7 +11472,7 @@ var quizBank = {
       {
         "q": "Canine Distemper Virus causes both intracytoplasmic and intranuclear eosinophilic inclusion bodies in epithelial and glial cells.",
         "a": true,
-        "e": "True. CDV is unique in forming BOTH intracytoplasmic and intranuclear eosinophilic inclusions in respiratory, urinary, and brain tissues.",
+        "e": "True. CDV characteristically forms BOTH intracytoplasmic and intranuclear eosinophilic inclusions in respiratory, urinary, and brain tissues.",
         "topicId": "u5-t11",
         "subSection": "u5-s2",
         "diff": 2
@@ -11491,7 +11494,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Foot-and-Mouth Disease infects horses, producing severe vesicular stomatitis and hooves sloughing.",
+        "q": "Foot-and-Mouth Disease infects horses, producing severe vesicular stomatitis and hoof sloughing.",
         "a": false,
         "e": "False. Equids (horses, donkeys, mules) possess natural physiological resistance to FMDV and NEVER contract Foot-and-Mouth Disease.",
         "topicId": "u5-t15",
@@ -11515,7 +11518,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Bovine Ephemeral Fever ('Three-day sickness') is a non-fatal, insect-transmitted rhabdoviral disease characterized by sudden fever, joint stiffness, and recovery within 72 hours.",
+        "q": "Bovine Ephemeral Fever ('Three-day sickness') is a low-mortality, insect-transmitted rhabdoviral disease characterized by sudden fever, joint stiffness, and recovery within 72 hours.",
         "a": true,
         "e": "True. BEFV causes an acute, high-morbidity, low-mortality febrile disease of cattle that typically resolves spontaneously in 3 days.",
         "topicId": "u5-t12",
@@ -11539,7 +11542,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Feline Coronavirus undergoes spontaneous de novo mutation within an individual cat's monocytes/macrophages to give rise to Feline Infectious Peritonitis virus.",
+        "q": "Feline Coronavirus undergoes spontaneous de novo mutation within an infected cat, acquiring tropism for monocytes/macrophages to give rise to Feline Infectious Peritonitis virus.",
         "a": true,
         "e": "True. FIP is not typically transmitted directly; it arises in vivo from internal mutations in the spike or 3c/7b accessory genes of feline enteric coronavirus.",
         "topicId": "u5-t17",
@@ -11565,7 +11568,7 @@ var quizBank = {
       {
         "q": "Bovine Herpesvirus-1 can remain latent inside trigeminal nerve ganglia for the entire lifetime of a recovered animal, reactivating during corticosteroid stress.",
         "a": true,
-        "e": "True. Latency-related transcripts maintain BHV-1 in sensory neurons; transport of corticosteroids during shipping stress reactivates infectious viral shedding.",
+        "e": "True. Latency-related transcripts maintain BHV-1 in sensory neurons; transport/shipping stress or exogenous corticosteroid administration reactivates infectious viral shedding.",
         "topicId": "u5-t23",
         "subSection": "u5-s4",
         "diff": 1
@@ -11573,7 +11576,7 @@ var quizBank = {
       {
         "q": "Marek's Disease is an immunosuppressive and oncogenic herpesvirus disease characterized by T-cell lymphomas and peripheral nerve enlargement in poultry.",
         "a": true,
-        "e": "True. MDV integrates its meq oncogene into host CD4+ T lymphocytes, producing visceral lymphomas and neural infiltration.",
+        "e": "True. MDV integrates into host CD4+ T lymphocytes and expresses its meq oncogene, producing visceral lymphomas and neural infiltration.",
         "topicId": "u5-t24",
         "subSection": "u5-s4",
         "diff": 1
@@ -11683,7 +11686,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Hendra virus was first discovered in Australia, causing acute respiratory illness and fatal neurological disease in horses and incontact veterinarians.",
+        "q": "Hendra virus was first discovered in Australia, causing acute respiratory illness and fatal neurological disease in horses and in-contact veterinarians.",
         "a": true,
         "e": "True. In 1994, Hendra virus spilled over from flying foxes (bats) to thoroughbred horses and stable workers in Hendra, Australia.",
         "topicId": "u5-t32",
@@ -11912,7 +11915,8 @@ var quizBank = {
       {
         "q": "The genetic variation in segmented RNA viruses that results from the reassortment of entire gene segments between co-infecting strains is termed antigenic ______.",
         "a": [
-          "shift"
+          "shift",
+          "antigenic shift"
         ],
         "a_display": "Antigenic shift",
         "e": "Antigenic shift introduces novel hemagglutinin subtypes into naive animal or human populations, precipitating pandemics.",
@@ -11979,7 +11983,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Rotaviruses possess an 11-segmented double-stranded RNA genome that resembles a ______ under negative-stain electron microscopy.",
+        "q": "Rotaviruses possess an 11-segmented double-stranded RNA genome and a virion that resembles a ______ under negative-stain electron microscopy.",
         "a": [
           "wheel",
           "cartwheel"
@@ -12196,7 +12200,7 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Marek's Disease Virus integrates its oncogene designated as ______ into host T lymphocytes to induce lymphomas.",
+        "q": "Marek's Disease Virus integrates into host T-cell telomeres and expresses its viral oncogene designated as ______ to induce lymphomas.",
         "a": [
           "meq"
         ],
@@ -12295,6 +12299,7 @@ var quizBank = {
         "q": "The in vitro diagnostic phenomenon where red blood cells adhere in rosettes around ASFV-infected macrophages is ______.",
         "a": [
           "hemadsorption",
+          "haemadsorption",
           "had"
         ],
         "a_display": "Hemadsorption (HAD)",
@@ -12319,6 +12324,7 @@ var quizBank = {
         "q": "Bovine Leukemia Virus causes adult multicentric lymphosarcomas in cattle, commonly termed Enzootic Bovine ______ (EBL).",
         "a": [
           "leukosis",
+          "leucosis",
           "leukosis (ebl)"
         ],
         "a_display": "Leukosis (EBL)",
@@ -12519,7 +12525,8 @@ var quizBank = {
       {
         "q": "A deletion mutant of TGE virus that causes only mild respiratory infection but gives cross-protection against TGE is porcine ______ coronavirus.",
         "a": [
-          "respiratory"
+          "respiratory",
+          "prcv"
         ],
         "a_display": "Porcine respiratory coronavirus (PRCV)",
         "e": "PRCV lost part of the spike gene, so it no longer infects the intestine. Its spread has greatly reduced TGE in many countries.",
@@ -12534,7 +12541,7 @@ var quizBank = {
           "opisthotonos"
         ],
         "a_display": "Opisthotonus",
-        "e": "Death often occurs within an hour of the first signs, so the 'dead in back' posture in young ducklings is a strong field clue.",
+        "e": "Death often occurs within an hour of the first signs, so the 'head drawn back' posture in young ducklings is a strong field clue.",
         "topicId": "u5-t18",
         "subSection": "u5-s3",
         "diff": 2

@@ -97,7 +97,16 @@ D:\VET MICROBIOLOGY APPLICATION\
 │   ├── data-why.JS            Mechanism-first WHY entries
 │   ├── data-qa.JS             Written-exam Q&A bank
 │   ├── data-quiz.JS           Quiz question bank
+│   ├── data-images.js         Visual Atlas (Wikimedia Commons figures for theory/practical topics)
 │   └── events-data.js         Department announcements & academic updates
+│
+├── revision/                  Standalone printable high-yield revision sheets (Units 1–5 + shared theme)
+│   ├── unit1-bacteriology.html
+│   ├── unit2-mycology.html
+│   ├── unit3-biotechnology.html
+│   ├── unit4-immunology.html
+│   ├── unit5-virology.html
+│   └── _shared-theme.html
 │
 ├── js/
 │   ├── store.js               localStorage layer. ALL keys prefixed "vmicro-"
@@ -105,7 +114,7 @@ D:\VET MICROBIOLOGY APPLICATION\
 │   ├── pwa.js                 Release checks, automatic refresh, install and offline UI
 │   ├── quiz.js                Quiz engine (window.quizApp)
 │   ├── dashboard.js           Analytics (window.dashboardApp)
-│   ├── glossary.js            209+ term UG dictionary + tooltip decorator + SpeechSynthesis
+│   ├── glossary.js            690-term UG dictionary + tooltip decorator + SpeechSynthesis
 │   ├── search.js              Global search engine (Ctrl+K)
 │   ├── deep-guide.js          Contextual deep guide overlay controller
 │   └── events.js              Department announcements renderer
@@ -161,3 +170,4 @@ D:\VET MICROBIOLOGY APPLICATION\
 - The generator hashes the site's HTML, CSS, JS and JSON files plus other files in `data/`. It excludes the `repo/` mirror and generated version values so unchanged inputs produce the same hash. The generated hash goes into `version.json`, the `app-version` meta tag, and local `<script>` and `<link>` URLs in `index.html`. Keep the worker's precache list current when adding a new core asset.
 - `js/pwa.js` checks the site's relative `version.json` on page load, window focus, reconnect and every two minutes. A changed hash shows a small notice, removes outdated app caches, updates the worker and fetches the current page fresh. The page reloads once when the new HTML is available and keeps saved progress, notes and settings in `localStorage`.
 - `service-worker.js` activates immediately and serves same-origin assets from the network first with `cache: 'no-store'`. Cached assets provide the offline fallback. Requests for `version.json` or with `update_check` go straight to the network. All registration URLs work under the GitHub Pages project subpath.
+- **Paper I (Units 1–3) Accuracy & Alignment Audit:** All Units 1–3 Theory, Practical, WHY, Q&A, Quiz, Revision HTML sheets, Glossary, and Visual Atlas figures have been audited word-by-word against veterinary microbiology exam standards. Misaligned `topicId`s in `quizBank["unit-1"]` through `quizBank["unit-3"]` were remapped in-place (preserving exact array positions for `vmicro-` localStorage progress compatibility).

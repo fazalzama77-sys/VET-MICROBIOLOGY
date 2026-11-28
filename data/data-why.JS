@@ -36,7 +36,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-1",
     "comparison": "Ovine vs Caprine",
-    "why": "In sheep with enterotoxaemia, trypsin activates <i>C. perfringens</i> <b>epsilon toxin</b> by cleaving its terminal 13 amino acids. Epsilon toxin enters the bloodstream and binds specifically to brain microvascular endothelial cells, crossing the blood-brain barrier to trigger severe perivascular edema and bilateral <b>focal symmetrical encephalomalacia (FSE)</b>, alongside rapid post-mortem renal cortex autolysis ('pulpy kidney').<br><br>In goats, epsilon toxin acts primarily as a localized enterotoxin on the intestinal mucosa, inducing severe pseudomembranous mucosal necrosis, ulceration, and fluid effusion without typically producing cerebral encephalomalacia.",
+    "why": "In sheep with enterotoxaemia, trypsin activates <i>C. perfringens</i> <b>epsilon toxin</b> by cleaving 13 N-terminal and 22–23 C-terminal amino acids. Epsilon toxin enters the bloodstream and binds specifically to brain microvascular endothelial cells, crossing the blood-brain barrier to trigger severe perivascular edema and bilateral <b>focal symmetrical encephalomalacia (FSE)</b>, alongside rapid post-mortem renal cortex autolysis ('pulpy kidney').<br><br>In goats, epsilon toxin acts primarily as a localized enterotoxin on the intestinal mucosa, inducing severe pseudomembranous mucosal necrosis, ulceration, and fluid effusion without typically producing cerebral encephalomalacia.",
     "clinical": "Sheep with pulpy kidney are found dead suddenly with glycosuria on urine testing and brain liquefaction; goats present with severe watery-to-mucoid diarrhea, intense abdominal pain, and dysentery before dying."
   },
   {
@@ -343,7 +343,7 @@ window.whyData = [
     "unit": "unit-1",
     "comparison": "Swine vs Ruminants & Equine",
     "why": "<i>Brachyspira hyodysenteriae</i> uses its periplasmic flagella to navigate specifically through the thick mucus layer of the porcine <b>large intestine (caecum and spiral colon)</b>. It requires specific anaerobic colonic commensals (<i>Bacteroides</i>, <i>Fusobacterium</i>) present in the pig gut to metabolize carbohydrates, and its hemolysin specifically lyses porcine colonic mucosal enterocytes.<br><br>The colonic architecture, pH, and mucus composition of ruminants and equines fail to support colonization and hemolysin-mediated necrosis.",
-    "clinical": "Pigs aged 8–14 weeks present with greyish, soft faeces that progress rapidly to foul-smelling diarrhea filled with abundant clear mucus, shreds of fibrin, and flecks of fresh blood ('rice-water stool')."
+    "clinical": "Pigs aged 8–14 weeks present with greyish, soft faeces that progress rapidly to foul-smelling mucohaemorrhagic diarrhea filled with abundant clear mucus, shreds of fibrin, and flecks of fresh blood."
   },
   {
     "id": 39,
@@ -419,11 +419,11 @@ window.whyData = [
   },
   {
     "id": 47,
-    "title": "Why does Rhinosporidium seeberi predominantly cause bleeding nasal polyps in dogs and horses rather than in cattle?",
+    "title": "Why does Rhinosporidium seeberi cause chronic bleeding nasal polyps in cattle, horses, and occasionally dogs exposed to stagnant water?",
     "category": "species",
     "unit": "unit-2",
-    "comparison": "Canine & Equine vs Ruminants",
-    "why": "<i>Rhinosporidium seeberi</i> (a mesomycetozoean aquatic protist, formerly classified as a fungus) requires repeated mucosal exposure to stagnant pond water containing aquatic stages. Dogs swimming in stagnant tanks and horses wading in marshy pastures experience micro-trauma to the anterior nasal septal mucosa, facilitating endospore implantation into submucosal stroma.<br><br>The parasite develops into huge <b>sporangia</b> (> 300 µm) filled with thousands of endospores, inducing vascular fibroepithelial hyperplasia.",
+    "comparison": "Cattle, Buffaloes & Horses vs Canines",
+    "why": "<i>Rhinosporidium seeberi</i> (a mesomycetozoean aquatic protist, formerly classified as a fungus) requires repeated mucosal exposure to stagnant pond or river water containing aquatic infective stages. Rural cattle, water buffaloes, and horses wading or drinking in stagnant tanks and muddy pastures (and occasionally hunting/swimming dogs) experience micro-trauma to the anterior nasal septal mucosa, facilitating endospore implantation into the submucosal stroma.<br><br>The organism develops into huge <b>sporangia</b> (> 300 µm) filled with thousands of endospores, inducing exuberant vascular fibroepithelial hyperplasia.",
     "clinical": "The animal presents with unilateral epistaxis, stertorous breathing, and a bright red, pedunculated, friable 'raspberry-like' or 'strawberry-like' nasal polyp that bleeds easily on touch."
   },
   {
@@ -486,7 +486,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-3",
     "comparison": "Prokaryotic vs Eukaryotic Expression",
-    "why": "<i>Escherichia coli</i> is a prokaryotic expression host that lacks the Golgi apparatus and endoplasmic reticulum machinery required for <b>post-translational glycosylation</b> and proper disulfide bond isomerization.<br><br>Bacterial protective antigens (e.g., <i>B. anthracis</i> Protective Antigen) are naturally non-glycosylated and fold into active conformations. Viral envelope antigens (e.g., Rabies glycoprotein, FMD VP1) are complex glycoproteins whose neutralizing epitopes depend strictly on eukaryotic N-linked glycosylation, requiring eukaryotic expression systems (e.g., Baculovirus in Sf9 insect cells or yeast).",
+    "why": "<i>Escherichia coli</i> is a prokaryotic expression host that lacks the Golgi apparatus and endoplasmic reticulum machinery required for <b>post-translational glycosylation</b> and proper disulfide bond isomerization.<br><br>Bacterial protective antigens (e.g., <i>B. anthracis</i> Protective Antigen) are naturally non-glycosylated and fold into active conformations. Viral envelope glycoproteins (e.g., Rabies glycoprotein G, BHV-1 gD) depend strictly on eukaryotic N-linked glycosylation and disulfide folding for neutralizing epitopes—requiring eukaryotic expression systems (e.g., Baculovirus in Sf9 insect cells or yeast)—while non-enveloped multi-protein capsids (e.g., FMDV empty capsids) require eukaryotic co-expression for proper conformational assembly.",
     "clinical": "Recombinant subunit viral vaccines manufactured in bacteria fail to induce neutralizing antibodies in vaccinated livestock unless produced in eukaryotic expression platforms."
   },
   {
@@ -513,7 +513,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-4",
     "comparison": "Epitheliochorial Placentation vs Hemochorial",
-    "why": "Ruminants, horses, and pigs possess <b>epitheliochorial or syndesmochorial placentas</b> with 6 or 5 intact tissue layers separating maternal and fetal blood, completely preventing transplacental transfer of maternal immunoglobulins.<br><br>Primates possess a <b>hemochorial placenta</b> (3 layers), allowing active transplacental transfer of maternal IgG via the syncytiotrophoblast FcRn receptor. Carnivores have an <b>endotheliochorial placenta</b> allowing minimal transfer (~5–10%), leaving ungulate neonates 100% dependent on colostral absorption.",
+    "why": "Ruminants, horses, and pigs possess <b>epitheliochorial (horses, pigs) or synepitheliochorial (ruminants) placentas</b> with 6 or 5 intact tissue layers separating maternal and fetal blood, completely preventing transplacental transfer of maternal immunoglobulins.<br><br>Primates possess a <b>hemochorial placenta</b> (3 layers), allowing active transplacental transfer of maternal IgG via the syncytiotrophoblast FcRn receptor. Carnivores have an <b>endotheliochorial placenta</b> allowing minimal transfer (~5–10%), leaving ungulate neonates 100% dependent on colostral absorption.",
     "clinical": "Failure of Passive Transfer (FPT) in a newborn calf or foal (< 1000 mg/dL IgG) leads to fatal colisepticaemia or omphalophlebitis within days; feeding high-quality colostrum within 6 hours of birth is life-or-death."
   },
   {
@@ -540,7 +540,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-4",
     "comparison": "Equine Foals vs Bovine Calves",
-    "why": "Equine red blood cells possess highly immunogenic, polymorphic surface antigens, notably <b>Aa and Ua</b>. When an Aa-negative mare is bred to an Aa-positive stallion, transplacental microbleeds or previous foaling immunize the mare against the Aa antigen, concentrating high-titer anti-Aa alloantibodies into her colostrum.<br><br>Upon nursing, the foal absorbs these antibodies, triggering massive extravascular and intravascular haemolysis. In cattle, bovine blood group antigens have low immunogenicity, and cows rarely produce high-titer colostral alloantibodies against their calves.",
+    "why": "Equine red blood cells possess highly immunogenic, polymorphic surface antigens, notably <b>Aa and Qa</b> (accounting for ~90% of cases, alongside minor antigens such as Ua). When an Aa-negative mare is bred to an Aa-positive stallion, transplacental microbleeds or previous foaling immunize the mare against the Aa antigen, concentrating high-titer anti-Aa alloantibodies into her colostrum.<br><br>Upon nursing, the foal absorbs these antibodies, triggering massive extravascular and intravascular haemolysis. In cattle, bovine blood group antigens have low immunogenicity, and cows rarely produce high-titer colostral alloantibodies against their calves.",
     "clinical": "An apparently healthy newborn Thoroughbred foal suddenly develops severe weakness, jaundice, tachycardia, and dark red urine (haemoglobinuria) within 12–48 hours of first suckling; immediate removal from the dam and transfusion of washed mare RBCs is required."
   },
   {
@@ -567,7 +567,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-4",
     "comparison": "Young Ruminants vs Humans & Mice",
-    "why": "Ruminants possess a distinct phylogenetic expansion of the <b>gamma-delta T-cell receptor genes and WC1 (Workshop Cluster 1)</b> scavenger receptor co-receptors.<br><br>In neonatal calves, gamma-delta T-cells emerge rapidly from the thymus to populate mucosal interfaces and the systemic circulation, providing an early, non-MHC-restricted innate-like barrier defense that responds directly to microbial lipid and phosphoantigens before the classical alpha-beta CD4+/CD8+ adaptive T-cell repertoire has fully matured.",
+    "why": "Ruminants possess a distinct expansion of the <b>gamma-delta T-cell receptor genes and WC1 (Workshop Cluster 1)</b> scavenger receptor co-receptors.<br><br>In neonatal calves, gamma-delta T-cells emerge rapidly from the thymus to populate mucosal interfaces and the systemic circulation, providing an early, non-MHC-restricted innate-like barrier defense that responds directly to microbial lipid and phosphoantigens before the classical alpha-beta CD4+/CD8+ adaptive T-cell repertoire has fully matured.",
     "clinical": "In calves, gamma-delta T-cells are prime secretors of interferon-gamma during early infections with <i>Mycobacterium bovis</i> and <i>Leptospira</i>, serving as the major early immune frontline."
   },
   {
@@ -639,7 +639,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-5",
     "comparison": "Equine vs Cloven-Footed Ruminants",
-    "why": "The Foot-and-Mouth Disease <i>Aphthovirus</i> relies strictly on the cell-surface <b>alpha-v-beta-6 (αvVVβ6) integrin receptor</b> (recognizing the conserved RGD motif on viral capsid protein VP1) to mediate viral attachment and receptor-mediated endocytosis into stratified squamous epithelium.<br><br>Cloven-footed ruminants and swine express high densities of αvVVβ6 integrins on friction-prone oral and coronary band keratinocytes. Equine keratinocytes do not express the compatible αvVVβ6 integrin isoform, preventing viral attachment and giving horses absolute natural immunity.",
+    "why": "The Foot-and-Mouth Disease <i>Aphthovirus</i> relies strictly on the cell-surface <b>alpha-v-beta-6 (αvβ6) integrin receptor</b> (recognizing the conserved RGD motif on viral capsid protein VP1) to mediate viral attachment and receptor-mediated endocytosis into stratified squamous epithelium.<br><br>Cloven-footed ruminants and swine express high densities of αvβ6 integrins on friction-prone oral and coronary band keratinocytes. Equine keratinocytes do not express the compatible αvβ6 integrin isoform, preventing viral attachment and giving horses absolute natural immunity.",
     "clinical": "In an outbreak of FMD affecting a mixed farm, horses stabled right alongside sick cattle remain completely free of vesicles and lameness, though they may mechanically carry virus on their coat."
   },
   {
@@ -738,7 +738,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-5",
     "comparison": "Domestic Equine vs African Zebras & Donkeys",
-    "why": "African zebras (<i>Equus quagga</i>) are the natural evolutionary reservoir of AHSV and have evolved genetic mechanisms that control viral replication without sustaining catastrophic vascular damage.<br><br>Domestic horses (<i>Equus caballus</i>) possess no evolutionary resistance: AHSV targets the pulmonary and cardiac microvasculature, destroying endothelial junctions and causing massive, suffocating <b>interalveolar pulmonary edema</b> (pulmonary form) or extensive subcutaneous transudation into the supraorbital fossae ('dikkop' form).",
+    "why": "African zebras (<i>Equus quagga</i>) are the natural reservoir of AHSV and control viral replication without sustaining catastrophic vascular damage.<br><br>Domestic horses (<i>Equus caballus</i>) lack this innate resistance: AHSV targets the pulmonary and cardiac microvasculature, destroying endothelial junctions and causing massive, suffocating <b>interalveolar pulmonary edema</b> (pulmonary form) or extensive subcutaneous transudation into the supraorbital fossae ('dikkop' form).",
     "clinical": "Horses present with acute respiratory distress, coughing up gallons of yellowish frothy fluid from the nostrils, and bulged, edematous supraorbital fossae, dying within hours; zebras in the same national park show no signs."
   },
   {
@@ -783,7 +783,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-5",
     "comparison": "Natural Reservoir (Swine) vs Dead-End Hosts",
-    "why": "Swine are the natural evolutionary reservoir of <i>Suid alphaherpesvirus 1</i>. In adult pigs, the virus establishes controlled latency within the <b>trigeminal ganglion</b>, shedding intermittently with minimal mortality.<br><br>When the virus is transmitted to accidental dead-end hosts (cattle, dogs, cats), the host cannot suppress viral neurotropism; the virus replicates aggressively in spinal ganglia and the dorsal root, triggering intense local neurogenic pruritus that drives animals to bite and rub their skin to the bone ('mad itch') before dying of fatal encephalomyelitis within 48 hours.",
+    "why": "Swine are the natural reservoir of <i>Suid alphaherpesvirus 1</i>. In adult pigs, the virus establishes controlled latency within the <b>trigeminal ganglion</b>, shedding intermittently with minimal mortality.<br><br>When the virus is transmitted to accidental dead-end hosts (cattle, dogs, cats), the host cannot suppress viral neurotropism; the virus replicates aggressively in spinal ganglia and the dorsal root, triggering intense local neurogenic pruritus that drives animals to bite and rub their skin to the bone ('mad itch') before dying of fatal encephalomyelitis within 48 hours.",
     "clinical": "Cattle rub their hindquarters or face against walls until the skin is ripped to shreds; hunting dogs collapse and die in agony with intense facial scratching after contact with wild boars."
   },
   {
@@ -882,7 +882,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-5",
     "comparison": "Immunopathogenic CD8+ T-Cell Attack vs Rodent Tolerance",
-    "why": "BDV is a neurotropic, non-cytolytic RNA virus that establishes persistent intranuclear infection in the <b>limbic system and cerebral cortex</b>.<br><br>In horses and sheep, the disease is not caused by viral cytolysis, but is an <b>immunopathogenic CD8+ T-cell mediated encephalitis</b>: cytotoxic T-lymphocytes attack infected neurons expressing BDV ribonucleoprotein, causing severe perivascular cuffing (Joest-Degen inclusion bodies) and neuronal necrosis. In neonatal rodents, immune tolerance prevents cytotoxic T-cell attack, allowing lifelong asymptomatic infection.",
+    "why": "BDV is a neurotropic, non-cytolytic RNA virus that establishes persistent intranuclear infection in the <b>limbic system and cerebral cortex</b>.<br><br>In horses and sheep, the disease is not caused by viral cytolysis, but is an <b>immunopathogenic CD8+ T-cell mediated encephalitis</b>: cytotoxic T-lymphocytes attack infected neurons expressing BDV ribonucleoprotein, causing severe perivascular cuffing and neuronal necrosis (with pathognomonic intranuclear Joest-Degen inclusion bodies). In neonatal rodents, immune tolerance prevents cytotoxic T-cell attack, allowing lifelong asymptomatic infection.",
     "clinical": "Affected horses show profound behavioral changes, depression ('staggering disease'), blindness, head pressing, and posterior paralysis, followed by death; laboratory rodents carry the virus indefinitely without brain lesions."
   },
   {
@@ -891,7 +891,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-5",
     "comparison": "Avian Host Restriction vs Mammalian Abortive Infection",
-    "why": "Avipoxviruses have evolved over millions of years alongside avian species and possess unique, avian-specific <b>intracellular replication machinery and host-range genes</b> that function efficiently only within avian cellular environments (41°C–42°C).<br><br>When mammalian cells are exposed to Fowlpox virus, the virus can enter the cell and transcribe early genes, but viral DNA replication and assembly of mature infectious virions are completely arrested, preventing viral multiplication.",
+    "why": "Avipoxviruses possess unique, avian-specific <b>intracellular replication machinery and host-range genes</b> that function efficiently only within avian cellular environments (41°C–42°C).<br><br>When mammalian cells are exposed to Fowlpox virus, the virus can enter the cell and transcribe early genes, but viral DNA replication and assembly of mature infectious virions are completely arrested, preventing viral multiplication.",
     "clinical": "Chickens develop warty nodules on unfeathered areas (comb, wattles) or diphtheritic membranes in the mouth; animal handlers and poultry farmers exposed to fowlpox virus never develop pox lesions."
   },
   {
@@ -900,7 +900,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-5",
     "comparison": "Species-Specific VP4 (P) and VP7 (G) Serotypes",
-    "why": "The rotavirus outer capsid consists of two major structural proteins: <b>VP7 (G-protein, glycoprotein)</b> and <b>VP4 (P-protein, protease-cleaved spike)</b>. Neutralizing antibodies are directed strictly against the variable epitopes of VP7 and VP4.<br><br>Rotavirus strains have co-evolved specific VP4/VP7 combinations adapted to host species-specific enterocyte sialic acid and histo-blood group antigens. Antibodies against bovine G6/G10 or P[5]/P[11] rotavirus do not neutralize porcine G3/G5 or human G1-G4 strains due to distinct epitope divergence.",
+    "why": "The rotavirus outer capsid consists of two major structural proteins: <b>VP7 (G-protein, glycoprotein)</b> and <b>VP4 (P-protein, protease-cleaved spike)</b>. Neutralizing antibodies are directed strictly against the variable epitopes of VP7 and VP4.<br><br>Rotavirus strains possess specific VP4/VP7 combinations adapted to host species-specific enterocyte sialic acid and histo-blood group antigens. Antibodies against bovine G6/G10 or P[5]/P[11] rotavirus do not neutralize porcine G3/G5 or human G1-G4 strains due to distinct epitope divergence.",
     "clinical": "Calf scour rotavirus vaccines containing bovine-adapted G6 and G10 serotypes provide zero protection against porcine or canine rotaviruses; vaccination must be strictly species-matched."
   }
 ];

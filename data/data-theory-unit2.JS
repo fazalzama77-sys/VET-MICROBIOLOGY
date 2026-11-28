@@ -657,7 +657,7 @@ theoryData["unit-2"] = {
             "Time of Gestation",
             "Late trimester (6th to 8th month)",
             "Late trimester (5th to 8th month)",
-            "Early embryonic death (2nd–5th month)"
+            "Early embryonic death (days 15–35; sporadic abortion months 2–5)"
           ],
           [
             "Gross Placental Lesions",
