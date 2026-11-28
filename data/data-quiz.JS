@@ -7409,7 +7409,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The Bursa of Fabricius, a dorsal diverticulum of the proctodaeum in birds, provides the specialized microenvironment for B-cell maturation and somatic gene conversion.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -7423,7 +7423,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The ileal Peyer's patch functions as a primary lymphoid organ in sheep, cattle, and swine; it reaches peak cellularity around birth and involutes by maturity.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7437,7 +7437,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Porcine lymph nodes have an inverted layout: lymphoid nodules and germinal centers reside in the center, while lymph cords and sinuses surround the periphery.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7451,7 +7451,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The PALS forms a cylindrical sheath of mature T lymphocytes encircling the central arterioles within the splenic white pulp.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7465,7 +7465,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "TLR4, in complex with myeloid differentiation protein-2 (MD-2) and CD14, binds the Lipid A moiety of Gram-negative LPS to trigger NF-kappa-B activation.",
-        "topicId": "u4-t02",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -7479,7 +7479,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "TLR3 localizes to endosomes where it recognizes viral dsRNA (such as Reovirus or viral replication intermediates), inducing Type I interferons via TRIF.",
-        "topicId": "u4-t02",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7493,7 +7493,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "NADPH oxidase transfers electrons from cytoplasmic NADPH to oxygen in the phagosome lumen, generating toxic superoxide anion radicals.",
-        "topicId": "u4-t02",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7507,7 +7507,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Myeloperoxidase (MPO) converts H2O2 and Cl- into hypochlorous acid (HOCl), the most potent oxidant produced by activated neutrophils.",
-        "topicId": "u4-t02",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7521,7 +7521,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The globular heads of C1q bind to adjacent Fc domains of antigen-complexed IgM or clustered IgG, activating C1r and C1s serine proteases.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -7535,7 +7535,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Cleavage of C4 and C2 by C1s produces C4b and C2a, which assemble upon the microbial membrane to form active C4b2a (classical C3 convertase).",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7549,7 +7549,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Hydrolyzed or deposited C3b binds Factor B, which is cleaved by Factor D to yield C3bBb; association with properdin (Factor P) stabilizes this active C3 convertase.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7563,7 +7563,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "C5a is a potent anaphylatoxin that stimulates mast cell histamine release, vascular permeability, smooth muscle contraction, and chemotaxis of neutrophils.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7577,7 +7577,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "C5b recruits C6, C7, and C8; C8 mediates membrane penetration, polymerizing 12–18 molecules of C9 into a hollow cylindrical lytic transmembrane pore (MAC).",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -7591,7 +7591,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "C3b covalently binds hydroxyl and amino groups on microbial cell walls via its reactive internal thioester bond, acting as a major opsonin.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -7605,7 +7605,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CD59 (protectin) incorporates into host membranes, binding C8 and C9 to physically inhibit poly-C9 assembly and prevent autologous complement lysis.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 3
       },
@@ -7619,7 +7619,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Type I IFNs (IFN-alpha/beta) bind IFNAR receptors on adjacent cells to activate the JAK-STAT pathway, inducing enzymes like 2',5'-oligoadenylate synthetase and PKR.",
-        "topicId": "u4-t04",
+        "topicId": "u4-t15",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -7633,7 +7633,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Inhibitory Killer Immunoglobulin-like Receptors (KIRs) on NK cells bind normal self-MHC Class I; loss of MHC I relieves inhibition, triggering NK cell cytotoxicity.",
-        "topicId": "u4-t04",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7647,7 +7647,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "M cells lack microvilli and mucus, taking up intact macromolecules and microorganisms from the gut lumen and delivering them to underlying dendritic cells.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -7661,7 +7661,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Karl Landsteiner demonstrated that haptens (e.g., dinitrophenol, penicillin) possess antigenicity (binding antibodies) but lack immunogenicity until coupled to a carrier protein.",
-        "topicId": "u4-t05",
+        "topicId": "u4-t04",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7675,7 +7675,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Superantigens bypass normal processing, binding outside the peptide groove to activate up to 20% of all systemic T cells simultaneously.",
-        "topicId": "u4-t05",
+        "topicId": "u4-t04",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7689,7 +7689,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Papain cleaves on the amino-terminal side of the inter-heavy chain disulfide bonds, producing two univalent antigen-binding Fab fragments and one crystallizable Fc fragment.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7703,7 +7703,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pepsin leaves the inter-heavy chain disulfide bonds intact, yielding a single bivalent F(ab')2 fragment capable of precipitation and agglutination.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7717,7 +7717,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "IgM is secreted as a pentamer with high avidity (10 binding sites) and a J chain; it is the earliest antibody class synthesized upon primary exposure to antigen.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7731,7 +7731,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Dimeric IgA acquires the Secretory Component (cleaved from the pIgR receptor) during epithelial transcytosis, shielding it from luminal digestive proteases.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7745,7 +7745,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "IgE heavy chains (epsilon chains, with 4 constant domains) bind FcepsilonRI on mast cells; antigen cross-linking triggers immediate allergic degranulation.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7759,7 +7759,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Camelid HCAbs are homodimers of heavy chains devoid of light chains and CH1 domains; their single variable domains (VHH or nanobodies) retain full antigen binding.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7773,7 +7773,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Avian IgY has four constant domains and lacks a flexible hinge region; it is transported from maternal serum into the developing egg yolk to provide passive immunity to chicks.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7787,7 +7787,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CDRs exhibit extreme amino acid diversity; three on VH and three on VL fold together to form the specific three-dimensional antigen-binding paratope.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7801,7 +7801,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Hybridomas inherit antibody specificity from primary splenic B cells and immortal in vitro proliferation from the myeloma fusion partner.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7815,7 +7815,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "PEG (typically 40–50% solution, MW 1500) dehydrates cell surfaces and promotes lipid membrane merging between adjacent cells to form heterokaryons.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7829,7 +7829,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Aminopterin is a folic acid analog that blocks dihydrofolate reductase, shutting down de novo nucleotide synthesis and forcing cells to use the salvage pathway.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7843,7 +7843,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Because myeloma cells lack HGPRT, they cannot use exogenous hypoxanthine to synthesize purines via the salvage pathway and starve when aminopterin blocks de novo synthesis.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7857,7 +7857,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Primary normal B lymphocytes have a finite programmed lifespan and die naturally in culture, ensuring only immortal hybridomas survive in HAT medium.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7871,7 +7871,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Affinity is the thermodynamic association constant (Ka) between a single paratope and its complementary epitope, whereas avidity is the overall multivalent binding strength.",
-        "topicId": "u4-t07",
+        "topicId": "u4-t10",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -7885,7 +7885,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Avidity reflects the synergistic binding power of multiple antigen-binding sites operating simultaneously, far exceeding the sum of individual intrinsic affinities.",
-        "topicId": "u4-t07",
+        "topicId": "u4-t10",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7899,7 +7899,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Adjuvants (e.g., alum, emulsions, saponins) prolong antigen exposure and activate innate PRRs on dendritic cells to stimulate robust adaptive responses.",
-        "topicId": "u4-t05",
+        "topicId": "u4-t06",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -7913,7 +7913,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "MHC Class I alpha-3 domains bind the CD8 coreceptor, presenting 8–10 amino acid endogenous peptides to CD8+ CTLs.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -7927,7 +7927,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "MHC Class II beta-2 domains bind the CD4 coreceptor, presenting 13–18 amino acid exogenous peptides to CD4+ T helper cells.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -7941,7 +7941,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Beta-2 microglobulin (12 kDa, encoded outside the MHC locus) stabilizes the MHC Class I alpha-chain for surface expression.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -7955,7 +7955,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The immunoproteasome cleaves cytosolic viral or tumoral proteins into 8–10 amino acid peptides for translocation into the ER.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t13",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -7969,7 +7969,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "TAP1 and TAP2 form a heterodimeric peptide channel in the ER membrane, selectively pumping 8–16 aa peptides into the ER lumen.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t13",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -7983,7 +7983,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The invariant chain occupies the MHC II groove in the ER, directing the complex to endosomal compartments where it is digested to leave CLIP.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t13",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -7997,7 +7997,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "HLA-DM acts as a peptide exchanger in endosomes, displacing the residual CLIP fragment to allow high-affinity antigenic peptides to bind MHC II.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t13",
         "subSection": "u4-s3",
         "diff": 3
       },
@@ -8011,7 +8011,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Bovine MHC is termed BoLA (Bovine Leukocyte Antigen), located on bovine chromosome 23 and associated with mastitis and leukemia susceptibility.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8025,7 +8025,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Swine MHC is SLA (Swine Leukocyte Antigen), located on chromosome 7, encoding classical Class I and Class II loci.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8039,7 +8039,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "IFN-gamma is the signature Th1 cytokine; it activates microbicidal nitric oxide (iNOS) and ROI synthesis in macrophages to eliminate intracellular microbes.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t15",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8053,7 +8053,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Th2 cells coordinate humoral and anti-parasitic responses: IL-4 induces IgE switching, IL-5 activates eosinophils, and IL-13 increases mucosal peristalsis.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t15",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8067,7 +8067,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Tregs express CD4, high levels of IL-2 receptor alpha chain (CD25), and the master lineage transcription factor FoxP3 (Forkhead box P3).",
-        "topicId": "u4-t10",
+        "topicId": "u4-t17",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -8081,7 +8081,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Perforin polymerizes in the target membrane to create pores through which serine proteases (granzymes) enter, cleaving caspases to trigger apoptosis.",
-        "topicId": "u4-t11",
+        "topicId": "u4-t18",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8095,7 +8095,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Young ruminants and swine have large populations of circulating gamma-delta T cells (60% in calves/piglets), which respond to non-peptide antigens at mucosal surfaces.",
-        "topicId": "u4-t11",
+        "topicId": "u4-t02",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -8109,7 +8109,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "IL-17 induces epithelial and stromal cells to secrete G-CSF and CXCL8/IL-8, driving massive neutrophil production and recruitment.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t15",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -8123,7 +8123,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Signal 1 is TCR-MHC recognition; Signal 2 is costimulation between T-cell CD28 and APC CD80/CD86. Antigen recognition without Signal 2 leads to clonal anergy.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t12",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -8137,7 +8137,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CTLA-4 binds CD80/CD86 with ~20-fold higher affinity than CD28, outcompeting costimulation and terminating T-cell proliferation.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t17",
         "subSection": "u4-s3",
         "diff": 3
       },
@@ -8151,7 +8151,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "T-bet induces IFN-gamma synthesis and Th1 differentiation (GATA-3 directs Th2; ROR-gamma-t directs Th17; FoxP3 directs Treg).",
-        "topicId": "u4-t10",
+        "topicId": "u4-t15",
         "subSection": "u4-s3",
         "diff": 3
       },
@@ -8165,7 +8165,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Allergen-mediated cross-linking of membrane-bound IgE on FcepsilonRI triggers rapid degranulation of mast cells and basophils within minutes.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8179,7 +8179,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Histamine acts via H1 receptors to trigger immediate endothelial contraction, vasodilation, wheal-and-flare formation, and bronchial constriction.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8193,7 +8193,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In the dog, the primary anaphylactic shock organ is the liver; constriction of hepatic veins causes massive splanchnic pooling, vomiting, and collapse.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8207,7 +8207,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In ruminants and cats, the lungs are the primary shock organ; pulmonary vasoconstriction and edema produce severe respiratory distress and asphyxia.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8221,7 +8221,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Salivary proteins from Culicoides midges trigger IgE-mediated Type I immediate mast cell degranulation and late-phase Type IV eosinophilic dermatitis along the mane and tail.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8235,7 +8235,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "NI is a Type II cytotoxic reaction: the foal inherits stallion erythrocyte antigens (e.g., Aa, Qa) absent in the mare; maternal alloantibodies absorbed from colostrum lyse foal RBCs.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8249,7 +8249,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The direct Coombs' test uses anti-canine IgG/IgM/C3 antiserum; cross-linking of antibody-coated erythrocytes in vitro produces macroscopic agglutination.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8263,7 +8263,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Slight antigen excess produces intermediate-sized soluble immune complexes that lodge in vessel walls (glomeruli, joints, skin), activating complement and recruiting neutrophils.",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8277,7 +8277,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CAV-1 antigen-antibody complexes deposit in the filtration angle and corneal endothelium, activating complement and causing endothelial fluid pump failure and corneal edema ('blue eye').",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8291,7 +8291,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Nicolas Maurice Arthus (1903) described localized Type III immune complex deposition in vessel walls with complement activation, thrombosis, and hemorrhagic necrosis.",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8305,7 +8305,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Type IV DTH involves sensitized memory Th1 cells that release IFN-gamma, attracting and activating a mononuclear macrophage infiltrate that creates hard induration at 48–72 hr.",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8319,7 +8319,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Autoantibodies against desmosomal adhesion proteins (desmocollin-1 in dogs) cause acantholysis: detachment of keratinocytes and intraepidermal subcorneal pustule formation.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 3
       },
@@ -8333,7 +8333,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Anti-AChR autoantibodies block neuromuscular transmission and induce complement-mediated motor endplate destruction, causing muscle weakness, megaesophagus, and collapse.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8347,7 +8347,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "A 5-base-pair frameshift deletion in DNA-PKcs prevents non-homologous end joining during V(D)J recombination, resulting in complete absence of mature B and T lymphocytes.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8361,7 +8361,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "BLAD is an autosomal recessive mutation in CD18; neutrophils cannot form functional beta-2 integrins (LFA-1/Mac-1) to extravasate through capillaries, causing severe leukocytosis and ulcers.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8375,7 +8375,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "SLE is a prototype multisystem autoimmune disease characterized by high-titer circulating Antinuclear Antibodies (ANA) and systemic immune complex deposition.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8389,7 +8389,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Central tolerance physically eliminates or edits immature developing lymphocytes in primary lymphoid organs if their antigen receptors bind self-antigens with high affinity.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8403,7 +8403,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "AIRE drives expression of organ-specific self-proteins (e.g., insulin, thyroglobulin) in the thymic medulla, eliminating self-reactive thymocytes.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 3
       },
@@ -8417,7 +8417,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In the Mancini technique, antigen diffuses radially into an antibody-containing agarose gel; at equilibrium, ring diameter squared (d²) is linear with antigen concentration.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8431,7 +8431,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "When two antigens share identical epitopes, their diffusing fronts fuse into a smooth continuous circular arc of identity with no projection.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8445,7 +8445,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Developed by Leroy Coggins in 1970, the Coggins AGID test detects precipitating antibodies against the major 26 kDa capsid core antigen (p26) of EIA lentivirus.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8459,7 +8459,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The prozone phenomenon occurs at high antibody concentrations where every antigen epitope is saturated by univalent antibody binding, preventing multivalent cross-linking.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -8473,7 +8473,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "TMB is oxidized by HRP and H2O2 to form a blue diimine product, which turns yellow upon addition of sulfuric acid stop solution, absorbing at 450 nm.",
-        "topicId": "u4-t17",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -8487,7 +8487,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "In competitive DIVA ELISA, antibodies in infected animals displace labeled monoclonal antibodies; higher patient antibody levels produce a LOWER optical density.",
-        "topicId": "u4-t17",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8501,7 +8501,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Epitheliochorial placentation retains all 6 tissue layers between maternal and fetal blood; 0% of maternal IgG crosses the placenta, making colostrum intake vital.",
-        "topicId": "u4-t18",
+        "topicId": "u4-t03",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8515,7 +8515,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Serum IgG <1000 mg/dL (10 g/L) at 24–48 hours defines Failure of Passive Transfer, dramatically predisposing calves to septicemia and fatal enteritis.",
-        "topicId": "u4-t18",
+        "topicId": "u4-t03",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -8529,7 +8529,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Enterocytes express high levels of macromolecular endocytic receptors during the first 6–12 hours; enterocyte replacement causes progressive 'gut closure' by 24 hours.",
-        "topicId": "u4-t18",
+        "topicId": "u4-t03",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -8557,7 +8557,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Alum adjuvants adsorb protein antigens, providing slow sustained antigen release and activating the NLRP3 inflammasome to induce strong antibody titers.",
-        "topicId": "u4-t19",
+        "topicId": "u4-t06",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -8571,7 +8571,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "FCA induces severe chronic granulomas, sterile abscesses, and sensitizes animals to bovine PPD, ruining national tuberculosis eradication testing.",
-        "topicId": "u4-t19",
+        "topicId": "u4-t06",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8641,7 +8641,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Low-ionic zinc sulfate solution precipitates serum immunoglobulins; cloudiness measured by spectrophotometer or newsprint visibility quantifies passive transfer.",
-        "topicId": "u4-t18",
+        "topicId": "u4-t03",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8655,7 +8655,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Titer is the reciprocal of the greatest serum dilution showing positive reaction (e.g., if agglutination occurs up to 1:640 dilution, the titer is 640).",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 1
       }
@@ -8665,7 +8665,7 @@ var quizBank = {
         "q": "The thymus gland is a secondary peripheral lymphoid organ where mature B lymphocytes encounter antigen and undergo affinity maturation.",
         "a": false,
         "e": "False. The thymus is a PRIMARY central lymphoid organ where immature thymocytes undergo T-cell receptor gene rearrangement and positive/negative selection.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -8673,7 +8673,7 @@ var quizBank = {
         "q": "In chickens, surgical removal of the Bursa of Fabricius on the day of hatching severely impairs humoral antibody responses while leaving cell-mediated immunity intact.",
         "a": true,
         "e": "True. Classic experiments by Bruce Glick demonstrated that neonatal bursectomy severely impairs B-cell development and antibody synthesis without impairing T cells (complete abolition requires embryonic or chemical bursectomy before peripheral seeding).",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -8681,7 +8681,7 @@ var quizBank = {
         "q": "All mammalian species possess identical lymph node histology where lymphatic fluid enters at the peripheral capsule and exits at the central hilus.",
         "a": false,
         "e": "False. Domestic pigs possess inverted lymph nodes: afferent lymph enters at the hilus and efferent lymph exits from the periphery of the capsule.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -8689,7 +8689,7 @@ var quizBank = {
         "q": "Toll-Like Receptors (TLRs) are clonally distributed on lymphocytes and undergo somatic hypermutation during an immune response.",
         "a": false,
         "e": "False. TLRs are non-clonal, germline-encoded Pattern Recognition Receptors expressed uniformly across innate immune cells that never undergo somatic hypermutation.",
-        "topicId": "u4-t02",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -8697,7 +8697,7 @@ var quizBank = {
         "q": "The alternative pathway of complement activation is dependent on the prior formation of specific antigen-antibody complexes.",
         "a": false,
         "e": "False. The alternative pathway is antibody-independent; it is activated spontaneously by tick-over hydrolysis of C3 and binds directly to foreign microbial surfaces.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -8705,7 +8705,7 @@ var quizBank = {
         "q": "C3b coating of a pathogen enhances phagocytosis because macrophages and neutrophils express surface Complement Receptor 1 (CR1 / CD35).",
         "a": true,
         "e": "True. Phagocytic CR1 binds C3b-opsonized targets, triggering actin polymerization and receptor-mediated phagocytosis.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -8713,7 +8713,7 @@ var quizBank = {
         "q": "Natural Killer (NK) cells express antigen-specific T-cell receptors (TCR) and require antigen presentation on MHC Class II to become activated.",
         "a": false,
         "e": "False. NK cells are innate lymphoid cells lacking CD3 and TCRs; they kill targets based on the balance between activating and inhibitory surface signals.",
-        "topicId": "u4-t04",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -8721,7 +8721,7 @@ var quizBank = {
         "q": "Myeloperoxidase (MPO) is responsible for the characteristic greenish tint of purulent exudates and phlegmon.",
         "a": true,
         "e": "True. The green heme pigment of myeloperoxidase abundant in degenerate neutrophils imparts a characteristic green color to pus.",
-        "topicId": "u4-t02",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -8729,7 +8729,7 @@ var quizBank = {
         "q": "The terminal Membrane Attack Complex (MAC) consists of the assembled multimolecular complex C5b-C6-C7-C8-poly(C9).",
         "a": true,
         "e": "True. Polymerization of up to 18 C9 molecules around the C5b-8 core creates a 10 nm transmembrane hydrophilic pore that induces colloid-osmotic lysis.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -8737,7 +8737,7 @@ var quizBank = {
         "q": "A hapten is both immunogenic and antigenic on its own without needing a carrier protein.",
         "a": false,
         "e": "False. Haptens are antigenic (can bind antibodies) but are NOT immunogenic (cannot stimulate de novo antibody production alone without a carrier).",
-        "topicId": "u4-t05",
+        "topicId": "u4-t04",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -8745,7 +8745,7 @@ var quizBank = {
         "q": "Superantigens require extensive intracellular lysosomal processing into small peptides before they can be presented to T lymphocytes.",
         "a": false,
         "e": "False. Superantigens bind intact as unprocessed whole proteins directly to the exterior surfaces of MHC Class II and the V-beta chain of TCRs.",
-        "topicId": "u4-t05",
+        "topicId": "u4-t04",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -8753,7 +8753,7 @@ var quizBank = {
         "q": "Papain cleavage of an IgG antibody yields two monovalent Fab fragments and one crystallizable Fc fragment.",
         "a": true,
         "e": "True. Papain cuts above the hinge disulfide bridge, generating two separate 50 kDa Fab fragments and one 50 kDa Fc fragment.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -8761,7 +8761,7 @@ var quizBank = {
         "q": "The secretory component of secretory IgA is synthesized directly by B lymphocytes alongside the heavy and light chains.",
         "a": false,
         "e": "False. The secretory component is synthesized by mucosal EPITHELIAL cells as part of the polymeric immunoglobulin receptor (pIgR).",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -8769,7 +8769,7 @@ var quizBank = {
         "q": "IgM has a theoretical valence of 10, but its functional valence for large particulate antigens is often limited to 5 due to steric hindrance.",
         "a": true,
         "e": "True. The large physical size of pentameric IgM and particulate antigens causes steric crowding, preventing all ten Fab arms from binding simultaneously.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -8777,7 +8777,7 @@ var quizBank = {
         "q": "In camelid heavy-chain-only antibodies (HCAbs), antigen binding is mediated by a single isolated variable domain termed a VHH or nanobody.",
         "a": true,
         "e": "True. Camelid VHH single-domain antibodies (~15 kDa) retain high antigen specificity and stability, forming valuable diagnostic and therapeutic nanobodies.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -8785,7 +8785,7 @@ var quizBank = {
         "q": "Unfused myeloma cells survive indefinitely in HAT selection medium because they synthesize purines via the de novo pathway.",
         "a": false,
         "e": "False. Aminopterin in HAT medium completely blocks the de novo pathway; because myelomas lack HGPRT, they cannot use the salvage pathway and die.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -8793,7 +8793,7 @@ var quizBank = {
         "q": "Monoclonal antibodies recognize a single specific epitope on an antigen, whereas polyclonal antisera contain a heterogeneous mixture of antibodies targeting multiple epitopes.",
         "a": true,
         "e": "True. Monoclonal antibodies are identical immunoglobulins derived from a single cloned hybridoma cell line, ensuring monospecificity.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -8801,7 +8801,7 @@ var quizBank = {
         "q": "Avian egg yolk is a rich and convenient source of polyclonal IgY antibodies for diagnostic reagent production.",
         "a": true,
         "e": "True. Immunized laying hens continuously transfer grams of pure polyclonal IgY into their egg yolks, providing a non-invasive, high-yield antibody source.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -8809,7 +8809,7 @@ var quizBank = {
         "q": "MHC Class I molecules are expressed exclusively on professional antigen-presenting cells (dendritic cells, macrophages, and B cells).",
         "a": false,
         "e": "False. MHC Class I is expressed on ALL nucleated cells and platelets; MHC Class II is restricted to professional APCs.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8817,7 +8817,7 @@ var quizBank = {
         "q": "The peptide-binding groove of MHC Class I molecules is closed at both ends, strictly limiting bound peptide length to 8 to 10 amino acids.",
         "a": true,
         "e": "True. Closed groove ends in MHC Class I anchor the amino- and carboxy-termini of peptides, restricting size to 8–10 residues.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -8825,7 +8825,7 @@ var quizBank = {
         "q": "Beta-2 microglobulin is encoded within the core Major Histocompatibility Complex genetic locus on chromosome 6 in mammals.",
         "a": false,
         "e": "False. Beta-2 microglobulin is invariant and encoded on a completely different, unlinked chromosome (chromosome 15 in humans, chromosome 2 in mice).",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -8833,7 +8833,7 @@ var quizBank = {
         "q": "In the MHC Class II pathway, extracellular protein antigens are internalized via endocytosis or phagocytosis into acidified endosomes.",
         "a": true,
         "e": "True. Exogenous proteins are degraded into 13–25 aa peptides by endosomal and lysosomal acid proteases (cathepsins).",
-        "topicId": "u4-t09",
+        "topicId": "u4-t13",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8841,7 +8841,7 @@ var quizBank = {
         "q": "Equine Leukocyte Antigen (ELA) designates the Major Histocompatibility Complex in domestic horses.",
         "a": true,
         "e": "True. ELA (Equine Leukocyte Antigen) is located on equine chromosome 20.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8849,7 +8849,7 @@ var quizBank = {
         "q": "T-helper 1 (Th1) cells produce high levels of Interleukin-4 and Interleukin-5 to stimulate IgE synthesis.",
         "a": false,
         "e": "False. IL-4 and IL-5 are produced by Th2 cells; Th1 cells produce IFN-gamma and IL-2 to stimulate cell-mediated immunity and IgG2a/IgG2b production.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t15",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8857,7 +8857,7 @@ var quizBank = {
         "q": "Cytotoxic T cells (CTLs) kill virally infected target cells primarily by releasing histamine and serotonin.",
         "a": false,
         "e": "False. CTLs kill targets through directed exocytosis of perforin and granzymes, or via Fas-Fas ligand (CD95-CD95L) induction of apoptosis.",
-        "topicId": "u4-t11",
+        "topicId": "u4-t18",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -8865,7 +8865,7 @@ var quizBank = {
         "q": "Gamma-delta T lymphocytes in ruminants can recognize phosphorylated non-peptide antigens and stress proteins without classical MHC restriction.",
         "a": true,
         "e": "True. Gamma-delta T cells do not require conventional MHC I or II presentation, recognizing lipid, phospho-, and heat-shock antigens directly.",
-        "topicId": "u4-t11",
+        "topicId": "u4-t12",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -8873,7 +8873,7 @@ var quizBank = {
         "q": "FoxP3 gene deficiency in mammals results in lethal systemic multiorgan autoimmune disease due to the failure of regulatory T-cell development.",
         "a": true,
         "e": "True. Loss of FoxP3 causes IPEX syndrome (immune dysregulation, polyendocrinopathy, enteropathy), marked by runaway autoreactive T-cell proliferation.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t17",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -8881,7 +8881,7 @@ var quizBank = {
         "q": "Type I hypersensitivity reactions develop over a period of 48 to 72 hours after allergen exposure.",
         "a": false,
         "e": "False. Type I is an IMMEDIATE reaction occurring within minutes; Type IV (delayed-type) takes 24–72 hours to manifest.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8889,7 +8889,7 @@ var quizBank = {
         "q": "In dogs experiencing acute systemic anaphylaxis, the lungs are the primary shock organ, exhibiting severe bronchial spasms.",
         "a": false,
         "e": "False. In DOGS, the primary anaphylactic shock organ is the LIVER and portal circulation; hepatic vein sphincter constriction causes gastrointestinal venous pooling.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8897,7 +8897,7 @@ var quizBank = {
         "q": "Neonatal Isoerythrolysis occurs when a mare that is negative for red blood cell antigen Aa nurses a foal that inherited the Aa antigen from its stallion sire.",
         "a": true,
         "e": "True. Transplacental exposure or previous parturition sensitizes the Aa-negative mare; high-titer anti-Aa colostral antibodies lyse the newborn foal's RBCs.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8905,7 +8905,7 @@ var quizBank = {
         "q": "A positive direct Coombs' test in a dog with anemia demonstrates the presence of host autoantibodies or complement bound directly to patient erythrocytes.",
         "a": true,
         "e": "True. The Coombs' reagent agglutinates red cells pre-coated in vivo with IgG, IgM, or C3b, confirming immune-mediated hemolytic anemia.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8913,7 +8913,7 @@ var quizBank = {
         "q": "Type III hypersensitivity reactions involve the direct attack of cytotoxic CD8+ T cells against parenchymal epithelial cells.",
         "a": false,
         "e": "False. Type III is mediated by soluble IMMUNE COMPLEXES (antigen-antibody precipitates) depositing in vascular basement membranes, activating complement and neutrophils.",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8921,7 +8921,7 @@ var quizBank = {
         "q": "Tuberculin skin testing relies on a Type IV Delayed-Type Hypersensitivity reaction mediated by memory Th1 lymphocytes and recruited macrophages.",
         "a": true,
         "e": "True. Injected tuberculin PPD triggers Th1 cells to secrete IFN-gamma, recruiting monocytes that produce a firm palpable induration peaking at 72 hours.",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -8929,7 +8929,7 @@ var quizBank = {
         "q": "Arabian foals affected with Severe Combined Immunodeficiency (SCID) demonstrate normal serum immunoglobulin levels and normal lymphoid follicles in the spleen.",
         "a": false,
         "e": "False. SCID foals completely lack functional B and T lymphocytes; lymph nodes and splenic white pulp show total lymphoid hypoplasia, and pre-colostral IgM is zero.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8937,7 +8937,7 @@ var quizBank = {
         "q": "Calves suffering from Bovine Leukocyte Adhesion Deficiency (BLAD) present with marked persistent neutrophilia (extreme high white blood cell count in circulation) despite having no pus in tissue ulcers.",
         "a": true,
         "e": "True. Because neutrophils lack CD18, they cannot adhere to endothelium and migrate into tissues; they accumulate in blood, causing severe neutrophilia (>100,000/uL) without tissue pus.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8945,7 +8945,7 @@ var quizBank = {
         "q": "Canine Myasthenia Gravis is diagnosed by detecting high circulating titers of autoantibodies against desmocollin-1.",
         "a": false,
         "e": "False. Myasthenia Gravis is caused by autoantibodies against NICOTINIC ACETYLCHOLINE RECEPTORS (AChR); anti-desmocollin-1 is found in pemphigus foliaceus.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -8953,7 +8953,7 @@ var quizBank = {
         "q": "In Single Radial Immunodiffusion (SRID), the antibody is incorporated uniformly into molten agarose gel before pouring, while the antigen is added to circular wells.",
         "a": true,
         "e": "True. In the Mancini SRID technique, monospecific antiserum is mixed with molten agarose; antigen placed in wells diffuses radially, forming a precipitin ring at equivalence.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8961,7 +8961,7 @@ var quizBank = {
         "q": "The Coggins test detects equine infectious anemia antibodies by hemagglutination inhibition in microtiter plates.",
         "a": false,
         "e": "False. The Coggins test is an Agar Gel Immunodiffusion (AGID) precipitation assay performed in agarose petri plates, not an HI test.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -8969,7 +8969,7 @@ var quizBank = {
         "q": "The prozone phenomenon can cause a false-negative result in agglutination tests when undiluted patient serum contains an extremely high concentration of specific antibodies.",
         "a": true,
         "e": "True. High antibody excess saturates all antigen epitopes univalently, preventing cross-linked lattice formation; serial dilution resolves the prozone.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -8977,7 +8977,7 @@ var quizBank = {
         "q": "In domestic carnivores (dogs and cats), endotheliochorial placentation permits approximately 5% to 10% of maternal IgG to be transferred transplacentally before birth.",
         "a": true,
         "e": "True. With only 4 placental layers, 5–10% of systemic IgG transfers transplacentally in dogs and cats; the remaining 90–95% must still be acquired via colostrum.",
-        "topicId": "u4-t18",
+        "topicId": "u4-t03",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -8985,7 +8985,7 @@ var quizBank = {
         "q": "Gut closure in newborn calves is complete within 30 minutes after birth, making colostrum intake after 1 hour useless.",
         "a": false,
         "e": "False. Macromolecular enterocyte pinocytosis operates efficiently for the first 6–12 hours, declining gradually until final physiological gut closure at 24 hours.",
-        "topicId": "u4-t18",
+        "topicId": "u4-t03",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -9017,7 +9017,7 @@ var quizBank = {
         "q": "Adjuvants are only necessary in live viral vaccines and are never formulated into killed whole-cell bacterial bacterins.",
         "a": false,
         "e": "False. Inactivated (killed) vaccines and subunit vaccines REQUIRE adjuvants to enhance immunogenicity; live attenuated vaccines generally do not require adjuvants.",
-        "topicId": "u4-t19",
+        "topicId": "u4-t06",
         "subSection": "u4-s5",
         "diff": 1
       }
@@ -9030,7 +9030,7 @@ var quizBank = {
         ],
         "a_display": "Bursa of Fabricius",
         "e": "The Bursa of Fabricius was the organ in which B cells were first identified and named.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -9042,7 +9042,7 @@ var quizBank = {
         ],
         "a_display": "Ileal Peyer's patch",
         "e": "The ileal Peyer's patch produces billions of naive B cells before undergoing physiological involution after puberty.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -9055,7 +9055,7 @@ var quizBank = {
         ],
         "a_display": "Pig (Swine)",
         "e": "Pigs possess inverted lymph nodes; lymphocytes re-enter the bloodstream directly via high endothelial venules, leaving efferent lymph nearly acellular.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -9067,7 +9067,7 @@ var quizBank = {
         ],
         "a_display": "Lipid A",
         "e": "Lipid A is the toxic hydrophobic anchor of LPS that cross-links TLR4/MD-2 complexes to trigger septic shock.",
-        "topicId": "u4-t02",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -9079,7 +9079,7 @@ var quizBank = {
         ],
         "a_display": "NADPH oxidase",
         "e": "Deficiencies in NADPH oxidase subunits cause Chronic Granulomatous Disease (CGD), marked by recurrent bacterial infections.",
-        "topicId": "u4-t02",
+        "topicId": "u4-t03",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -9091,7 +9091,7 @@ var quizBank = {
         ],
         "a_display": "C4b2a",
         "e": "C4b2a cleaves thousands of C3 molecules into C3a (anaphylatoxin) and C3b (opsonin).",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -9104,7 +9104,7 @@ var quizBank = {
         ],
         "a_display": "Membrane Attack Complex (MAC)",
         "e": "MAC forms a non-gated pore that permits free water influx, resulting in osmotic lysis of target bacteria and erythrocytes.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -9115,7 +9115,7 @@ var quizBank = {
         ],
         "a_display": "C5a",
         "e": "C5a binds C5aR1 on granulocytes, driving chemotaxis and vascular permeability.",
-        "topicId": "u4-t03",
+        "topicId": "u4-t14",
         "subSection": "u4-s1",
         "diff": 1
       },
@@ -9128,7 +9128,7 @@ var quizBank = {
         ],
         "a_display": "M (Microfold) cells",
         "e": "M cells possess an invaginated basal pocket containing dendritic cells and lymphocytes for rapid mucosal antigen uptake.",
-        "topicId": "u4-t01",
+        "topicId": "u4-t02",
         "subSection": "u4-s1",
         "diff": 2
       },
@@ -9139,7 +9139,7 @@ var quizBank = {
         ],
         "a_display": "Hapten",
         "e": "Haptens (e.g., penicillin breakdown products) become complete immunogens only upon binding to host self-proteins.",
-        "topicId": "u4-t05",
+        "topicId": "u4-t04",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -9151,7 +9151,7 @@ var quizBank = {
         ],
         "a_display": "Superantigens",
         "e": "Superantigens trigger massive systemic release of IL-1, IL-2, and TNF-alpha, resulting in toxic shock syndrome.",
-        "topicId": "u4-t05",
+        "topicId": "u4-t04",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -9163,7 +9163,7 @@ var quizBank = {
         ],
         "a_display": "Fc fragment",
         "e": "The Fc fragment mediates effector functions, including C1q complement activation and binding to macrophage Fc receptors.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -9176,7 +9176,7 @@ var quizBank = {
         ],
         "a_display": "J chain (Joining chain)",
         "e": "The 15 kDa cysteine-rich J chain cross-links secretory tailpieces, allowing polymerization of IgM and IgA.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -9189,7 +9189,7 @@ var quizBank = {
         ],
         "a_display": "Secretory Component",
         "e": "Secretory component confers enzymatic resistance, allowing sIgA to function in harsh proteolytic intestinal environments.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -9201,7 +9201,7 @@ var quizBank = {
         ],
         "a_display": "Nanobody (VHH)",
         "e": "Nanobodies are small (~15 kDa), highly stable, and capable of binding recessed enzymatic catalytic clefts inaccessible to conventional antibodies.",
-        "topicId": "u4-t06",
+        "topicId": "u4-t07",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -9214,7 +9214,7 @@ var quizBank = {
         ],
         "a_display": "Polyethylene glycol (PEG)",
         "e": "PEG alters membrane fluidity and surface hydration, promoting membrane merging to form hybridomas.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -9225,7 +9225,7 @@ var quizBank = {
         ],
         "a_display": "Aminopterin",
         "e": "Aminopterin shuts down de novo nucleotide synthesis, forcing cells to rely on the HGPRT-dependent salvage pathway.",
-        "topicId": "u4-t08",
+        "topicId": "u4-t09",
         "subSection": "u4-s2",
         "diff": 2
       },
@@ -9236,7 +9236,7 @@ var quizBank = {
         ],
         "a_display": "Avidity",
         "e": "Avidity represents the accumulated synergistic strength of multiple affinities, accounting for the high agglutinating power of IgM.",
-        "topicId": "u4-t07",
+        "topicId": "u4-t10",
         "subSection": "u4-s2",
         "diff": 1
       },
@@ -9249,7 +9249,7 @@ var quizBank = {
         ],
         "a_display": "Cytotoxic T Lymphocytes (CTLs)",
         "e": "CTLs recognize viral or intracellular bacterial peptides on MHC I and destroy infected target cells via perforin/granzymes.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -9262,7 +9262,7 @@ var quizBank = {
         ],
         "a_display": "T helper cells",
         "e": "CD4+ T helper cells coordinate the adaptive immune response through cytokine secretion.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -9273,7 +9273,7 @@ var quizBank = {
         ],
         "a_display": "Beta-2 microglobulin",
         "e": "Beta-2 microglobulin is essential for stabilizing the folded conformation of the MHC Class I heavy chain.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -9285,7 +9285,7 @@ var quizBank = {
         ],
         "a_display": "BoLA (Bovine Leukocyte Antigen)",
         "e": "BoLA genes determine disease resistance and vaccine responses in cattle.",
-        "topicId": "u4-t09",
+        "topicId": "u4-t11",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -9298,7 +9298,7 @@ var quizBank = {
         ],
         "a_display": "Interferon-gamma (IFN-gamma)",
         "e": "IFN-gamma stimulates nitric oxide synthesis and lysosomal acidification in macrophages.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t15",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -9309,7 +9309,7 @@ var quizBank = {
         ],
         "a_display": "Perforin",
         "e": "Perforin polymerizes in the target cell lipid bilayer to create transmembrane channels that allow granzymes to enter.",
-        "topicId": "u4-t11",
+        "topicId": "u4-t18",
         "subSection": "u4-s3",
         "diff": 1
       },
@@ -9321,7 +9321,7 @@ var quizBank = {
         ],
         "a_display": "FoxP3",
         "e": "FoxP3 represses IL-2 transcription and maintains dominant peripheral immune tolerance.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t17",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -9332,7 +9332,7 @@ var quizBank = {
         ],
         "a_display": "Clonal anergy",
         "e": "Anergy is a peripheral tolerance mechanism that prevents autoreactive T cells from proliferating in non-inflammatory contexts.",
-        "topicId": "u4-t10",
+        "topicId": "u4-t17",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -9345,7 +9345,7 @@ var quizBank = {
         ],
         "a_display": "Gamma-delta (gammadelta)",
         "e": "Ruminants and pigs are 'gammadelta-high' species, utilizing gamma-delta T cells as primary sentinels at epithelial surfaces.",
-        "topicId": "u4-t11",
+        "topicId": "u4-t02",
         "subSection": "u4-s3",
         "diff": 2
       },
@@ -9361,7 +9361,7 @@ var quizBank = {
         ],
         "a_display": "FcepsilonRI",
         "e": "FcepsilonRI binds monomeric IgE with sub-nanomolar affinity, sensitizing mast cells for allergic triggering.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -9373,7 +9373,7 @@ var quizBank = {
         ],
         "a_display": "Liver",
         "e": "Severe constriction of canine hepatic vein muscular sphincters causes acute portal hypertension and visceral pooling.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -9385,7 +9385,7 @@ var quizBank = {
         ],
         "a_display": "Neonatal Isoerythrolysis (NI)",
         "e": "Incompatible stallion erythrocyte antigens (Aa, Qa) sensitize the mare, producing lethal hemolytic alloantibodies.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -9398,7 +9398,7 @@ var quizBank = {
         ],
         "a_display": "Coombs' test (Direct Antiglobulin Test)",
         "e": "The Coombs' test bridges autoantibodies bound to adjacent RBCs, producing diagnostic agglutination in IMHA.",
-        "topicId": "u4-t13",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -9410,7 +9410,7 @@ var quizBank = {
         ],
         "a_display": "Arthus reaction",
         "e": "The Arthus reaction is the classical experimental model of localized Type III immune complex-mediated necrotizing vasculitis.",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -9422,7 +9422,7 @@ var quizBank = {
         ],
         "a_display": "Blue Eye",
         "e": "CAV-1 antigen-antibody complexes damage the corneal endothelium, causing stromal edema and a cloudy blue appearance.",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -9434,7 +9434,7 @@ var quizBank = {
         ],
         "a_display": "Tuberculin skin test",
         "e": "Intradermal PPD injection triggers memory Th1 cells to recruit a mononuclear indurated swelling.",
-        "topicId": "u4-t14",
+        "topicId": "u4-t16",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -9447,7 +9447,7 @@ var quizBank = {
         ],
         "a_display": "Severe Combined Immunodeficiency (SCID)",
         "e": "SCID foals cannot execute V(D)J recombination, leaving them devoid of functional B and T lymphocytes.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 1
       },
@@ -9458,7 +9458,7 @@ var quizBank = {
         ],
         "a_display": "CD18",
         "e": "CD18 deficiency prevents neutrophils from adhering to ICAM-1 on inflamed vessel walls, halting tissue extravasation.",
-        "topicId": "u4-t15",
+        "topicId": "u4-t17",
         "subSection": "u4-s4",
         "diff": 2
       },
@@ -9471,7 +9471,7 @@ var quizBank = {
         ],
         "a_display": "Mancini technique (SRID)",
         "e": "Devised by Roberto Mancini in 1965, SRID is the reference quantitative technique for measuring serum IgG and failure of passive transfer.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -9483,7 +9483,7 @@ var quizBank = {
         ],
         "a_display": "Coggins test",
         "e": "The Coggins test detects precipitating antibodies against the retroviral p26 capsid antigen.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -9495,7 +9495,7 @@ var quizBank = {
         ],
         "a_display": "Prozone phenomenon",
         "e": "Excess antibody molecules bind antigen epitopes univalently, preventing cross-linked lattice formation.",
-        "topicId": "u4-t16",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -9507,7 +9507,7 @@ var quizBank = {
         ],
         "a_display": "TMB (3,3',5,5'-Tetramethylbenzidine)",
         "e": "TMB is non-carcinogenic and sensitive, forming yellow diimine products readable at 450 nm.",
-        "topicId": "u4-t17",
+        "topicId": "u4-t10",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -9519,7 +9519,7 @@ var quizBank = {
         ],
         "a_display": "Epitheliochorial placentation",
         "e": "Intact maternal and fetal epithelia prevent immunoglobulin passage; newborns depend 100% on colostrum.",
-        "topicId": "u4-t18",
+        "topicId": "u4-t03",
         "subSection": "u4-s5",
         "diff": 2
       },
@@ -9532,7 +9532,7 @@ var quizBank = {
         ],
         "a_display": "1,000 mg/dL (10 g/L)",
         "e": "Calves with <1000 mg/dL IgG have inadequate passive protection and suffer high morbidity from colibacillosis and septicemia.",
-        "topicId": "u4-t18",
+        "topicId": "u4-t03",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -9555,7 +9555,7 @@ var quizBank = {
         ],
         "a_display": "Hydroxide (Alum)",
         "e": "Alum precipitates antigen into microscopic particles that recruit dendritic cells and stimulate high antibody titers.",
-        "topicId": "u4-t19",
+        "topicId": "u4-t06",
         "subSection": "u4-s5",
         "diff": 1
       },
@@ -10019,7 +10019,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "PPRV is a Morbillivirus closely related genetically to Rinderpest virus, Canine Distemper virus, and Human Measles virus.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 1
       },
@@ -10033,7 +10033,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Zebra marking or striping represents linear mucosal congestion and hemorrhage along the longitudinal folds of the colon and rectum in acute PPR.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 1
       },
@@ -10047,7 +10047,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Rinderpest was officially declared eradicated worldwide in 2011 (the first animal disease and second infectious disease after human smallpox to be eliminated).",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 1
       },
@@ -10061,7 +10061,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CDV replicates in epithelial basal cells, inducing marked hyperkeratosis of the nose and footpads ('Hardpad Disease'), often preceding neurological distemper.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 1
       },
@@ -10075,7 +10075,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CDV destroys ameloblasts in developing tooth buds, leading to severe enamel hypoplasia with rough, pitted, stained dentin on erupted adult teeth.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 2
       },
@@ -10089,7 +10089,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Rabies virions measure 75 x 180 nm and have a classic bullet shape, consisting of an envelope covered by G-protein spikes and an internal helical ribonucleoprotein core.",
-        "topicId": "u5-t12",
+        "topicId": "u5-t13",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -10103,7 +10103,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The trimeric G glycoprotein spikes bind acetylcholine receptors at the neuromuscular junction, inducing endocytosis and retrograde axoplasmic transport.",
-        "topicId": "u5-t12",
+        "topicId": "u5-t13",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10117,7 +10117,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Rabies travels via retrograde fast axonal transport (8–20 mm/day) through peripheral nerves to spinal ganglia and the brainstem.",
-        "topicId": "u5-t12",
+        "topicId": "u5-t13",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10131,7 +10131,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Direct FAT using FITC-conjugated anti-rabies monoclonal or polyclonal antibodies provides >99% diagnostic sensitivity and specificity on fresh brain impression smears.",
-        "topicId": "u5-t12",
+        "topicId": "u5-t13",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -10145,7 +10145,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Influenza A and B viruses possess exactly 8 segments of (-)ssRNA encoding 11–12 proteins, including HA (segment 4) and NA (segment 6).",
-        "topicId": "u5-t14",
+        "topicId": "u5-t15",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10159,7 +10159,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Neuraminidase is a sialidase that removes terminal sialic acid from host receptors and viral envelopes, preventing virion clumping and facilitating dissemination.",
-        "topicId": "u5-t14",
+        "topicId": "u5-t15",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10173,7 +10173,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pigs express both alpha-2,3 and alpha-2,6 sialyloligosaccharide receptors, allowing avian and human influenza strains to coinfect the same cell and reassort.",
-        "topicId": "u5-t14",
+        "topicId": "u5-t15",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10187,7 +10187,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "FMDV has 7 immunologically distinct serotypes: O, A, C, Asia-1, and South African Territories SAT-1, SAT-2, and SAT-3; vaccination with one serotype confers no protection against others.",
-        "topicId": "u5-t15",
+        "topicId": "u5-t18",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -10201,7 +10201,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Acute FMDV replication in neonatal cardiac myocytes causes focal myocardial necrosis and striped degeneration resembling tiger stripes ('tiger heart').",
-        "topicId": "u5-t15",
+        "topicId": "u5-t18",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -10215,7 +10215,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CSFV infects capillary endothelial cells, causing vascular fragility and petechiae across the kidney cortex, resembling a mottled turkey egg.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -10229,7 +10229,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Button ulcers result from ischemic necrosis and secondary bacterial infection of intestinal lymphoid follicles around the ileocecal valve in chronic CSFV.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -10243,7 +10243,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Infection before fetal immunocompetence (40–120 days) causes the fetal immune system to recognize the NCP virus as 'self', generating a seronegative, persistently infected (PI) shedder.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10257,7 +10257,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Because the PI calf is immunotolerant to the non-cytopathic virus, an antigenically similar cytopathic (CP) strain replicates unchecked, destroying mucosal crypts and causing fatal mucosal disease.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 3
       },
@@ -10271,7 +10271,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The trimeric Spike (S) glycoproteins form a prominent halo of bulbous projections resembling the solar corona around the viral envelope.",
-        "topicId": "u5-t17",
+        "topicId": "u5-t16",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -10285,7 +10285,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Wet FIP features immune complex-mediated pyogranulomatous vasculitis, leaking high-protein, straw-colored peritoneal fluid containing fibrinous clots.",
-        "topicId": "u5-t17",
+        "topicId": "u5-t16",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10299,7 +10299,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "IBV replicates in the oviduct magnum and uterus, causing permanent hypoplasia, misshapen eggs with corrugated shells, and watery albumen.",
-        "topicId": "u5-t17",
+        "topicId": "u5-t16",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10327,7 +10327,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "EEEV causes severe necrotizing panencephalitis with mortality exceeding 90% in horses, characterized by fever, blindness, head-pressing, and death.",
-        "topicId": "u5-t19",
+        "topicId": "u5-t20",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -10341,7 +10341,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Capripoxviruses are major transboundary animal pathogens causing severe cutaneous pock diseases in domestic ruminants.",
-        "topicId": "u5-t21",
+        "topicId": "u5-t23",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -10355,7 +10355,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "LSDV produces full-thickness dermis nodules ('lumps') with swollen lymph nodes; the central core sloughs out, leaving deep ulcerated craters ('sitfasts').",
-        "topicId": "u5-t21",
+        "topicId": "u5-t23",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -10369,7 +10369,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Orf produces papules, vesicles, and proliferative thick brown crusts along the lips, dental pad, and gums in nursing lambs, transmissible to human shearers.",
-        "topicId": "u5-t30",
+        "topicId": "u5-t23",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -10383,7 +10383,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Parapoxviruses are ovoid (160 x 260 nm) and feature a unique spiral filament wrapped around the capsid in a continuous criss-cross yarn-like pattern.",
-        "topicId": "u5-t30",
+        "topicId": "u5-t23",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10397,7 +10397,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Following upper respiratory replication, BHV-1 undergoes retrograde axonal transport to establish quiescent latency inside trigeminal neuronal nuclei.",
-        "topicId": "u5-t23",
+        "topicId": "u5-t25",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10411,7 +10411,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "T-lymphoblast infiltration into sciatic and brachial nerve plexuses causes asymmetric enlargement, loss of striations, and classic range paralysis.",
-        "topicId": "u5-t24",
+        "topicId": "u5-t26",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -10425,7 +10425,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Lymphoma cells infiltrate the avian iris, turning the normal orange-red iris pale gray or white ('gray eye') and causing an eccentric pupil.",
-        "topicId": "u5-t24",
+        "topicId": "u5-t26",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -10439,7 +10439,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "HVT is non-pathogenic in chickens and antigenically related to MDV serotype 1; automated in ovo injection into 18-day eggs protects chicks.",
-        "topicId": "u5-t24",
+        "topicId": "u5-t26",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10453,7 +10453,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "ILTV causes necrosis of the tracheal mucosa; gasping birds violently shake their heads and cough bloody tracheal casts, producing high mortality.",
-        "topicId": "u5-t24",
+        "topicId": "u5-t26",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10467,7 +10467,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Pseudorabies in dead-end hosts triggers intense localized sensory ganglioneuritis; animals scratch and bite the affected dermatome until raw ('Mad Itch').",
-        "topicId": "u5-t25",
+        "topicId": "u5-t27",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10481,7 +10481,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "OvHV-2 is carried subclinically by sheep (lambing time transmission), and AlHV-1 is carried by wildebeest, transmitting cross-species to cattle and deer.",
-        "topicId": "u5-t25",
+        "topicId": "u5-t27",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10495,7 +10495,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Vasculitis of the ciliary arteries produces progressive bilateral centripetal corneal edema starting at the corneoscleral limbus and advancing centrally.",
-        "topicId": "u5-t25",
+        "topicId": "u5-t27",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10509,7 +10509,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "EDS-76 virus infects the pouch shell gland (uterus), causing complete cessation of calcium shell deposition, producing shell-less, rubbery eggs.",
-        "topicId": "u5-t26",
+        "topicId": "u5-t28",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10523,7 +10523,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Parvoviruses depend on host DNA polymerases active during the mitotic S-phase, selectively destroying rapidly multiplying crypt cells and bone marrow blasts.",
-        "topicId": "u5-t27",
+        "topicId": "u5-t30",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10537,7 +10537,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Rapidly dividing neonatal cardiomyocytes permit CPV-2 replication, causing acute non-suppurative myocarditis, pulmonary edema, and sudden heart failure.",
-        "topicId": "u5-t27",
+        "topicId": "u5-t30",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10551,7 +10551,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "FPV destroys dividing neuroblasts in the subpial external germinal layer of the neonatal cerebellum, resulting in permanent cerebellar hypoplasia and ataxia.",
-        "topicId": "u5-t27",
+        "topicId": "u5-t30",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -10565,7 +10565,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "PCV-2 targets monocytes and dendritic cells, causing lymphoid depletion, progressive emaciation (PMWS), and massive mesenteric lymphadenopathy.",
-        "topicId": "u5-t28",
+        "topicId": "u5-t31",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -10593,7 +10593,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "ASFV is the only known DNA arbovirus; it contains a large (~180 kb) enveloped icosahedral dsDNA genome and is transmitted by soft ticks of the genus Ornithodoros.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10607,7 +10607,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Ornithodoros moubata (eyeless tampan) soft ticks live in warthog burrows and pigsties, transmitting ASFV transovarially and transstadially.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10621,7 +10621,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "ASFV CD2v protein expressed on infected macrophage surfaces binds swine red blood cells, causing them to cluster in characteristic rosettes (hemadsorption).",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10635,7 +10635,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "ASFV causes extensive vascular destruction and pooling of blood in splenic red pulp, producing massive, dark friable splenomegaly.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -10649,7 +10649,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "ASFV encodes over 160 proteins that subvert host immune pathways (e.g., A238L, I329L); infected swine do not produce neutralizing antibodies that clear infection.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10663,7 +10663,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "BLV lymphomas classically infiltrate the Heart (right atrium), Abomasum, Uterus, and Lymph nodes (the 'HAUL' predilection sites) in adult cattle.",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10677,7 +10677,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "All retroviruses share the canonical order: gag (group-specific capsid/matrix antigens), pol (reverse transcriptase/integrase), and env (envelope glycoproteins).",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -10691,7 +10691,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "EIAV selectively infects and persists inside circulating monocytes and mature tissue macrophages, causing recurring cyclical bouts of fever, anemia, and thrombocytopenia.",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10705,7 +10705,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Interrupted feeding by tabanid horseflies transfers virus-contaminated blood on mouthparts mechanically from infected carrier horses to susceptible equines.",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10719,7 +10719,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Small ruminant lentiviruses cause chronic progressive lymphocytic infiltration in lungs (Maedi), CNS (Visna), synovial membranes (arthritis), and udder (indurative mastitis).",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10733,7 +10733,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Prions are proteinaceous infectious particles devoid of nucleic acids; PrPSc acts as a conformational template that converts alpha-helical PrPC into beta-sheet-rich PrPSc.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -10747,7 +10747,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Normal PrPC is ~43% alpha-helical and monomeric/soluble; pathogenic PrPSc is ~43% beta-sheet, highly insoluble, aggregate-prone, and resistant to Proteinase K digestion.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10761,7 +10761,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Spongiform neurodegeneration in the spinal cord and brainstem produces intractable itching (pruritus); sheep rub their wool raw, chew their legs, and develop ataxia.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -10775,7 +10775,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "The obex of the medulla oblongata displays the earliest and most severe spongiform vacuolation and PrPSc accumulation, serving as the official statutory testing site.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10789,7 +10789,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Changes in industrial rendering (lowering temperatures and omitting hydrocarbons) allowed heat-stable prions from scrapie sheep or spontaneous BSE cows to contaminate cattle feed (MBM).",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -10803,7 +10803,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "vCJD appeared in young patients in the UK in 1996, sharing identical neuropathology (florid amyloid plaques) and Western blot glycoform profiles with BSE prions.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10817,7 +10817,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "CWD prions shed in bodily secretions and bind tightly to soil clay particles, creating infectious environmental reservoirs that transmit horizontally among free-ranging deer.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -10831,7 +10831,7 @@ var quizBank = {
         ],
         "a": 0,
         "e": "Nipah virus spilled over from Pteropus fruit bats to pigs (causing 'barking pig syndrome' respiratory illness) and transmitted to pig handlers, causing severe human encephalitis.",
-        "topicId": "u5-t32",
+        "topicId": "u5-t33",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -11465,7 +11465,7 @@ var quizBank = {
         "q": "Peste des Petits Ruminants (PPR) affects domestic sheep and goats, causing severe necrotizing stomatitis, erosive enteritis, and catarrhal pneumonia.",
         "a": true,
         "e": "True. PPR produces high morbidity and mortality in small ruminants, characterized by necrotic oral erosions, profuse diarrhea, and bronchopneumonia.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 1
       },
@@ -11473,7 +11473,7 @@ var quizBank = {
         "q": "Canine Distemper Virus causes both intracytoplasmic and intranuclear eosinophilic inclusion bodies in epithelial and glial cells.",
         "a": true,
         "e": "True. CDV characteristically forms BOTH intracytoplasmic and intranuclear eosinophilic inclusions in respiratory, urinary, and brain tissues.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 2
       },
@@ -11489,7 +11489,7 @@ var quizBank = {
         "q": "Rabies virus can be isolated from the saliva of clinical animals because it undergoes centrifugal axonal transport from the CNS to the salivary glands.",
         "a": true,
         "e": "True. After replicating in the brain, rabies virus travels centrifugally along autonomic nerves to the salivary glands, shedding in high titers in saliva.",
-        "topicId": "u5-t12",
+        "topicId": "u5-t13",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -11497,7 +11497,7 @@ var quizBank = {
         "q": "Foot-and-Mouth Disease infects horses, producing severe vesicular stomatitis and hoof sloughing.",
         "a": false,
         "e": "False. Equids (horses, donkeys, mules) possess natural physiological resistance to FMDV and NEVER contract Foot-and-Mouth Disease.",
-        "topicId": "u5-t15",
+        "topicId": "u5-t18",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -11505,7 +11505,7 @@ var quizBank = {
         "q": "The 3ABC non-structural protein ELISA differentiates FMD-vaccinated animals from field-infected animals in a DIVA strategy.",
         "a": true,
         "e": "True. Purified inactivated vaccines lack non-structural proteins (NSPs), whereas replicating field virus induces antibodies to 3ABC.",
-        "topicId": "u5-t15",
+        "topicId": "u5-t18",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -11513,7 +11513,7 @@ var quizBank = {
         "q": "Highly Pathogenic Avian Influenza (HPAI) strains possess a monobasic cleavage site in their hemagglutinin protein that restricts replication to the respiratory tract.",
         "a": false,
         "e": "False. HPAI strains possess a MULTI-BASIC cleavage site (cleaved by ubiquitous furin in all organs), causing fatal systemic infection and cyanosis.",
-        "topicId": "u5-t14",
+        "topicId": "u5-t15",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -11521,7 +11521,7 @@ var quizBank = {
         "q": "Bovine Ephemeral Fever ('Three-day sickness') is a low-mortality, insect-transmitted rhabdoviral disease characterized by sudden fever, joint stiffness, and recovery within 72 hours.",
         "a": true,
         "e": "True. BEFV causes an acute, high-morbidity, low-mortality febrile disease of cattle that typically resolves spontaneously in 3 days.",
-        "topicId": "u5-t12",
+        "topicId": "u5-t13",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -11529,7 +11529,7 @@ var quizBank = {
         "q": "Classical Swine Fever Virus causes marked peripheral leukopenia and thrombocytopenia during the acute phase of infection.",
         "a": true,
         "e": "True. CSFV destroys bone marrow precursors and circulating lymphocytes, causing profound leukopenia (<4,000/uL) and widespread hemorrhages.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -11537,7 +11537,7 @@ var quizBank = {
         "q": "Persistently infected (PI) BVDV calves test strongly positive for high circulating titers of neutralizing antibodies against BVDV.",
         "a": false,
         "e": "False. PI calves are IMMUNOTOLERANT; their immune system regards BVDV as self-protein, testing antigen-positive and antibody-negative.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -11545,7 +11545,7 @@ var quizBank = {
         "q": "Feline Coronavirus undergoes spontaneous de novo mutation within an infected cat, acquiring tropism for monocytes/macrophages to give rise to Feline Infectious Peritonitis virus.",
         "a": true,
         "e": "True. FIP is not typically transmitted directly; it arises in vivo from internal mutations in the spike or 3c/7b accessory genes of feline enteric coronavirus.",
-        "topicId": "u5-t17",
+        "topicId": "u5-t16",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -11553,7 +11553,7 @@ var quizBank = {
         "q": "Porcine Epidemic Diarrhea Virus (PEDV) is a DNA virus that causes fatal respiratory pneumonia in adult breeding sows.",
         "a": false,
         "e": "False. PEDV is an Alphacoronavirus (RNA virus) that replicates in villous enterocytes, producing acute dehydration and up to 100% mortality in neonatal piglets.",
-        "topicId": "u5-t17",
+        "topicId": "u5-t16",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -11561,7 +11561,7 @@ var quizBank = {
         "q": "Capripoxviruses are transmitted exclusively through contaminated water and can never be spread by mechanical insect vectors.",
         "a": false,
         "e": "False. Lumpy Skin Disease Virus is spread primarily by mechanical biting vectors (Stomoxys calcitrans, Aedes mosquitoes, and hard ticks).",
-        "topicId": "u5-t21",
+        "topicId": "u5-t23",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -11569,7 +11569,7 @@ var quizBank = {
         "q": "Bovine Herpesvirus-1 can remain latent inside trigeminal nerve ganglia for the entire lifetime of a recovered animal, reactivating during corticosteroid stress.",
         "a": true,
         "e": "True. Latency-related transcripts maintain BHV-1 in sensory neurons; transport/shipping stress or exogenous corticosteroid administration reactivates infectious viral shedding.",
-        "topicId": "u5-t23",
+        "topicId": "u5-t25",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -11577,7 +11577,7 @@ var quizBank = {
         "q": "Marek's Disease is an immunosuppressive and oncogenic herpesvirus disease characterized by T-cell lymphomas and peripheral nerve enlargement in poultry.",
         "a": true,
         "e": "True. MDV integrates into host CD4+ T lymphocytes and expresses its meq oncogene, producing visceral lymphomas and neural infiltration.",
-        "topicId": "u5-t24",
+        "topicId": "u5-t26",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -11585,7 +11585,7 @@ var quizBank = {
         "q": "In swine, Pseudorabies (Aujeszky's Disease) causes severe, frenzied 'Mad Itch' with intense pruritus in adult breeding sows.",
         "a": false,
         "e": "False. Adult swine are the NATURAL reservoir and develop respiratory signs or abortions WITHOUT pruritus; 'Mad Itch' occurs ONLY in secondary aberrant hosts.",
-        "topicId": "u5-t25",
+        "topicId": "u5-t27",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -11593,7 +11593,7 @@ var quizBank = {
         "q": "Canine Parvovirus-2 is readily inactivated by standard quaternary ammonium disinfectants within 30 seconds of contact.",
         "a": false,
         "e": "False. CPV-2 is non-enveloped and extremely resistant to quaternary ammonium and alcohol disinfectants; 1:30 household bleach (sodium hypochlorite) is required.",
-        "topicId": "u5-t27",
+        "topicId": "u5-t30",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -11601,7 +11601,7 @@ var quizBank = {
         "q": "Porcine Circovirus Type 2 virions possess a circular single-stranded DNA genome within a small non-enveloped icosahedral capsid.",
         "a": true,
         "e": "True. PCV-2 is one of the smallest autonomous mammalian viruses (17 nm), containing a 1.76 kb circular ssDNA genome.",
-        "topicId": "u5-t28",
+        "topicId": "u5-t31",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -11617,7 +11617,7 @@ var quizBank = {
         "q": "Malignant Catarrhal Fever is highly contagious between cattle, spreading rapidly from sick cows to healthy cows through aerosol droplets.",
         "a": false,
         "e": "False. Cattle are DEAD-END hosts; cattle-to-cattle transmission does not occur. Cattle acquire infection from reservoir sheep (OvHV-2) or wildebeest.",
-        "topicId": "u5-t25",
+        "topicId": "u5-t27",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -11625,7 +11625,7 @@ var quizBank = {
         "q": "Vaccinating dogs with Canine Adenovirus Type 2 (CAV-2) confers cross-protective immunity against CAV-1 without inducing the 'blue eye' corneal opacity reaction.",
         "a": true,
         "e": "True. CAV-2 stimulates protective cross-reactive antibodies against CAV-1 (hepatitis) while avoiding the immune complex uveitis ('blue eye') caused by CAV-1 vaccines.",
-        "topicId": "u5-t26",
+        "topicId": "u5-t28",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -11633,7 +11633,7 @@ var quizBank = {
         "q": "African Swine Fever Virus produces a protective neutralizing antibody response that confers lifelong immunity in recovered domestic pigs.",
         "a": false,
         "e": "False. ASFV does NOT induce classical virus-neutralizing antibodies; chronically infected pigs maintain persistent viremia despite circulating non-neutralizing antibodies.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -11641,7 +11641,7 @@ var quizBank = {
         "q": "Swill feeding (feeding untreated food waste, kitchen scraps, or swill to pigs) is the primary historical vehicle for transboundary introduction of African Swine Fever into disease-free countries.",
         "a": true,
         "e": "True. ASFV survives for months in chilled, frozen, or smoked pork; feeding untreated swill to domestic pigs initiates catastrophic national outbreaks.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -11649,7 +11649,7 @@ var quizBank = {
         "q": "Bovine Leukemia Virus (BLV) is transmitted primarily through contaminated blood on shared needles, dehorning gouges, and veterinary rectal examination gloves.",
         "a": true,
         "e": "True. BLV is cell-associated; iatrogenic transfer of small amounts of infected blood via needles, ear-taggers, or shared sleeves readily transmits EBL between cows.",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -11657,7 +11657,7 @@ var quizBank = {
         "q": "In Equine Infectious Anemia, horses that recover from acute clinical episodes eliminate the lentivirus completely and are no longer infectious.",
         "a": false,
         "e": "False. Infected equines remain LIFELONG inapparent carriers; integrated proviral DNA persists in macrophages, serving as reservoirs for mechanical insect transmission.",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -11665,7 +11665,7 @@ var quizBank = {
         "q": "Prions contain a tiny fragment of circular single-stranded DNA that encodes the abnormal proteinase-resistant conformation.",
         "a": false,
         "e": "False. Prions contain NO nucleic acids (zero DNA or RNA); they replicate solely by inducing conformational templating of host-encoded normal PrPC protein.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -11673,7 +11673,7 @@ var quizBank = {
         "q": "Standard hospital autoclaving at 121°C for 15 minutes completely inactivates all scrapie and BSE prion infectivity.",
         "a": false,
         "e": "False. Prions survive 121°C autoclaving, routine formalin, and radiation; autoclaving at 134°C for 18–60 minutes in 1 M sodium hydroxide (NaOH) is required.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -11681,7 +11681,7 @@ var quizBank = {
         "q": "In sheep, genetic susceptibility to classical Scrapie is strongly linked to polymorphisms at codons 136, 154, and 171 of the prion protein (PrP) gene.",
         "a": true,
         "e": "True. Allele VRQ (Valine-136, Arginine-154, Glutamine-171) confers extreme scrapie susceptibility, while ARR (Alanine, Arginine, Arginine) confers scrapie resistance.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -11689,7 +11689,7 @@ var quizBank = {
         "q": "Hendra virus was first discovered in Australia, causing acute respiratory illness and fatal neurological disease in horses and in-contact veterinarians.",
         "a": true,
         "e": "True. In 1994, Hendra virus spilled over from flying foxes (bats) to thoroughbred horses and stable workers in Hendra, Australia.",
-        "topicId": "u5-t32",
+        "topicId": "u5-t33",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -11697,7 +11697,7 @@ var quizBank = {
         "q": "Rift Valley Fever Virus is a phlebovirus transmitted by mosquitoes that causes catastrophic 'abortion storms' in pregnant sheep and acute hepatic necrosis in lambs.",
         "a": true,
         "e": "True. RVFV causes nearly 100% abortion in pregnant ewes ('abortion storms') and high mortality in newborn lambs, accompanied by severe zoonotic hemorrhagic fever in humans.",
-        "topicId": "u5-t32",
+        "topicId": "u5-t33",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -12016,7 +12016,7 @@ var quizBank = {
         ],
         "a_display": "Zebra striping",
         "e": "Zebra markings represent dark red streaks of congestion and hemorrhage along colonic folds in PPR.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 1
       },
@@ -12027,7 +12027,7 @@ var quizBank = {
         ],
         "a_display": "Morbillivirus",
         "e": "Morbilliviruses include Measles, Rinderpest, PPR, and Canine Distemper.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 1
       },
@@ -12040,7 +12040,7 @@ var quizBank = {
         ],
         "a_display": "Hardpad disease",
         "e": "Hardpad results from epithelial proliferation in digital pads caused by persistent CDV infection.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 1
       },
@@ -12053,7 +12053,7 @@ var quizBank = {
         ],
         "a_display": "Sungri 96",
         "e": "The Sungri 96 vaccine (developed at IVRI) provides long-lasting immunity against all four PPRV lineages.",
-        "topicId": "u5-t11",
+        "topicId": "u5-t12",
         "subSection": "u5-s2",
         "diff": 2
       },
@@ -12064,7 +12064,7 @@ var quizBank = {
         ],
         "a_display": "Lyssavirus",
         "e": "The genus Lyssavirus contains classical rabies virus and related European and Australian bat lyssaviruses.",
-        "topicId": "u5-t12",
+        "topicId": "u5-t13",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -12076,7 +12076,7 @@ var quizBank = {
         ],
         "a_display": "Fluorescent (dFAT)",
         "e": "FAT visualizes bright apple-green fluorescent viral antigen aggregates inside neurons.",
-        "topicId": "u5-t12",
+        "topicId": "u5-t13",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -12088,7 +12088,7 @@ var quizBank = {
         ],
         "a_display": "Orthomyxoviridae",
         "e": "Orthomyxoviridae possess 8 segments of negative-sense single-stranded RNA.",
-        "topicId": "u5-t14",
+        "topicId": "u5-t15",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -12100,7 +12100,7 @@ var quizBank = {
         ],
         "a_display": "Tiger heart",
         "e": "Tiger heart describes yellowish-gray stripes of myocardial necrosis alternating with dark red muscle.",
-        "topicId": "u5-t15",
+        "topicId": "u5-t18",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -12111,7 +12111,7 @@ var quizBank = {
         ],
         "a_display": "Pestivirus",
         "e": "Pestiviruses include Classical Swine Fever, Bovine Viral Diarrhea, and Border Disease virus of sheep.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -12123,7 +12123,7 @@ var quizBank = {
         ],
         "a_display": "Button ulcers",
         "e": "Button ulcers are necrotic lymphoid patches surrounded by concentric rings of fibrous proliferation.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -12136,7 +12136,7 @@ var quizBank = {
         ],
         "a_display": "Persistently infected (PI)",
         "e": "PI calves shed billions of viral particles in saliva, tears, and feces, maintaining the virus in cattle herds.",
-        "topicId": "u5-t18",
+        "topicId": "u5-t21",
         "subSection": "u5-s3",
         "diff": 2
       },
@@ -12148,7 +12148,7 @@ var quizBank = {
         ],
         "a_display": "Wet form",
         "e": "The wet form is characterized by fibrinous ascites and pleural effusion.",
-        "topicId": "u5-t17",
+        "topicId": "u5-t16",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -12161,7 +12161,7 @@ var quizBank = {
         ],
         "a_display": "Mosquito",
         "e": "Culiseta and Aedes mosquitoes maintain the bird cycle and transmit Alphaviruses to dead-end equine hosts.",
-        "topicId": "u5-t19",
+        "topicId": "u5-t20",
         "subSection": "u5-s3",
         "diff": 1
       },
@@ -12172,7 +12172,7 @@ var quizBank = {
         ],
         "a_display": "Capripoxvirus",
         "e": "Capripoxviruses include Lumpy Skin Disease virus, Sheep Pox virus, and Goat Pox virus.",
-        "topicId": "u5-t21",
+        "topicId": "u5-t23",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -12184,7 +12184,7 @@ var quizBank = {
         ],
         "a_display": "Neethling strain",
         "e": "The Neethling strain of Capripoxvirus was originally isolated in South Africa and attenuated in tissue culture.",
-        "topicId": "u5-t21",
+        "topicId": "u5-t23",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -12195,7 +12195,7 @@ var quizBank = {
         ],
         "a_display": "Trigeminal ganglia",
         "e": "Latent viral genomes persist as circular episomes in sensory neurons of the trigeminal ganglia.",
-        "topicId": "u5-t23",
+        "topicId": "u5-t25",
         "subSection": "u5-s4",
         "diff": 2
       },
@@ -12206,7 +12206,7 @@ var quizBank = {
         ],
         "a_display": "meq (Marek's EcoRI Q)",
         "e": "The Meq protein is a basic leucine zipper oncoprotein that halts apoptosis and transforms avian T cells.",
-        "topicId": "u5-t24",
+        "topicId": "u5-t26",
         "subSection": "u5-s4",
         "diff": 3
       },
@@ -12218,7 +12218,7 @@ var quizBank = {
         ],
         "a_display": "Mad Itch",
         "e": "Mad Itch is the common name for the frantic self-mutilation observed in cattle, sheep, and dogs with Aujeszky's disease.",
-        "topicId": "u5-t25",
+        "topicId": "u5-t27",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -12230,7 +12230,7 @@ var quizBank = {
         ],
         "a_display": "Infectious Laryngotracheitis (ILT)",
         "e": "ILTV targets the upper respiratory tract, causing diphtheritic tracheitis and airway obstruction.",
-        "topicId": "u5-t24",
+        "topicId": "u5-t26",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -12242,7 +12242,7 @@ var quizBank = {
         ],
         "a_display": "Crypts of Lieberkühn",
         "e": "Crypt cell necrosis halts enterocyte renewal, causing total villus collapse and hemorrhagic enteritis.",
-        "topicId": "u5-t27",
+        "topicId": "u5-t30",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -12255,7 +12255,7 @@ var quizBank = {
         ],
         "a_display": "Circovirus Type 2 (PCV-2)",
         "e": "PCV-2 causes severe lymphoid depletion, granulomatous lymphadenitis, and progressive emaciation.",
-        "topicId": "u5-t28",
+        "topicId": "u5-t31",
         "subSection": "u5-s4",
         "diff": 1
       },
@@ -12279,7 +12279,7 @@ var quizBank = {
         ],
         "a_display": "Asfarviridae",
         "e": "Asfarviridae derives from African Swine Fever And Related viruses.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -12291,7 +12291,7 @@ var quizBank = {
         ],
         "a_display": "Ornithodoros",
         "e": "Ornithodoros moubata soft ticks maintain ASFV in a sylvatic cycle with African warthogs.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -12304,7 +12304,7 @@ var quizBank = {
         ],
         "a_display": "Hemadsorption (HAD)",
         "e": "Hemadsorption is pathognomonic for African Swine Fever in primary swine alveolar macrophage cultures.",
-        "topicId": "u5-t22",
+        "topicId": "u5-t24",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -12316,7 +12316,7 @@ var quizBank = {
         ],
         "a_display": "Reverse transcriptase",
         "e": "Reverse transcriptase enables retroviruses to insert proviral DNA into host chromosomes.",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -12329,7 +12329,7 @@ var quizBank = {
         ],
         "a_display": "Leukosis (EBL)",
         "e": "EBL causes progressive B-cell lymphocytosis and lymphomas infiltrating the heart, abomasum, and uterus.",
-        "topicId": "u5-t20",
+        "topicId": "u5-t22",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -12342,7 +12342,7 @@ var quizBank = {
         ],
         "a_display": "PrPSc (Scrapie prion protein)",
         "e": "PrPSc acts as an infectious template, forcing normal cellular PrPC to adopt the pathological beta-sheet fold.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -12353,7 +12353,7 @@ var quizBank = {
         ],
         "a_display": "Obex",
         "e": "The obex contains the dorsal vagal and solitary tract nuclei where spongiform vacuolation first concentrates.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 2
       },
@@ -12365,7 +12365,7 @@ var quizBank = {
         ],
         "a_display": "Bone (Meat and Bone Meal)",
         "e": "Recycling rendered sheep and cow offal into cattle feed initiated the British BSE epidemic.",
-        "topicId": "u5-t31",
+        "topicId": "u5-t32",
         "subSection": "u5-s5",
         "diff": 1
       },
@@ -12377,7 +12377,7 @@ var quizBank = {
         ],
         "a_display": "Nipah virus",
         "e": "Nipah virus is an emerging BSL-4 paramyxovirus carried by fruit bats that transmits to swine and humans.",
-        "topicId": "u5-t32",
+        "topicId": "u5-t33",
         "subSection": "u5-s5",
         "diff": 2
       },
