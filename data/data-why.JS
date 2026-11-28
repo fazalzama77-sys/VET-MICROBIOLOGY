@@ -656,7 +656,7 @@ window.whyData = [
     "title": "Why did original CPV-2 fail to infect cats, whereas modern variants (CPV-2a, 2b, 2c) cause fatal feline panleukopenia?",
     "category": "species",
     "unit": "unit-5",
-    "comparison": "CPV-2 Capsid VP2 Evolution vs FPV",
+    "comparison": "CPV-2 Capsid VP2 Receptor Tropism vs FPV",
     "why": "Parvoviruses bind to host <b>transferrin receptors (TfR)</b> on dividing cells. The original 1978 CPV-2 emerged from FPV through mutations in the <b>VP2 capsid protein</b>, acquiring affinity for the canine TfR but losing the ability to bind the feline TfR.<br><br>Between 1979 and 1984, CPV-2 underwent critical reverse mutations at residues 87, 101, 297, and 300 of the VP2 capsid (generating CPV-2a, 2b, and 2c), which restored high-affinity binding to the feline TfR while retaining canine TfR binding, expanding its host range back to domestic felines.",
     "clinical": "Modern CPV-2c isolates from sick puppies can infect unvaccinated cats, causing identical fever, severe vomiting, bloody diarrhea, and profound leukopenia; FPV vaccines protect cats against both viruses."
   },
@@ -675,7 +675,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-5",
     "comparison": "Domestic Swine vs African Wild Warthogs",
-    "why": "African wild suids (<i>Phacochoerus africanus</i>) are the ancient natural reservoir host of ASFV, having co-evolved with the virus and soft ticks (<i>Ornithodoros</i>) for millennia. In wild suids, ASFV establishes low-level viral replication tightly constrained by innate cellular immunity without triggering an uncontrolled cytokine storm.<br><br>In domestic pigs (<i>Sus scrofa domesticus</i>), ASFV aggressively infects <b>monocytes and macrophages</b>, inducing catastrophic macrophage apoptosis, massive release of pro-inflammatory cytokines (TNF-α, IL-1, IL-6), and generalized endothelial destruction.",
+    "why": "African wild suids (<i>Phacochoerus africanus</i>) are the natural reservoir host of ASFV, maintaining a stable sylvatic cycle alongside soft ticks (<i>Ornithodoros</i>). In wild suids, ASFV establishes low-level viral replication tightly constrained by innate cellular immunity without triggering an uncontrolled cytokine storm.<br><br>In domestic pigs (<i>Sus scrofa domesticus</i>), ASFV aggressively infects <b>monocytes and macrophages</b>, inducing catastrophic macrophage apoptosis, massive release of pro-inflammatory cytokines (TNF-α, IL-1, IL-6), and generalized endothelial destruction.",
     "clinical": "Domestic pigs present with peracute high fever, cyanotic ear tips, massive enlarged black 'currant-jelly' spleens, and hemorrhagic lymph nodes with near 100% mortality; wild warthogs show no lesions."
   },
   {
