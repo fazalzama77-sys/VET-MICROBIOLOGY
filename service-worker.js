@@ -52,11 +52,18 @@ var PRECACHE = [
   "js/app.js",
   "js/pwa.js",
 
+  "revision/rev-enhance.js",
   "revision/unit1-bacteriology.html",
   "revision/unit2-mycology.html",
   "revision/unit3-biotechnology.html",
   "revision/unit4-immunology.html",
   "revision/unit5-virology.html",
+
+  "revision-pdf/Unit-1-Bacteriology.pdf",
+  "revision-pdf/Unit-2-Mycology.pdf",
+  "revision-pdf/Unit-3-Microbial-Biotechnology.pdf",
+  "revision-pdf/Unit-4-Immunology-and-Serology.pdf",
+  "revision-pdf/Unit-5-Virology.pdf",
 
   "images/icon-192.png",
   "images/icon-512.png",

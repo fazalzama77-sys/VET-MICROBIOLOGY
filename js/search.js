@@ -168,6 +168,27 @@ const searchEngine = {
                 });
             });
         }
+
+        // 7. Index Rapid Revision PDF Sheets
+        [
+            { id: 'unit-1', title: 'Rapid Revision: Unit 1 — General & Systematic Veterinary Bacteriology', sub: 'Paper I · 6 working sheets · 26 pages PDF' },
+            { id: 'unit-2', title: 'Rapid Revision: Unit 2 — Veterinary Mycology', sub: 'Paper I · 4 working sheets · 14 pages PDF' },
+            { id: 'unit-3', title: 'Rapid Revision: Unit 3 — Microbial Biotechnology', sub: 'Paper I · 4 working sheets · 15 pages PDF' },
+            { id: 'unit-4', title: 'Rapid Revision: Unit 4 — Veterinary Immunology & Serology', sub: 'Paper II · 5 working sheets · 20 pages PDF' },
+            { id: 'unit-5', title: 'Rapid Revision: Unit 5 — General & Systematic Veterinary Virology', sub: 'Paper II · 6 working sheets · 26 pages PDF' }
+        ].forEach(rev => {
+            searchEngine.index.push({
+                type: 'revision',
+                id: 'rev-' + rev.id,
+                title: rev.title,
+                subtitle: rev.sub,
+                description: 'Printable high-yield rapid revision PDF sheet.',
+                badge: 'PDF',
+                icon: 'fa-file-pdf',
+                color: 'var(--ivri-blue)',
+                url: `#/revision/${rev.id}`
+            });
+        });
     },
 
     stripHtml(html) {

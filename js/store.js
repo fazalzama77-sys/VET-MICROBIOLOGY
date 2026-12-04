@@ -36,7 +36,8 @@ var store = (function () {
     topicGuideSeen: PREFIX + "topic-guide-seen",
     eventSeen:  PREFIX + "event-announcements-seen",
     installDismissed: PREFIX + "install-dismissed",
-    sidebarCollapsed: PREFIX + "sidebar-collapsed"
+    sidebarCollapsed: PREFIX + "sidebar-collapsed",
+    revDone:    PREFIX + "rev-done"       // { "unit-1": { "01": timestamp, ... } }
   };
 
   /* ---------- low level ---------- */
@@ -378,6 +379,23 @@ var store = (function () {
     } catch (e) {}
   }
 
+  /* ---------- rapid revision sheet progress ---------- */
+  function getRevDone() { return read(KEYS.revDone, {}); }
+  function isRevSheetDone(unitId, sheetNo) {
+    var m = getRevDone();
+    return !!(m[unitId] && m[unitId][sheetNo]);
+  }
+  function toggleRevSheetDone(unitId, sheetNo) {
+    var m = getRevDone();
+    if (!m[unitId]) m[unitId] = {};
+    if (m[unitId][sheetNo]) delete m[unitId][sheetNo];
+    else m[unitId][sheetNo] = Date.now();
+    if (!Object.keys(m[unitId]).length) delete m[unitId];
+    write(KEYS.revDone, m);
+    logActivity();
+    return isRevSheetDone(unitId, sheetNo);
+  }
+
   /* ---------- daily SRS notifications ---------- */
   function getSrsNotify() { return read(KEYS.notifySrs, false); }
   function setSrsNotify(bool) { write(KEYS.notifySrs, !!bool); }
@@ -447,6 +465,7 @@ var store = (function () {
     getLastTopic: getLastTopic, setLastTopic: setLastTopic,
     isOnboarded: isOnboarded, setOnboarded: setOnboarded, resetOnboarding: resetOnboarding,
     getQaDone: getQaDone, toggleQaDone: toggleQaDone,
+    getRevDone: getRevDone, isRevSheetDone: isRevSheetDone, toggleRevSheetDone: toggleRevSheetDone,
     getNavPos: getNavPos, setNavPos: setNavPos, applyNavPos: applyNavPos,
     isSidebarCollapsed: isSidebarCollapsed, setSidebarCollapsed: setSidebarCollapsed,
     toggleSidebarCollapsed: toggleSidebarCollapsed, applySidebarState: applySidebarState,

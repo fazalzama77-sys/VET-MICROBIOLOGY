@@ -10,6 +10,7 @@
      #/unit/<unitId>        One unit, its topic list
      #/topic/<topicId>      One lesson
      #/why                  WHY section
+     #/revision             Rapid Revision PDF sheets
      #/qa                   Question & Answer bank
      #/qa/<unitId>          Q&A for one unit
      #/quiz                 Quiz hub  (rendered by quiz.js)
@@ -80,7 +81,9 @@ var app = (function () {
     feather:   '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" x2="2" y1="8" y2="22"/><line x1="17.5" x2="9" y1="15" y2="15"/>',
     heart:     '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     lightbulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
-    folder:    '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>'
+    folder:    '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>',
+    fileText:  '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>',
+    external:  '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'
   };
 
   function icon(name, cls) {
@@ -237,10 +240,11 @@ var app = (function () {
 
     stopSpeech();              // never let a lesson keep reading after you leave it
     teardownHighlightPopup();  // remove floating selection toolbar if active
+    closeRevisionPdf();        // close PDF modal if navigating away
 
     var map = {
       home: "home", theory: "theory", practical: "practical",
-      unit: "unit", topic: "topic", why: "why", qa: "qa",
+      unit: "unit", topic: "topic", why: "why", revision: "revision", qa: "qa",
       quiz: "quiz", dashboard: "dashboard", library: "library", me: "me"
     };
     state.section = map[name] || "home";
@@ -249,7 +253,7 @@ var app = (function () {
     var accentFor = {
       theory: "theory", unit: "theory", topic: "theory",
       practical: "practical", quiz: "quiz", why: "why",
-      dashboard: "dashboard", qa: "theory"
+      revision: "theory", dashboard: "dashboard", qa: "theory"
     };
     var sec = accentFor[state.section] || "";
     if (sec) document.body.setAttribute("data-section", sec);
@@ -284,6 +288,7 @@ var app = (function () {
       unit: renderUnit,
       topic: renderTopic,
       why: renderWhy,
+      revision: renderRevision,
       qa: renderQa,
       library: renderLibrary,
       me: renderMe,
@@ -324,6 +329,15 @@ var app = (function () {
     if (state.section === "theory") push("Theory", null, "theory");
     else if (state.section === "practical") push("Practical", null, "practical");
     else if (state.section === "why") push("WHY", null, "why");
+    else if (state.section === "revision") {
+      var revUnit = state.params.a && RAPID_REVISION_SHEETS.find(function (s) { return s.id === state.params.a; });
+      if (revUnit) {
+        push("Rapid Revision", "#/revision", "fileText");
+        push("Unit " + revUnit.unitNo + " — " + revUnit.short, null, revUnit.icon);
+      } else {
+        push("Rapid Revision", null, "fileText");
+      }
+    }
     else if (state.section === "qa") push("Q & A", null, "qa");
     else if (state.section === "quiz") push("Quiz", null, "quiz");
     else if (state.section === "dashboard") push("Dashboard", null, "dashboard");
@@ -1253,6 +1267,11 @@ var app = (function () {
       b.innerHTML = icon("speaker");
       b.setAttribute("title", "Read this topic aloud");
     }
+    var rb = el("#rev-speak-btn");
+    if (rb) {
+      rb.classList.remove("is-active");
+      rb.innerHTML = icon("speaker") + ' <span>Listen</span>';
+    }
   }
 
   function speak(text) {
@@ -1872,6 +1891,585 @@ var app = (function () {
         renderTopic();
       });
     });
+  }
+
+  /* ============================================================
+     RAPID REVISION — PDF downloads + Interactive In-App Reader
+     ============================================================ */
+  var RAPID_REVISION_SHEETS = [
+    {
+      id: "unit-1",
+      unitNo: 1,
+      paper: "paper-1",
+      paperLabel: "Paper I",
+      icon: "cell",
+      title: "General & Systematic Veterinary Bacteriology",
+      short: "Bacteriology",
+      htmlFile: "revision/unit1-bacteriology.html",
+      file: "revision-pdf/Unit-1-Bacteriology.pdf",
+      filename: "Unit-1-Bacteriology.pdf",
+      sheets: 6,
+      pages: 26,
+      topics: 34,
+      passTime: "30 min pass",
+      sizeLabel: "1.14 MB",
+      summary: "All 34 syllabus topics compressed to six working sheets — diagrams, differentiating tables, one-liners and answer skeletons for Paper I, Unit 1.",
+      sheetList: [
+        "01 · Bacterial cell, staining, growth & microscopy (t01–t07)",
+        "02 · Infection, virulence, toxins, genetics & resistance (t08–t12)",
+        "03 · Gram-positive cocci & non-sporing rods (t13–t16)",
+        "04 · Spore-formers, acid-fast & filamentous bacteria (t17–t20)",
+        "05 · Gram-negative enteric & respiratory rods (t21–t28)",
+        "06 · Anaerobes, spirochaetes & intracellular bacteria (t29–t34)"
+      ]
+    },
+    {
+      id: "unit-2",
+      unitNo: 2,
+      paper: "paper-1",
+      paperLabel: "Paper I",
+      icon: "feather",
+      title: "Veterinary Mycology",
+      short: "Mycology",
+      htmlFile: "revision/unit2-mycology.html",
+      file: "revision-pdf/Unit-2-Mycology.pdf",
+      filename: "Unit-2-Mycology.pdf",
+      sheets: 4,
+      pages: 14,
+      topics: 10,
+      passTime: "20 min pass",
+      sizeLabel: "714 KB",
+      summary: "All 10 syllabus topics on four working sheets — built around the key exam reflexes: microscopic picture, toxin-to-lesion pairing and diagnostic media.",
+      sheetList: [
+        "01 · Fungal cell, classification, growth & lab toolkit (t01–t02)",
+        "02 · Yeasts (Candida, Cryptococcus, Malassezia) & dermatophytes (t03, t05)",
+        "03 · Moulds, dimorphic fungi, zygomycetes & mycetoma (t04, t06–t08)",
+        "04 · Mycotic mastitis & abortion, mycotoxicoses & antifungals (t09–t10)"
+      ]
+    },
+    {
+      id: "unit-3",
+      unitNo: 3,
+      paper: "paper-1",
+      paperLabel: "Paper I",
+      icon: "dna",
+      title: "Microbial Biotechnology",
+      short: "Biotechnology",
+      htmlFile: "revision/unit3-biotechnology.html",
+      file: "revision-pdf/Unit-3-Microbial-Biotechnology.pdf",
+      filename: "Unit-3-Microbial-Biotechnology.pdf",
+      sheets: 4,
+      pages: 15,
+      topics: 10,
+      passTime: "20 min pass",
+      sizeLabel: "722 KB",
+      summary: "All 10 syllabus topics on four working sheets — numbered process sequences, enzymes at each step, and answer-sheet diagrams for Paper I, Unit 3.",
+      sheetList: [
+        "01 · rDNA concept, enzyme toolkit, vectors & cloning cycle (t01–t02)",
+        "02 · Transformation, selection, DNA libraries & probes (t03, t06, t07)",
+        "03 · PCR variants & Southern, Northern, Western blotting (t04–t05)",
+        "04 · DNA sequencing, fingerprinting, bioinformatics & IPR (t08–t10)"
+      ]
+    },
+    {
+      id: "unit-4",
+      unitNo: 4,
+      paper: "paper-2",
+      paperLabel: "Paper II",
+      icon: "shield",
+      title: "Veterinary Immunology & Serology",
+      short: "Immunology",
+      htmlFile: "revision/unit4-immunology.html",
+      file: "revision-pdf/Unit-4-Immunology-and-Serology.pdf",
+      filename: "Unit-4-Immunology-and-Serology.pdf",
+      sheets: 5,
+      pages: 20,
+      topics: 19,
+      passTime: "25 min pass",
+      sizeLabel: "831 KB",
+      summary: "All 19 syllabus topics on five working sheets — featuring the six core diagrams: antibody, complement cascade, antigen presentation, hypersensitivities, serology & vaccines.",
+      sheetList: [
+        "01 · History, lymphoid organs & cells, innate vs acquired (t01–t03)",
+        "02 · Antigens, haptens, adjuvants, Ig classes & diversity (t04–t08)",
+        "03 · MHC, BCR/TCR, antigen processing, complement & cytokines (t11–t15)",
+        "04 · Serological reactions & monoclonal antibodies (t09–t10)",
+        "05 · Hypersensitivity, tolerance, antimicrobial immunity & vaccines (t16–t19)"
+      ]
+    },
+    {
+      id: "unit-5",
+      unitNo: 5,
+      paper: "paper-2",
+      paperLabel: "Paper II",
+      icon: "virus",
+      title: "General & Systematic Veterinary Virology",
+      short: "Virology",
+      htmlFile: "revision/unit5-virology.html",
+      file: "revision-pdf/Unit-5-Virology.pdf",
+      filename: "Unit-5-Virology.pdf",
+      sheets: 6,
+      pages: 26,
+      topics: 33,
+      passTime: "30 min pass",
+      sizeLabel: "998 KB",
+      summary: "All 33 syllabus topics on six working sheets — organised by viral genome type and family so structure, diagnosis and vaccines follow systematically.",
+      sheetList: [
+        "01 · General properties, structure, classification & cultivation (t01–t03, t08)",
+        "02 · Replication, CPE, pathogenesis, latency & oncogenesis (t04–t07)",
+        "03 · dsRNA & negative-sense RNA viruses (t09–t15)",
+        "04 · Positive-sense RNA viruses & retroviruses (t16–t22)",
+        "05 · Large DNA viruses: pox, asfar & herpesviruses (t23–t27)",
+        "06 · Small DNA viruses, prions & emerging infections (t28–t33)"
+      ]
+    }
+  ];
+
+  var revisionPaperFilter = "all";
+  var revReaderState = { unitId: null, sheet: "all", recall: false, focus: "all", zoom: 1, sheetsMeta: [] };
+  var _revMsgBound = false;
+
+  function revUnitDoneCount(item) {
+    var doneMap = (store.getRevDone && store.getRevDone()[item.id]) || {};
+    var count = 0;
+    for (var i = 1; i <= item.sheets; i++) {
+      var no = String(i).padStart(2, "0");
+      if (doneMap[no]) count++;
+    }
+    return count;
+  }
+
+  function postRevMessage(payload) {
+    var frame = el("#rev-reader-frame");
+    if (!frame || !frame.contentWindow) return;
+    try { frame.contentWindow.postMessage(payload, "*"); } catch (e) {}
+  }
+
+  function syncRevFrameState() {
+    postRevMessage({
+      type: "rev-set-state",
+      theme: store.getTheme(),
+      sheet: revReaderState.sheet,
+      recall: revReaderState.recall,
+      focus: revReaderState.focus,
+      zoom: revReaderState.zoom
+    });
+  }
+
+  function bindRevMessageListener() {
+    if (_revMsgBound) return;
+    _revMsgBound = true;
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (!d || typeof d !== "object") return;
+      var frame = el("#rev-reader-frame");
+      if (d.type === "rev-ready") {
+        if (Array.isArray(d.sheets)) revReaderState.sheetsMeta = d.sheets;
+        if (frame && d.height) frame.style.height = Math.max(420, d.height + 16) + "px";
+        syncRevFrameState();
+      } else if (d.type === "rev-height") {
+        if (frame && d.height) frame.style.height = Math.max(420, d.height + 16) + "px";
+      } else if (d.type === "rev-speak-text") {
+        speakRevText(d.text || "");
+      }
+    });
+  }
+
+  function speakRevText(text) {
+    if (!window.speechSynthesis) { toast("Your browser cannot read text aloud"); return; }
+    if (!text || !text.trim()) { toast("Nothing visible to read aloud"); return; }
+    var chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
+    window.speechSynthesis.cancel();
+    chunks.forEach(function (ch, i) {
+      var utt = new SpeechSynthesisUtterance(ch.trim());
+      utt.rate = 0.96;
+      utt.lang = "en-IN";
+      if (i === chunks.length - 1) utt.onend = stopSpeech;
+      window.speechSynthesis.speak(utt);
+    });
+    speaking = true;
+    var rb = el("#rev-speak-btn");
+    if (rb) {
+      rb.classList.add("is-active");
+      rb.innerHTML = icon("stop") + ' <span>Stop</span>';
+    }
+  }
+
+  function renderRevision() {
+    if (state.params.a) {
+      var target = RAPID_REVISION_SHEETS.find(function (s) { return s.id === state.params.a; });
+      if (target) {
+        renderRevisionReader(target);
+        return;
+      }
+    }
+
+    var totalSheets = RAPID_REVISION_SHEETS.reduce(function (n, item) { return n + item.sheets; }, 0);
+    var totalPages = RAPID_REVISION_SHEETS.reduce(function (n, item) { return n + item.pages; }, 0);
+    var totalTopics = RAPID_REVISION_SHEETS.reduce(function (n, item) { return n + item.topics; }, 0);
+    var totalRevised = RAPID_REVISION_SHEETS.reduce(function (n, item) { return n + revUnitDoneCount(item); }, 0);
+
+    var filtered = RAPID_REVISION_SHEETS.filter(function (item) {
+      return revisionPaperFilter === "all" || item.paper === revisionPaperFilter;
+    });
+
+    var cardsHtml = filtered.map(function (item) {
+      var doneN = revUnitDoneCount(item);
+      var donePct = pct(doneN, item.sheets);
+      var sheetsListHtml = item.sheetList.map(function (line, idx) {
+        var no = String(idx + 1).padStart(2, "0");
+        var isSheetDone = store.isRevSheetDone && store.isRevSheetDone(item.id, no);
+        return '<li class="' + (isSheetDone ? 'is-done' : '') + '">' +
+          (isSheetDone ? '✓ ' : '') + esc(line) + '</li>';
+      }).join("");
+
+      return '<article class="card card--link rev-card" data-rev-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="Open Unit ' + item.unitNo + ' ' + esc(item.title) + ' interactive reader">' +
+        '<div class="row row--wrap">' +
+          '<span class="unitcard__no">' + icon(item.icon) + ' Unit ' + item.unitNo + '</span>' +
+          '<span class="chip chip--accent">' + icon("sparkle") + ' Interactive + PDF</span>' +
+          '<span class="chip push">' + esc(item.paperLabel) + '</span>' +
+        '</div>' +
+        '<div class="card__title mt-2">' + esc(item.title) + '</div>' +
+        '<p class="card__desc">' + esc(item.summary) + '</p>' +
+        '<details class="rev-card__sheets">' +
+          '<summary>Working sheets inside (' + doneN + '/' + item.sheets + ' revised)</summary>' +
+          '<ul class="rev-card__sheetlist">' + sheetsListHtml + '</ul>' +
+        '</details>' +
+        '<div class="bar mt-4"><div class="bar__fill" style="width:' + donePct + '%"></div></div>' +
+        '<div class="unitcard__meta">' +
+          '<span>' + icon("clipboard") + ' ' + item.sheets + ' sheets</span>' +
+          '<span>' + icon("check") + ' ' + doneN + ' revised</span>' +
+          '<span>' + icon("book") + ' ' + item.topics + ' topics</span>' +
+          '<span>' + icon("clock") + ' ' + esc(item.passTime) + '</span>' +
+          '<span>' + icon("fileText") + ' ' + item.pages + ' pp (' + esc(item.sizeLabel) + ')</span>' +
+        '</div>' +
+        '<div class="card__foot rev-card__actions">' +
+          '<a class="btn btn--primary btn--sm" href="#/revision/' + esc(item.id) + '">' +
+            icon("book") + ' <span>Read Interactive</span>' +
+          '</a>' +
+          '<button type="button" class="btn btn--soft btn--sm" data-rev-open="' + esc(item.id) + '">' +
+            icon("eye") + ' <span>PDF Preview</span>' +
+          '</button>' +
+          '<a class="btn btn--sm push" href="' + esc(item.file) + '" download="' + esc(item.filename) + '">' +
+            icon("download") + ' <span>Download PDF</span>' +
+          '</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    var filterHtml =
+      '<div class="rev-filters" role="group" aria-label="Filter rapid revision sheets by exam paper">' +
+        '<button type="button" class="why-filter-chip' + (revisionPaperFilter === "all" ? ' is-active' : '') + '" data-rev-filter="all">All Units (' + RAPID_REVISION_SHEETS.length + ')</button>' +
+        '<button type="button" class="why-filter-chip' + (revisionPaperFilter === "paper-1" ? ' is-active' : '') + '" data-rev-filter="paper-1">Paper I · Units 1–3 (3)</button>' +
+        '<button type="button" class="why-filter-chip' + (revisionPaperFilter === "paper-2" ? ' is-active' : '') + '" data-rev-filter="paper-2">Paper II · Units 4–5 (2)</button>' +
+      '</div>';
+
+    view.innerHTML =
+      '<div class="pagehead">' +
+        '<span class="eyebrow">Interactive sheets &amp; printable PDFs</span>' +
+        '<h1>' + icon("fileText") + ' Rapid Revision</h1>' +
+        '<p class="lede">Study interactively inside the app with Active Recall blur mode, Exam Trap filters, sheet check-offs, and Read Aloud — or download the printable PDF sheets for offline review.</p>' +
+        '<div class="row row--wrap mt-4">' +
+          '<span class="chip chip--accent">' + icon("check") + ' ' + totalRevised + ' / ' + totalSheets + ' sheets revised</span>' +
+          '<span class="chip">' + icon("fileText") + ' ' + RAPID_REVISION_SHEETS.length + ' units · ' + totalPages + ' PDF pages</span>' +
+          '<span class="chip">' + icon("book") + ' ' + totalTopics + ' / ' + totalTopics + ' syllabus topics</span>' +
+        '</div>' +
+      '</div>' +
+      filterHtml +
+      '<div class="grid grid--2 rev-grid">' + cardsHtml + '</div>';
+
+    els("[data-rev-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        revisionPaperFilter = btn.getAttribute("data-rev-filter") || "all";
+        renderRevision();
+      });
+    });
+
+    els(".rev-card__sheets").forEach(function (det) {
+      det.addEventListener("click", function (e) { e.stopPropagation(); });
+    });
+
+    els("[data-rev-open]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openRevisionPdf(btn.getAttribute("data-rev-open"));
+      });
+    });
+
+    els(".rev-card a").forEach(function (link) {
+      link.addEventListener("click", function (e) { e.stopPropagation(); });
+    });
+
+    els(".rev-card").forEach(function (card) {
+      var goInteractive = function () {
+        go("#/revision/" + card.getAttribute("data-rev-id"));
+      };
+      card.addEventListener("click", goInteractive);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest("summary, details, a, button")) return;
+          e.preventDefault();
+          goInteractive();
+        }
+      });
+    });
+  }
+
+  function renderRevisionReader(sheet) {
+    bindRevMessageListener();
+    if (revReaderState.unitId !== sheet.id) {
+      revReaderState.unitId = sheet.id;
+      revReaderState.sheet = "all";
+      revReaderState.focus = "all";
+      revReaderState.recall = false;
+      revReaderState.sheetsMeta = [];
+    }
+
+    var doneN = revUnitDoneCount(sheet);
+    var sheetNos = [];
+    for (var i = 1; i <= sheet.sheets; i++) sheetNos.push(String(i).padStart(2, "0"));
+
+    var currentSheetIdx = sheetNos.indexOf(revReaderState.sheet);
+    var isNumberedSheet = currentSheetIdx !== -1;
+    var isCurrentDone = isNumberedSheet && store.isRevSheetDone && store.isRevSheetDone(sheet.id, revReaderState.sheet);
+
+    var sheetTabsHtml =
+      '<button type="button" class="rev-sheet-pill' + (revReaderState.sheet === "all" ? ' is-active' : '') + '" data-rev-sheet="all">All Sheets</button>' +
+      '<button type="button" class="rev-sheet-pill' + (revReaderState.sheet === "cover" ? ' is-active' : '') + '" data-rev-sheet="cover">Overview</button>' +
+      sheetNos.map(function (no) {
+        var done = store.isRevSheetDone && store.isRevSheetDone(sheet.id, no);
+        var active = revReaderState.sheet === no;
+        return '<button type="button" class="rev-sheet-pill' + (active ? ' is-active' : '') + (done ? ' is-done' : '') + '" data-rev-sheet="' + no + '">' +
+          (done ? '<span class="rev-pill-check">✓</span> ' : '') + 'Sheet ' + no +
+        '</button>';
+      }).join("");
+
+    var stepControlsHtml = isNumberedSheet
+      ? '<div class="rev-step-actions">' +
+          '<button type="button" class="btn btn--sm ' + (isCurrentDone ? 'btn--primary' : 'btn--soft') + '" id="rev-mark-done">' +
+            icon(isCurrentDone ? "checkCircle" : "check") + ' <span>' + (isCurrentDone ? 'Sheet ' + revReaderState.sheet + ' Revised' : 'Mark Sheet ' + revReaderState.sheet + ' Revised') + '</span>' +
+          '</button>' +
+          '<button type="button" class="btn btn--sm" id="rev-prev-sheet"' + (currentSheetIdx <= 0 ? ' disabled' : '') + '>' + icon("back") + ' <span>Prev</span></button>' +
+          '<button type="button" class="btn btn--sm" id="rev-next-sheet"' + (currentSheetIdx >= sheetNos.length - 1 ? ' disabled' : '') + '><span>Next</span> ' + icon("chevron") + '</button>' +
+        '</div>'
+      : '<div class="rev-step-actions">' +
+          '<button type="button" class="btn btn--sm btn--soft" id="rev-start-step">' + icon("target") + ' <span>Step Sheet-by-Sheet</span></button>' +
+        '</div>';
+
+    var focusChips = [
+      { id: "all", label: "All Content" },
+      { id: "traps", label: "Traps & Mnemonics" },
+      { id: "tables", label: "Comparison Tables" },
+      { id: "banks", label: "Fact Banks" }
+    ].map(function (f) {
+      return '<button type="button" class="why-filter-chip' + (revReaderState.focus === f.id ? ' is-active' : '') + '" data-rev-focus="' + f.id + '">' + esc(f.label) + '</button>';
+    }).join("");
+
+    var zoomPct = Math.round(revReaderState.zoom * 100);
+    var studioHtml =
+      '<div class="rev-studio__row">' +
+        '<div class="rev-studio__label">' + icon("clipboard") + ' Sheet Focus</div>' +
+        '<div class="rev-sheet-pills">' + sheetTabsHtml + '</div>' +
+        stepControlsHtml +
+      '</div>' +
+      '<div class="rev-studio__row rev-studio__tools">' +
+        '<div class="rev-tool-group">' +
+          '<button type="button" class="btn btn--sm ' + (revReaderState.recall ? 'btn--primary' : 'btn--soft') + '" id="rev-recall-toggle">' +
+            icon(revReaderState.recall ? "eyeOff" : "eye") + ' <span>Active Recall ' + (revReaderState.recall ? 'ON' : 'OFF') + '</span>' +
+          '</button>' +
+          (revReaderState.recall
+            ? '<button type="button" class="btn btn--sm" id="rev-reveal-all">Reveal All</button>' +
+              '<button type="button" class="btn btn--sm" id="rev-reblur-all">Re-blur</button>' +
+              '<span class="rev-recall-hint">Tap any blurred answer to reveal</span>'
+            : '') +
+        '</div>' +
+        '<div class="rev-tool-group" role="group" aria-label="High-yield content filter">' +
+          focusChips +
+        '</div>' +
+        '<div class="rev-tool-group rev-tool-right">' +
+          '<div class="rev-zoom-box" role="group" aria-label="Text zoom">' +
+            '<button type="button" class="btn btn--sm" id="rev-zoom-out" title="Decrease text size">A−</button>' +
+            '<span class="rev-zoom-val" id="rev-zoom-val">' + zoomPct + '%</span>' +
+            '<button type="button" class="btn btn--sm" id="rev-zoom-in" title="Increase text size">A+</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn--sm btn--soft' + (speaking ? ' is-active' : '') + '" id="rev-speak-btn">' +
+            icon(speaking ? "stop" : "speaker") + ' <span>' + (speaking ? 'Stop' : 'Listen') + '</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+
+    var existingFrame = el("#rev-reader-frame");
+    var reuseFrame = existingFrame && existingFrame.getAttribute("data-rev-unit") === sheet.id;
+
+    if (reuseFrame) {
+      var studioBox = el("#rev-studio");
+      if (studioBox) studioBox.innerHTML = studioHtml;
+      var progChip = el("#rev-progress-chip");
+      if (progChip) progChip.innerHTML = icon("check") + ' ' + doneN + ' / ' + sheet.sheets + ' sheets revised';
+      syncRevFrameState();
+    } else {
+      view.innerHTML =
+        '<div class="rev-reader-head">' +
+          '<div class="rev-reader-head__top">' +
+            '<a class="btn btn--sm btn--ghost" href="#/revision">' + icon("back") + ' <span>All Rapid Revision Cards</span></a>' +
+            '<div class="rev-reader-head__btns">' +
+              '<button type="button" class="btn btn--sm btn--soft" id="rev-open-pdf-btn">' + icon("eye") + ' <span>PDF Preview</span></button>' +
+              '<a class="btn btn--sm btn--primary" href="' + esc(sheet.file) + '" download="' + esc(sheet.filename) + '">' + icon("download") + ' <span>Download PDF</span></a>' +
+              '<button type="button" class="btn btn--sm" id="rev-print-btn">' + icon("fileText") + ' <span>Print</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rev-reader-title-row">' +
+            '<div>' +
+              '<div class="row row--wrap">' +
+                '<span class="unitcard__no">' + icon(sheet.icon) + ' Unit ' + sheet.unitNo + '</span>' +
+                '<span class="chip">' + esc(sheet.paperLabel) + '</span>' +
+                '<span class="chip chip--accent" id="rev-progress-chip">' + icon("check") + ' ' + doneN + ' / ' + sheet.sheets + ' sheets revised</span>' +
+              '</div>' +
+              '<h1>' + esc(sheet.title) + '</h1>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<section class="card rev-studio" id="rev-studio" aria-label="Study enhancement controls">' +
+          studioHtml +
+        '</section>' +
+
+        '<div class="rev-reader-wrap">' +
+          '<iframe id="rev-reader-frame" data-rev-unit="' + esc(sheet.id) + '" class="rev-reader-frame" src="' + esc(sheet.htmlFile) + '?embed=1" title="Interactive Rapid Revision: ' + esc(sheet.title) + '"></iframe>' +
+        '</div>';
+
+      el("#rev-open-pdf-btn").addEventListener("click", function () { openRevisionPdf(sheet.id); });
+      el("#rev-print-btn").addEventListener("click", function () { postRevMessage({ type: "rev-print" }); });
+
+      var frame = el("#rev-reader-frame");
+      frame.addEventListener("load", function () {
+        syncRevFrameState();
+      });
+    }
+
+    els("[data-rev-sheet]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        stopSpeech();
+        revReaderState.sheet = btn.getAttribute("data-rev-sheet") || "all";
+        renderRevisionReader(sheet);
+      });
+    });
+
+    var startStep = el("#rev-start-step");
+    if (startStep) {
+      startStep.addEventListener("click", function () {
+        revReaderState.sheet = "01";
+        renderRevisionReader(sheet);
+      });
+    }
+
+    var markDone = el("#rev-mark-done");
+    if (markDone) {
+      markDone.addEventListener("click", function () {
+        var nowDone = store.toggleRevSheetDone(sheet.id, revReaderState.sheet);
+        toast(nowDone ? "Sheet " + revReaderState.sheet + " marked revised!" : "Sheet " + revReaderState.sheet + " unmarked");
+        renderRevisionReader(sheet);
+      });
+    }
+
+    var prevBtn = el("#rev-prev-sheet");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        if (currentSheetIdx > 0) {
+          stopSpeech();
+          revReaderState.sheet = sheetNos[currentSheetIdx - 1];
+          renderRevisionReader(sheet);
+        }
+      });
+    }
+
+    var nextBtn = el("#rev-next-sheet");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (currentSheetIdx < sheetNos.length - 1) {
+          stopSpeech();
+          revReaderState.sheet = sheetNos[currentSheetIdx + 1];
+          renderRevisionReader(sheet);
+        }
+      });
+    }
+
+    el("#rev-recall-toggle").addEventListener("click", function () {
+      revReaderState.recall = !revReaderState.recall;
+      renderRevisionReader(sheet);
+    });
+
+    var revealAll = el("#rev-reveal-all");
+    if (revealAll) revealAll.addEventListener("click", function () { postRevMessage({ type: "rev-reveal-all", revealed: true }); });
+    var reblurAll = el("#rev-reblur-all");
+    if (reblurAll) reblurAll.addEventListener("click", function () { postRevMessage({ type: "rev-reveal-all", revealed: false }); });
+
+    els("[data-rev-focus]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        revReaderState.focus = btn.getAttribute("data-rev-focus") || "all";
+        renderRevisionReader(sheet);
+      });
+    });
+
+    el("#rev-zoom-out").addEventListener("click", function () {
+      revReaderState.zoom = Math.max(0.85, Math.round((revReaderState.zoom - 0.1) * 100) / 100);
+      el("#rev-zoom-val").textContent = Math.round(revReaderState.zoom * 100) + "%";
+      syncRevFrameState();
+    });
+
+    el("#rev-zoom-in").addEventListener("click", function () {
+      revReaderState.zoom = Math.min(1.3, Math.round((revReaderState.zoom + 0.1) * 100) / 100);
+      el("#rev-zoom-val").textContent = Math.round(revReaderState.zoom * 100) + "%";
+      syncRevFrameState();
+    });
+
+    el("#rev-speak-btn").addEventListener("click", function () {
+      if (speaking) { stopSpeech(); return; }
+      postRevMessage({ type: "rev-speak" });
+    });
+  }
+
+  function openRevisionPdf(unitId) {
+    var sheet = RAPID_REVISION_SHEETS.find(function (s) { return s.id === unitId; });
+    if (!sheet) return;
+    var modal = el("#rev-pdf-modal");
+    var content = el("#rev-pdf-modal-content");
+    if (!modal || !content) return;
+
+    content.innerHTML =
+      '<div class="rev-pdf-head">' +
+        '<div class="rev-pdf-head__info">' +
+          '<span class="chip chip--accent">' + icon(sheet.icon) + ' Unit ' + sheet.unitNo + ' · ' + esc(sheet.paperLabel) + '</span>' +
+          '<h3 id="rev-pdf-modal-title">' + esc(sheet.title) + '</h3>' +
+          '<div class="rev-pdf-meta">' + sheet.sheets + ' working sheets · ' + sheet.pages + ' pages · ' + sheet.topics + ' topics · ' + esc(sheet.sizeLabel) + '</div>' +
+        '</div>' +
+        '<div class="rev-pdf-head__actions">' +
+          '<a class="btn btn--soft btn--sm" href="' + esc(sheet.file) + '" target="_blank" rel="noopener noreferrer">' +
+            icon("external") + ' <span>Open in Tab</span>' +
+          '</a>' +
+          '<a class="btn btn--primary btn--sm" href="' + esc(sheet.file) + '" download="' + esc(sheet.filename) + '">' +
+            icon("download") + ' <span>Download PDF</span>' +
+          '</a>' +
+          '<button type="button" class="rev-pdf-close" onclick="app.closeRevisionPdf()" aria-label="Close PDF viewer">&times;</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rev-pdf-stage">' +
+        '<iframe class="rev-pdf-frame" src="' + esc(sheet.file) + '#view=FitH" title="Unit ' + sheet.unitNo + ' Rapid Revision PDF: ' + esc(sheet.title) + '"></iframe>' +
+      '</div>' +
+      '<div class="rev-pdf-foot">' +
+        '<span>Tip: On mobile browsers that only show page 1 inline, tap <b>Open in Tab</b> or <b>Download PDF</b> to scroll all ' + sheet.pages + ' pages.</span>' +
+      '</div>';
+
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeRevisionPdf() {
+    var modal = el("#rev-pdf-modal");
+    if (!modal || modal.style.display === "none") return;
+    var content = el("#rev-pdf-modal-content");
+    if (content) content.innerHTML = "";
+    modal.style.display = "none";
+    document.body.style.overflow = "";
   }
 
   /* ============================================================
@@ -3964,7 +4562,7 @@ var app = (function () {
     var sec = state.section;
     var slotFor = {
       home: "home", theory: "theory", unit: "theory", topic: "theory",
-      practical: "practical", why: "why", qa: "qa", quiz: "quiz",
+      practical: "practical", why: "why", revision: "revision", qa: "qa", quiz: "quiz",
       dashboard: "dashboard", library: "library", me: "me"
     };
     // A topic/unit in the practical stream should light the Practical slot
@@ -4048,7 +4646,15 @@ var app = (function () {
       });
     });
 
-    [["Dashboard", "#/dashboard"], ["Quiz", "#/quiz"], ["Library", "#/library"], ["Settings", "#/me"], ["Glossary", "#/library/glossary"]]
+    RAPID_REVISION_SHEETS.forEach(function (r) {
+      searchIndex.push({
+        title: "Rapid Revision: Unit " + r.unitNo + " — " + r.title,
+        sub: r.paperLabel + " · " + r.sheets + " working sheets · " + r.pages + " pages PDF",
+        kind: "PDF", href: "#/revision/" + r.id
+      });
+    });
+
+    [["Rapid Revision", "#/revision"], ["Dashboard", "#/dashboard"], ["Quiz", "#/quiz"], ["Library", "#/library"], ["Settings", "#/me"], ["Glossary", "#/library/glossary"]]
       .forEach(function (p) { searchIndex.push({ title: p[0], sub: "Go to section", kind: "Page", href: p[1] }); });
 
     return searchIndex;
@@ -4142,6 +4748,7 @@ var app = (function () {
     el("#themebtn").addEventListener("click", function () {
       store.setTheme(store.getTheme() === "dark" ? "light" : "dark");
       refreshThemeButton();
+      postRevMessage({ type: "rev-theme", theme: store.getTheme() });
       if (state.section === "me") renderMe();
     });
 
@@ -4174,6 +4781,7 @@ var app = (function () {
         closeAbout();
         closeOnboarding(true);
         closeImageModal();
+        closeRevisionPdf();
       }
       else if (e.key === "/" && document.activeElement.tagName !== "INPUT" &&
                document.activeElement.tagName !== "TEXTAREA") { e.preventDefault(); openSearch(); }
@@ -4216,7 +4824,9 @@ var app = (function () {
     setSrsNotificationTime: setSrsNotificationTime,
     openImageModal: openImageModal,
     closePasteModal: closePasteModal,
-    closeImageModal: closeImageModal
+    closeImageModal: closeImageModal,
+    openRevisionPdf: openRevisionPdf,
+    closeRevisionPdf: closeRevisionPdf
   };
 })();
 
