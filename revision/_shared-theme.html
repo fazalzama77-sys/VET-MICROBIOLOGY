@@ -252,6 +252,79 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .bank{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+/* ---------- AUDIT HIGHLIGHTS (FIXED ERRORS & NEWLY ADDED) ---------- */
+.badge-fix, .badge-new{
+  display:inline-block; vertical-align:middle;
+  font-family:"IBM Plex Mono",monospace; font-weight:700;
+  font-size:6pt; line-height:1.1; letter-spacing:.04em; text-transform:uppercase;
+  padding:.35mm 1.3mm; border-radius:.8mm; margin-right:1.2mm; white-space:nowrap;
+}
+.badge-fix{background:#fde8e8; color:#9b1c1c; border:.6pt solid #c81e1e}
+.badge-new{background:#def7ec; color:#03543f; border:.6pt solid #057a55}
+.was-err{display:inline; font-size:.9em; color:#9b1c1c; font-style:italic}
+.item-fix{
+  background:#fff5f5!important; border-left:2pt solid #c81e1e!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+.item-new{
+  background:#f0fdf4!important; border-left:2pt solid #057a55!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+tr.row-fix > th, tr.row-fix > td{background:#fff5f5!important}
+tr.row-fix > th:first-child, tr.row-fix > td:first-child{border-left:2.4pt solid #c81e1e!important}
+tr.row-new > th, tr.row-new > td{background:#f0fdf4!important}
+tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid #057a55!important}
+.mod.is-new{
+  border-left-color:#057a55!important; background:#f3faf7;
+  padding:1.8mm 2.2mm 1.8mm 2.8mm; border-radius:0 1.2mm 1.2mm 0;
+}
+.mod.is-new > h3{color:#03543f!important}
+.errata-box{
+  margin-top:4mm; padding:2mm 2.8mm; border:.8pt solid #c81e1e;
+  background:#fff8f8; border-radius:1.2mm; font-size:7.4pt; line-height:1.35;
+}
+.errata-box b.title{
+  display:block; font-family:"IBM Plex Mono",monospace; font-size:7pt;
+  letter-spacing:.06em; text-transform:uppercase; color:#9b1c1c; margin-bottom:1mm;
+}
+.errata-box ul{margin:0; padding-left:4mm}
+.errata-box li{margin-bottom:.5mm}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+  :root:not([data-theme="light"]) .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+  :root:not([data-theme="light"]) .was-err{color:#fca5a5}
+  :root:not([data-theme="light"]) .item-fix,
+  :root:not([data-theme="light"]) tr.row-fix > th,
+  :root:not([data-theme="light"]) tr.row-fix > td{background:#2d1618!important}
+  :root:not([data-theme="light"]) .item-new,
+  :root:not([data-theme="light"]) tr.row-new > th,
+  :root:not([data-theme="light"]) tr.row-new > td,
+  :root:not([data-theme="light"]) .mod.is-new{background:#112921!important}
+  :root:not([data-theme="light"]) .mod.is-new > h3{color:#6ee7b7!important}
+  :root:not([data-theme="light"]) .errata-box{background:#281517; border-color:#ef4444}
+  :root:not([data-theme="light"]) .errata-box b.title{color:#fca5a5}
+}
+:root[data-theme="dark"] .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+:root[data-theme="dark"] .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+:root[data-theme="dark"] .was-err{color:#fca5a5}
+:root[data-theme="dark"] .item-fix,
+:root[data-theme="dark"] tr.row-fix > th,
+:root[data-theme="dark"] tr.row-fix > td{background:#2d1618!important}
+:root[data-theme="dark"] .item-new,
+:root[data-theme="dark"] tr.row-new > th,
+:root[data-theme="dark"] tr.row-new > td,
+:root[data-theme="dark"] .mod.is-new{background:#112921!important}
+:root[data-theme="dark"] .mod.is-new > h3{color:#6ee7b7!important}
+:root[data-theme="dark"] .errata-box{background:#281517; border-color:#ef4444}
+:root[data-theme="dark"] .errata-box b.title{color:#fca5a5}
+@media print{
+  .badge-fix, .badge-new{font-size:7.2pt!important; padding:.45mm 1.5mm!important}
+  .errata-box{font-size:9.2pt!important; padding:2.5mm 3.2mm!important}
+  .errata-box b.title{font-size:8.8pt!important}
+  .mod.is-new{padding:2.4mm 3mm 2.4mm 3.5mm!important}
+  .item-fix, .item-new{break-inside:avoid; page-break-inside:avoid}
+}
 </style>
 </head>
 

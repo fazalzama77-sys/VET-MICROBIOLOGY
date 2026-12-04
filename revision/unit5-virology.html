@@ -364,6 +364,79 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .pa-side{grid-template-columns:64mm 1fr; align-items:center}
   .pa-side > svg{margin:0!important}
 }
+
+/* ---------- AUDIT HIGHLIGHTS (FIXED ERRORS & NEWLY ADDED) ---------- */
+.badge-fix, .badge-new{
+  display:inline-block; vertical-align:middle;
+  font-family:"IBM Plex Mono",monospace; font-weight:700;
+  font-size:6pt; line-height:1.1; letter-spacing:.04em; text-transform:uppercase;
+  padding:.35mm 1.3mm; border-radius:.8mm; margin-right:1.2mm; white-space:nowrap;
+}
+.badge-fix{background:#fde8e8; color:#9b1c1c; border:.6pt solid #c81e1e}
+.badge-new{background:#def7ec; color:#03543f; border:.6pt solid #057a55}
+.was-err{display:inline; font-size:.9em; color:#9b1c1c; font-style:italic}
+.item-fix{
+  background:#fff5f5!important; border-left:2pt solid #c81e1e!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+.item-new{
+  background:#f0fdf4!important; border-left:2pt solid #057a55!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+tr.row-fix > th, tr.row-fix > td{background:#fff5f5!important}
+tr.row-fix > th:first-child, tr.row-fix > td:first-child{border-left:2.4pt solid #c81e1e!important}
+tr.row-new > th, tr.row-new > td{background:#f0fdf4!important}
+tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid #057a55!important}
+.mod.is-new{
+  border-left-color:#057a55!important; background:#f3faf7;
+  padding:1.8mm 2.2mm 1.8mm 2.8mm; border-radius:0 1.2mm 1.2mm 0;
+}
+.mod.is-new > h3{color:#03543f!important}
+.errata-box{
+  margin-top:4mm; padding:2mm 2.8mm; border:.8pt solid #c81e1e;
+  background:#fff8f8; border-radius:1.2mm; font-size:7.4pt; line-height:1.35;
+}
+.errata-box b.title{
+  display:block; font-family:"IBM Plex Mono",monospace; font-size:7pt;
+  letter-spacing:.06em; text-transform:uppercase; color:#9b1c1c; margin-bottom:1mm;
+}
+.errata-box ul{margin:0; padding-left:4mm}
+.errata-box li{margin-bottom:.5mm}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+  :root:not([data-theme="light"]) .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+  :root:not([data-theme="light"]) .was-err{color:#fca5a5}
+  :root:not([data-theme="light"]) .item-fix,
+  :root:not([data-theme="light"]) tr.row-fix > th,
+  :root:not([data-theme="light"]) tr.row-fix > td{background:#2d1618!important}
+  :root:not([data-theme="light"]) .item-new,
+  :root:not([data-theme="light"]) tr.row-new > th,
+  :root:not([data-theme="light"]) tr.row-new > td,
+  :root:not([data-theme="light"]) .mod.is-new{background:#112921!important}
+  :root:not([data-theme="light"]) .mod.is-new > h3{color:#6ee7b7!important}
+  :root:not([data-theme="light"]) .errata-box{background:#281517; border-color:#ef4444}
+  :root:not([data-theme="light"]) .errata-box b.title{color:#fca5a5}
+}
+:root[data-theme="dark"] .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+:root[data-theme="dark"] .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+:root[data-theme="dark"] .was-err{color:#fca5a5}
+:root[data-theme="dark"] .item-fix,
+:root[data-theme="dark"] tr.row-fix > th,
+:root[data-theme="dark"] tr.row-fix > td{background:#2d1618!important}
+:root[data-theme="dark"] .item-new,
+:root[data-theme="dark"] tr.row-new > th,
+:root[data-theme="dark"] tr.row-new > td,
+:root[data-theme="dark"] .mod.is-new{background:#112921!important}
+:root[data-theme="dark"] .mod.is-new > h3{color:#6ee7b7!important}
+:root[data-theme="dark"] .errata-box{background:#281517; border-color:#ef4444}
+:root[data-theme="dark"] .errata-box b.title{color:#fca5a5}
+@media print{
+  .badge-fix, .badge-new{font-size:7.2pt!important; padding:.45mm 1.5mm!important}
+  .errata-box{font-size:9.2pt!important; padding:2.5mm 3.2mm!important}
+  .errata-box b.title{font-size:8.8pt!important}
+  .mod.is-new{padding:2.4mm 3mm 2.4mm 3.5mm!important}
+  .item-fix, .item-new{break-inside:avoid; page-break-inside:avoid}
+}
 </style>
 </head>
 
@@ -407,6 +480,18 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <span><i style="background:var(--violet)"></i> DNA viruses</span>
     <span><i style="background:var(--fuchsin)"></i> Prions &amp; emerging</span>
     <span><i style="background:var(--amber)"></i> Exam trap &amp; mnemonic</span>
+    <span><i style="background:#c81e1e"></i> Fixed (was error in earlier PDF)</span>
+    <span><i style="background:#057a55"></i> Newly added syllabus content</span>
+  </div>
+
+  <div class="errata-box">
+    <b class="title">Update Log vs. Earlier Printed PDF (28 Sep 2026) — Review Before Re-Printing</b>
+    <ul>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 01 &amp; 02:</b> Added missing <b>Group III (dsRNA)</b> to virion-polymerase rule; fixed <b>LATENT PERIOD</b> start (adsorption, not uncoating); moved cp-BVDV CPE to <b>Vacuolation</b> (not Syncytium); removed ICH from <b>Cowdry type A</b>; fixed SVG clipping.</li>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 04:</b> Fixed FMDV/Coronaviridae heading split; corrected CSF <i>"END and exaltation..."</i> duplicate typo.</li>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 05 &amp; 06:</b> Moved <b>Marek's disease virus</b> to <b>Alphaherpesvirinae</b> (genomically alpha, biologically gamma-like); fixed <i>PRNP</i> chromosome (13 cattle/sheep, 20 human); removed bacterial glanders from viral re-emerging list.</li>
+      <li><span class="badge-new">Newly Added</span> <b>Duck viral hepatitis virus (DHAV — Picornaviridae)</b> (previously missing from syllabus coverage), expanded Bovine Ephemeral Fever, BPV type specificity, and Indian <b>Lumpi-ProVacInd</b> LSD vaccine.</li>
+    </ul>
   </div>
 
   <div class="sheet-foot">
@@ -466,18 +551,13 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         </g>
       </svg>
 <div class="print-alt">
-  <svg style="--pw:150mm" viewBox="0 0 310 76" role="img" aria-label="Icosahedral, helical and complex viral symmetry with envelope and nucleocapsid labelled">
+  <svg style="--pw:150mm" viewBox="0 0 310 76" role="img" aria-label="Icosahedral, helical and complex viral symmetry drawings">
         <g font-size="7.6">
           <!-- icosahedral -->
           <text x="4" y="10" font-weight="700" fill="var(--blue)">ICOSAHEDRAL (cubical)</text>
           <polygon points="46,16 72,30 72,58 46,72 20,58 20,30" fill="var(--blue-w)" stroke="var(--blue)" stroke-width="1.3"/>
           <g stroke="var(--blue)" stroke-width=".7"><line x1="46" y1="16" x2="46" y2="72"/><line x1="20" y1="30" x2="72" y2="58"/><line x1="72" y1="30" x2="20" y2="58"/></g>
           <circle cx="46" cy="44" r="7" fill="none" stroke="var(--safranin)" stroke-width="1.1"/>
-          <text x="4" y="86" fill="var(--ink-2)"><tspan font-weight="600">20 triangular faces, 12 vertices</tspan></text>
-          <text x="4" y="95" fill="var(--ink-2)">Capsomeres = hexons + 12 pentons</text>
-          <text x="4" y="104" fill="var(--ink-2)">T number: capsomeres = 10T + 2</text>
-          <text x="4" y="113" fill="var(--ink-2)">Adeno-, herpes-, parvo-, picorna-,</text>
-          <text x="4" y="122" fill="var(--ink-2)">reo-, circo-, papillomaviruses</text>
 
           <!-- helical -->
           <text x="116" y="10" font-weight="700" fill="var(--safranin)">HELICAL</text>
@@ -487,22 +567,12 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
           <g stroke="var(--ink-3)" stroke-width="1">
             <line x1="128" y1="44" x2="124" y2="40"/><line x1="164" y1="38" x2="164" y2="32"/><line x1="200" y1="44" x2="204" y2="40"/>
           </g>
-          <text x="116" y="86" fill="var(--ink-2)"><tspan font-weight="600">Nucleic acid coiled inside a</tspan></text>
-          <text x="116" y="95" fill="var(--ink-2)">rod of identical protomers.</text>
-          <text x="116" y="104" fill="var(--ink-2)">In animal viruses always</text>
-          <text x="116" y="113" fill="var(--ink-2)"><tspan font-weight="600">ENVELOPED</tspan> — paramyxo-, ortho-,</text>
-          <text x="116" y="122" fill="var(--ink-2)">rhabdo-, corona-, bornaviruses</text>
 
           <!-- complex -->
           <text x="236" y="10" font-weight="700" fill="var(--violet)">COMPLEX</text>
           <rect x="254" y="18" width="42" height="26" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1.3"/>
           <rect x="262" y="44" width="26" height="16" fill="none" stroke="var(--violet)" stroke-width="1.1"/>
           <path d="M266 60 l-6 10 M275 60 l0 12 M284 60 l6 10" stroke="var(--violet)" stroke-width="1"/>
-          <text x="236" y="86" fill="var(--ink-2)">Neither purely cubical nor</text>
-          <text x="236" y="95" fill="var(--ink-2)">helical. <tspan font-weight="600">Poxvirus</tspan> (brick-shaped,</text>
-          <text x="236" y="104" fill="var(--ink-2)">dumbbell core, lateral bodies —</text>
-          <text x="236" y="113" fill="var(--ink-2)"><tspan font-weight="600">largest animal virus</tspan>) and the</text>
-          <text x="236" y="122" fill="var(--ink-2)">tailed bacteriophages</text>
         </g>
       </svg>
   <div class="pa-steps">
@@ -575,7 +645,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
       <div class="pa-box v"><b>I &middot; dsDNA</b>herpes, adeno, pox, asfar, papilloma, irido</div>
       <div class="pa-box v"><b>II &middot; ssDNA</b>parvo, circo (Anello)</div>
       <div class="pa-box v"><b>VII &middot; dsDNA-RT</b>hepadna (hepatitis B)</div>
-      <div class="pa-box a"><b>Key consequence</b>Groups III, V and VI must carry their own polymerase in the virion</div>
+      <div class="pa-box a"><b>Key consequence</b><span class="badge-fix">Fixed (Was Error)</span>Groups III, V and VI must carry their own polymerase in the virion <span class="was-err">(Earlier PDF omitted Group III dsRNA)</span></div>
     </div>
     <div>
       <div class="pa-box r"><b>III &middot; dsRNA</b>reo, birna (segmented)</div>
@@ -651,7 +721,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
 
   <div class="mod m-malachite">
     <h3>The replication cycle and the one-step growth curve <span class="kind">mechanism</span></h3>
-    <svg class="wide" viewBox="0 0 700 116" role="img" aria-label="Six stages of viral replication and the one-step growth curve with eclipse and latent periods">
+    <svg class="wide" viewBox="0 0 700 122" role="img" aria-label="Six stages of viral replication and the one-step growth curve with eclipse and latent periods">
       <g font-size="8.6">
         <rect x="2" y="4" width="66" height="42" rx="3" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
         <text x="8" y="16" font-weight="700" fill="var(--malachite)">1 ADSORPTION</text>
@@ -725,49 +795,8 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <div class="pa-box g"><b>5 &middot; ASSEMBLY</b>Nucleus (most DNA) or cytoplasm; may form inclusion bodies</div>
     <div class="pa-box k"><b>6 &middot; RELEASE</b><b class="in">Lysis</b> &mdash; naked viruses &middot; <b class="in">Budding</b> &mdash; enveloped; cell may survive</div>
   </div>
-  <svg style="--pw:140mm" viewBox="440 0 260 110" role="img" aria-label="Six stages of viral replication and the one-step growth curve with eclipse and latent periods">
+  <svg style="--pw:140mm" viewBox="432 0 272 110" role="img" aria-label="One-step viral growth curve with eclipse and latent periods">
       <g font-size="8.6">
-        <rect x="2" y="4" width="66" height="42" rx="3" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
-        <text x="8" y="16" font-weight="700" fill="var(--malachite)">1 ADSORPTION</text>
-        <text x="8" y="26" fill="var(--ink-2)">Ligand meets a</text>
-        <text x="8" y="35" fill="var(--ink-2)">specific receptor —</text>
-        <text x="8" y="44" fill="var(--ink-2)">decides tropism</text>
-
-        <rect x="74" y="4" width="66" height="42" rx="3" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
-        <text x="80" y="16" font-weight="700" fill="var(--malachite)">2 PENETRATION</text>
-        <text x="80" y="26" fill="var(--ink-2)">Endocytosis (naked)</text>
-        <text x="80" y="35" fill="var(--ink-2)">or membrane fusion</text>
-        <text x="80" y="44" fill="var(--ink-2)">(enveloped)</text>
-
-        <rect x="146" y="4" width="66" height="42" rx="3" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
-        <text x="152" y="16" font-weight="700" fill="var(--malachite)">3 UNCOATING</text>
-        <text x="152" y="26" fill="var(--ink-2)">Capsid removed;</text>
-        <text x="152" y="35" fill="var(--ink-2)">genome released →</text>
-        <text x="152" y="44" fill="var(--ink-2)"><tspan font-weight="600">ECLIPSE begins</tspan></text>
-
-        <rect x="218" y="4" width="66" height="42" rx="3" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
-        <text x="224" y="16" font-weight="700" fill="var(--malachite)">4 BIOSYNTHESIS</text>
-        <text x="224" y="26" fill="var(--ink-2)">Early (non-structural)</text>
-        <text x="224" y="35" fill="var(--ink-2)">→ genome copies →</text>
-        <text x="224" y="44" fill="var(--ink-2)">late (structural) proteins</text>
-
-        <rect x="290" y="4" width="66" height="42" rx="3" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
-        <text x="296" y="16" font-weight="700" fill="var(--malachite)">5 ASSEMBLY</text>
-        <text x="296" y="26" fill="var(--ink-2)">Nucleus (most DNA)</text>
-        <text x="296" y="35" fill="var(--ink-2)">or cytoplasm; may</text>
-        <text x="296" y="44" fill="var(--ink-2)">form inclusion bodies</text>
-
-        <rect x="362" y="4" width="66" height="42" rx="3" fill="var(--ink)" stroke="none"/>
-        <text x="368" y="16" font-weight="700" fill="var(--paper)">6 RELEASE</text>
-        <text x="368" y="26" fill="var(--paper)"><tspan font-weight="600">Lysis</tspan> — naked viruses</text>
-        <text x="368" y="35" fill="var(--paper)"><tspan font-weight="600">Budding</tspan> — enveloped;</text>
-        <text x="368" y="44" fill="var(--paper)">cell may survive</text>
-
-        <g stroke="var(--malachite)" stroke-width="1.2">
-          <line x1="68" y1="25" x2="74" y2="25"/><line x1="140" y1="25" x2="146" y2="25"/><line x1="212" y1="25" x2="218" y2="25"/>
-          <line x1="284" y1="25" x2="290" y2="25"/><line x1="356" y1="25" x2="362" y2="25"/>
-        </g>
-
         <!-- growth curve -->
         <line x1="460" y1="96" x2="694" y2="96" stroke="var(--ink-3)" stroke-width=".9"/>
         <line x1="460" y1="8" x2="460" y2="96" stroke="var(--ink-3)" stroke-width=".9"/>
@@ -786,11 +815,10 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
           <text x="508" y="28" font-size="6.8">progeny released;</text>
           <text x="508" y="36" font-size="6.8"><tspan font-weight="600">burst size</tspan> = yield per cell</text>
         </g>
-        <text x="452" y="56" font-size="7.4" fill="var(--ink-2)" transform="rotate(-90 452 56)">infectious virus</text>
-        <text x="460" y="116" font-size="7.4" fill="var(--amber)"><tspan font-weight="700">LATENT PERIOD</tspan> = adsorption (time 0) to first extracellular virus. <tspan font-weight="700">ECLIPSE</tspan> = uncoating to first intracellular virus. Eclipse is always the shorter of the two.</text>
+        <text x="450" y="56" font-size="7.4" fill="var(--ink-2)" transform="rotate(-90 450 56)">infectious virus</text>
       </g>
     </svg>
-  <div class="pa-box a"><b class="in">LATENT PERIOD</b> = adsorption (time 0) to first extracellular virus. <b class="in">ECLIPSE</b> = uncoating to first intracellular virus. Eclipse is always the shorter of the two.</div>
+  <div class="pa-box a"><span class="badge-fix">Fixed (Was Error)</span><b class="in">LATENT PERIOD</b> = adsorption (time 0) to first extracellular virus. <b class="in">ECLIPSE</b> = uncoating to first intracellular virus. Eclipse is always the shorter of the two. <span class="was-err">(Earlier printed PDF wrote "uncoating to first extracellular virus")</span></div>
 </div>
   </div>
 
@@ -836,12 +864,12 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
           <tr><th><b>Syncytium / polykaryon</b> (giant multinucleate cell)</th><td><b>Paramyxoviruses — PPR, CDV, NDV, RSV</b>; also herpesviruses &amp; lentiviruses</td></tr>
           <tr><th>Grape-like clusters</th><td>Adenovirus</td></tr>
           <tr><th>Cell fusion + intranuclear inclusion</th><td>Herpesvirus</td></tr>
-          <tr><th>Vacuolation, foamy</th><td>SV40, cytopathic BVDV biotype, some retroviruses</td></tr>
+          <tr class="row-fix"><th><span class="badge-fix">Fixed (Was Error)</span>Vacuolation, foamy</th><td>SV40, cytopathic BVDV biotype, some retroviruses <span class="was-err">(Earlier PDF put cp-BVDV under Syncytium)</span></td></tr>
           <tr><th>Haemadsorption</th><td>Influenza, parainfluenza — RBCs stick to infected cells before visible CPE</td></tr>
           <tr><th>No CPE</th><td>Rabies, non-cytopathic BVDV — must be detected by FAT or immunoperoxidase</td></tr>
         </tbody>
       </table>
-      <div class="mnem" style="margin-top:1.2mm"><span class="key">Inclusion bodies — memorise the six</span> <b>Negri body</b> — rabies, <b>intracytoplasmic, eosinophilic</b>, in Purkinje cells and hippocampal neurons · <b>Bollinger body</b> — fowl pox, intracytoplasmic · <b>Guarnieri body</b> — vaccinia/variola, intracytoplasmic · <b>Cowdry type A</b> — herpesviruses (IBR, ILT, EHV-1, pseudorabies), <b>eosinophilic intranuclear</b> with halo · <b>Intranuclear basophilic</b> — canine adenovirus 1 (ICH) · <b>Both intranuclear and intracytoplasmic</b> — canine distemper (the classic "both" answer).</div>
+      <div class="mnem item-fix" style="margin-top:1.2mm"><span class="badge-fix">Fixed (Was Error)</span><span class="key">Inclusion bodies — memorise the six</span> <b>Negri body</b> — rabies, <b>intracytoplasmic, eosinophilic</b>, in Purkinje cells and hippocampal neurons · <b>Bollinger body</b> — fowl pox, intracytoplasmic · <b>Guarnieri body</b> — vaccinia/variola, intracytoplasmic · <b>Cowdry type A</b> — herpesviruses (IBR, ILT, EHV-1, pseudorabies), <b>eosinophilic intranuclear</b> with halo · <b>Intranuclear basophilic</b> — canine adenovirus 1 (ICH) · <b>Both intranuclear and intracytoplasmic</b> — canine distemper (the classic "both" answer). <span class="was-err">(Earlier PDF wrongly placed ICH under Cowdry type A)</span></div>
     </div>
   </div>
 
@@ -937,7 +965,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         <li><b>Clinical forms:</b> <b>Prodromal</b> (behaviour change, 2–3 days) → <b>Furious</b> (aggression, pica, roaming, hydrophobia in man, no fear) → <b>Paralytic/dumb</b> (drooping jaw, drooling, ascending paralysis, death). Cattle show bellowing, tenesmus and paralysis; horses colic and self-mutilation. <b>Invariably fatal once signs appear.</b></li>
         <li><b>Diagnosis (post-mortem only):</b> collect <b>hippocampus (Ammon's horn), cerebellum and brain stem</b>. <b>Direct FAT on brain impression smears is the WOAH gold standard.</b> <b>Seller's stain / haematoxylin-eosin for Negri bodies — intracytoplasmic, eosinophilic, in Purkinje and hippocampal neurons; present in only 50–80% of cases, so a negative Negri does not rule out rabies.</b> Also mouse inoculation test, <b>RTCIT</b> in BHK-21/N2a cells, RT-PCR, <b>dRIT</b> for field use. Antibody by <b>RFFIT or FAVN</b> for export certification (adequate titre ≥0.5 IU/ml).</li>
         <li><b>Prophylaxis:</b> pre-exposure vaccination of dogs and of at-risk people. <b>Post-exposure prophylaxis</b> = immediate <b>washing of the wound with soap and running water for 15 minutes</b> + antiseptic, <b>rabies immunoglobulin infiltrated around the wound</b> for category III, and a <b>cell-culture vaccine</b> (PCECV, PVRV, HDCV) on the <b>Essen 0-3-7-14-28 intramuscular</b> or intradermal <b>Thai Red Cross</b> schedule. <b>Semple (sheep brain) vaccine is obsolete in India</b> because of neuroparalytic accidents. <b>Oral bait vaccination of wildlife</b> with vaccinia- or adenovirus-vectored G protein. Goal: <b>dog-mediated human rabies elimination by 2030</b>.</li>
-        <li><b>Bovine ephemeral fever</b> — also <i>Rhabdoviridae</i>, <i>Culicoides</i>- and mosquito-borne, "three-day sickness" of cattle: sudden high fever, stiffness, lameness, sudden drop in milk, recumbency, and rapid spontaneous recovery in about three days.</li>
+        <li class="item-new"><span class="badge-new">Newly Added</span><b>Bovine ephemeral fever (BEF / Ephemerovirus)</b> — <i>Rhabdoviridae</i>, <i>Culicoides</i>- and mosquito-borne, "three-day sickness" of cattle/buffalo: biphasic high fever, shivering, stiffness, shifting lameness, acute serofibrinous polyserositis/arthritis, subcutaneous/pulmonary emphysema, hypocalcaemia-like recumbency, sudden milk drop, and rapid spontaneous recovery in ~3 days; diagnosed by RT-PCR/VNT; live &amp; killed vaccines available.</li>
       </ul>
     </div>
   </div>
@@ -1014,6 +1042,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         <li><b>Control:</b> inactivated trivalent oil/alum vaccine, first dose at 4 months, booster at 1 month, then <b>six-monthly</b>; India's <b>FMD-CP / NADCP</b> mass vaccination with ear-tagging and INAPH recording. Ring vaccination, movement control, disinfection, and stamping out where policy permits. <b>Notifiable and transboundary.</b></li>
       </ul>
       <div class="trap" style="margin-top:1.2mm"><b>Differentiate the vesicular diseases</b> — FMD, <b>vesicular stomatitis</b> (rhabdovirus; <b>affects horses</b>, which rules it apart from FMD), <b>swine vesicular disease</b> (enterovirus, pigs only) and vesicular exanthema of swine (calicivirus). Clinically indistinguishable in pigs — <b>only the laboratory can differentiate them</b>, and that sentence is worth a mark.</div>
+      <div class="item-new" style="margin-top:1.2mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>Duck viral hepatitis (DHAV) — <i>Picornaviridae</i> (<i>Avihepatovirus</i>, t18):</b> acute, peracute fatal hepatitis of ducklings &lt;3–4 weeks (mortality up to 90–100%). Sudden death in <b>opisthotonus ("spasmodic kicking")</b>; enlarged, haemorrhagic liver with petechiae/ecchymoses. DHAV-1 commonest (also DHV-2 astrovirus, DHV-3). Diagnosis: duckling/egg inoculation, RT-PCR. Control: breeder or duckling live attenuated DHAV-1 vaccine &amp; hyperimmune serum/yolk.</div>
     </div>
 
     <div class="mod m-safranin">
@@ -1040,7 +1069,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
           <tr><th>Signs</th><td>High fever with huddling, conjunctivitis, constipation then diarrhoea, incoordination and a staggering "wobbly" hindquarter gait, <b>purple discoloration of the ears, abdomen and inner thigh</b>; transplacental infection gives <b>congenital tremor, mummification and stillbirth</b></td><td>Usually subclinical; acute BVD gives fever, oral erosions, diarrhoea, leucopenia and <b>immunosuppression</b>; reproductive losses — early embryonic death, abortion, <b>cerebellar hypoplasia and cataract</b> if infected at 100–150 days</td></tr>
           <tr><th>Signature lesion</th><td><b>"Turkey-egg" kidney — petechial haemorrhages on a pale cortex</b>; <b>button ulcers in the colon and at the ileocaecal valve</b>; marginal splenic infarcts (spleen usually normal-sized); haemorrhagic lymph nodes; encephalitis with perivascular cuffing</td><td><b>Mucosal disease</b> — erosions and ulcers of the whole alimentary tract, <b>linear oesophageal erosions</b>, necrosis of Peyer's patches, interdigital erosions</td></tr>
           <tr><th>The concept to explain</th><td>Chronic and late-onset forms mean apparently healthy carriers spread the virus; feeding of uncooked swill is the classic source</td><td><b>PERSISTENTLY INFECTED (PI) ANIMAL</b> — a foetus infected with the <b>ncp</b> biotype <b>before day 125</b> of gestation, i.e. before immunocompetence, recognises the virus as self, is <b>immunotolerant, seronegative but virus-positive for life</b>, and sheds continuously. If that PI animal is later superinfected with a <b>cp</b> biotype arising by mutation, it develops fatal <b>mucosal disease</b>. <b>Eradication depends on finding and culling PI animals</b> — the highest-yield single concept in this topic</td></tr>
-          <tr><th>Diagnosis</th><td>FAT on tonsil and kidney, antigen ELISA, RT-PCR, isolation in PK-15 cells (<b>non-cytopathic — needs FAT to read</b>), <b>END (exaltation of Newcastle disease virus) test</b></td><td><b>Antigen-capture ELISA or RT-PCR on ear-notch skin</b>, repeated after 3 weeks to confirm persistence; virus isolation in MDBK cells; antibody ELISA (a PI animal is <b>antibody-negative</b>)</td></tr>
+          <tr class="row-fix"><th><span class="badge-fix">Fixed (Was Error)</span>Diagnosis</th><td>FAT on tonsil and kidney, antigen ELISA, RT-PCR, isolation in PK-15 cells (<b>non-cytopathic — needs FAT to read</b>), <b>END (exaltation of Newcastle disease virus) test</b> <span class="was-err">(Earlier PDF printed "END and exaltation...")</span></td><td><b>Antigen-capture ELISA or RT-PCR on ear-notch skin</b>, repeated after 3 weeks to confirm persistence; virus isolation in MDBK cells; antibody ELISA (a PI animal is <b>antibody-negative</b>)</td></tr>
           <tr><th>Control</th><td>Live attenuated <b>lapinised Chinese C strain</b> (used in India), cell-culture vaccine; stamping out and swill-feeding ban in free countries; <b>notifiable</b></td><td>Test-and-cull PI animals + biosecurity + killed or MLV vaccination of breeding stock before service</td></tr>
         </tbody>
       </table>
@@ -1109,7 +1138,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
       <ul class="k" style="font-size:7.3pt">
         <li><b>Structure:</b> the <b>largest and most complex animal virus</b> (200–450 nm), <b>brick- or ovoid-shaped</b> with a <b>dumbbell-shaped core and two lateral bodies</b>; dsDNA. <b>Unique among DNA viruses in replicating entirely in the CYTOPLASM</b> (in "viral factories"), which is why it must carry its own transcriptase. <b>Very resistant to drying</b> — survives for months in scabs and wool.</li>
         <li><b>Lesion sequence to write:</b> <b>macule → papule → vesicle → pustule → crust/scab → scar</b>. Pox lesions are epitheliotropic with ballooning degeneration and <b>intracytoplasmic eosinophilic inclusion bodies</b>.</li>
-        <li><b>Capripoxvirus — sheep pox, goat pox and lumpy skin disease.</b> <b>The most serious pox of livestock, notifiable and transboundary.</b> Sheep and goat pox: fever, generalised skin nodules especially on the woolless areas — muzzle, eyelids, axilla, groin, udder — plus <b>internal pox lesions in the lung as sharply circumscribed grey-white nodules</b>. <b>Lumpy skin disease</b> of cattle: high fever, <b>multiple firm intradermal nodules 2–5 cm over the whole body</b> that become necrotic "sit-fast" plugs, marked <b>lymph node enlargement</b>, limb oedema, drop in milk, and <b>vector-borne spread by biting flies, mosquitoes and ticks</b> — this vector transmission is what made LSD spread across Asia. Diagnosis: EM, histopathology, <b>PCR</b>, virus isolation on lamb testis cells or CAM. Control: live attenuated homologous vaccines; the <b>Kenyan sheep and goat pox strain and Neethling strain are used against LSD</b>.</li>
+        <li><b>Capripoxvirus — sheep pox, goat pox and lumpy skin disease.</b> <b>The most serious pox of livestock, notifiable and transboundary.</b> Sheep and goat pox: fever, generalised skin nodules especially on the woolless areas — muzzle, eyelids, axilla, groin, udder — plus <b>internal pox lesions in the lung as sharply circumscribed grey-white nodules</b>. <b>Lumpy skin disease</b> of cattle: high fever, <b>multiple firm intradermal nodules 2–5 cm over the whole body</b> that become necrotic "sit-fast" plugs, marked <b>lymph node enlargement</b>, limb oedema, drop in milk, and <b>vector-borne spread by biting flies, mosquitoes and ticks</b> — this vector transmission is what made LSD spread across Asia. Diagnosis: EM, histopathology, <b>PCR</b>, virus isolation on lamb testis cells or CAM. Control: live attenuated homologous vaccines; Kenyan sheep &amp; goat pox, Neethling strain, and in India goat pox (Uttarkashi) / <span class="badge-new">Newly Added</span><b>Lumpi-ProVacInd</b> (homologous LSDV Ranchi strain).</li>
         <li><b>Avipoxvirus — fowl pox.</b> Two forms: <b>cutaneous ("dry")</b> — wart-like nodules on the comb, wattle and unfeathered skin, spread by mosquitoes and by contact through skin abrasions, low mortality; and <b>diphtheritic ("wet")</b> — yellow caseous plaques in the mouth, pharynx and trachea causing asphyxia and higher mortality. <b>Bollinger bodies</b> (intracytoplasmic inclusions) with <b>Borrel bodies</b> (elementary particles) inside them. Vaccinated by <b>wing-web stab</b> with a live pigeon-pox or fowl-pox vaccine; check for a "take" after 7 days.</li>
         <li><b>Orthopoxvirus — cowpox, buffalopox and vaccinia.</b> Cowpox causes <b>teat and udder lesions in cows and generalised disease in cats (rodent reservoir); zoonotic</b>. <b>Buffalopox</b> is important in India — lesions on the teats and udder of buffaloes with <b>painful ulcers on the hands of milkers</b>. Vaccinia is the smallpox vaccine strain and now the workhorse <b>viral vector</b>.</li>
         <li><b>Parapoxvirus</b> — <b>orf (contagious ecthyma / contagious pustular dermatitis)</b> of sheep and goats: proliferative scabby lesions at the commissures of the lips and on the muzzle of lambs, and on the teats of ewes; <b>ovoid virion with a criss-cross "ball of wool" surface pattern on EM</b>; <b>zoonotic</b>. Also bovine papular stomatitis and pseudocowpox (milker's nodule).</li>
@@ -1170,7 +1199,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
       <table style="margin-top:1.2mm">
         <thead><tr><th style="width:22%">Subfamily</th><th style="width:26%">Behaviour &amp; latency site</th><th>Members</th></tr></thead>
         <tbody>
-          <tr><th><b>Alpha</b>herpesvirinae</th><td>Fast growth, wide host range, cytolytic; <b>latent in SENSORY GANGLIA</b></td><td>BHV-1 (IBR/IPV), <b>equine herpesvirus 1 &amp; 4</b>, pseudorabies (SHV-1), <b>ILTV</b>, duck plague, FHV-1, canine herpesvirus, <b>Marek's disease virus</b> (genomically/taxonomically alpha, biologically gamma-like — lymphotropic &amp; oncogenic)</td></tr>
+          <tr class="row-fix"><th><b><span class="badge-fix">Fixed (Was Error)</span>Alpha</b>herpesvirinae</th><td>Fast growth, wide host range, cytolytic; <b>latent in SENSORY GANGLIA</b></td><td>BHV-1 (IBR/IPV), <b>equine herpesvirus 1 &amp; 4</b>, pseudorabies (SHV-1), <b>ILTV</b>, duck plague, FHV-1, canine herpesvirus, <b>Marek's disease virus</b> (genomically/taxonomically alpha, biologically gamma-like — lymphotropic &amp; oncogenic) <span class="was-err">(Earlier PDF placed MDV in Gammaherpesvirinae and reversed alpha/gamma)</span></td></tr>
           <tr><th><b>Beta</b>herpesvirinae</th><td>Slow growth, narrow host range, <b>cytomegaly</b>; latent in secretory glands and kidney</td><td>Cytomegaloviruses, porcine inclusion body rhinitis virus</td></tr>
           <tr><th><b>Gamma</b>herpesvirinae</th><td><b>Lymphotropic and often oncogenic</b>; latent in lymphocytes</td><td>Malignant catarrhal fever viruses (OvHV-2, AlHV-1), Epstein-Barr virus</td></tr>
         </tbody>
@@ -1228,7 +1257,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
       <h3>Adeno-, Papilloma-, Parvo- &amp; Circoviridae <span class="kind">systematic</span></h3>
       <ul class="k" style="font-size:7.3pt">
         <li><b><i>Adenoviridae</i></b> — <b>naked icosahedral dsDNA with a fibre projecting from each penton</b>, the attachment organ. <b>Infectious canine hepatitis (canine adenovirus 1)</b>: fever, abdominal pain, tonsillitis, hepatic necrosis with a <b>markedly oedematous gall-bladder wall</b>, petechiae, and the immune-complex sequel <b>"blue eye" — corneal oedema appearing 1–3 weeks after infection or after live CAV-1 vaccination</b>, which is why modern vaccines use <b>CAV-2</b>, giving cross-protection without blue eye. <b>Basophilic intranuclear inclusions in hepatocytes and endothelium</b>; virus is shed in urine for up to <b>six months</b>. <b>CAV-2</b> itself causes infectious tracheobronchitis (kennel cough). <b>Egg drop syndrome 1976 (EDS-76)</b> — a duck adenovirus in hens producing <b>thin-shelled, soft-shelled and shell-less eggs with no other signs</b>; the virus <b>haemagglutinates fowl RBCs</b>, so it is diagnosed by <b>HI</b>. <b>Fowl adenovirus</b> — inclusion body hepatitis and <b>hydropericardium syndrome (Angara disease/litchi heart)</b> in broilers 3–5 weeks, with straw-coloured fluid in the pericardium and a swollen mottled liver.</li>
-        <li><b><i>Papillomaviridae</i></b> — naked icosahedral <b>circular dsDNA</b>, strictly <b>species- and site-specific</b>, <b>epitheliotropic</b>, and <b>cannot be grown in cell culture</b>. Causes benign <b>warts (papillomas)</b> that usually regress spontaneously through cell-mediated immunity. <b>Bovine papillomatosis</b> — cauliflower-like warts on head, neck, teats and penis of young cattle; <b>BPV-1 and BPV-2 also infect the horse to produce the EQUINE SARCOID</b>, the commonest equine skin tumour, which is <b>locally aggressive and does not regress</b>. <b>BPV-2 (and BPV-1) with bracken-fern immunosuppression causes urinary bladder carcinoma (enzootic haematuria); BPV-4 with bracken fern causes upper alimentary carcinoma</b>. Oncogenesis is by <b>E6 and E7 proteins inactivating p53 and Rb</b>. Treat by autogenous wart vaccine, surgical removal or crushing (which stimulates immunity).</li>
+        <li><b><i>Papillomaviridae</i></b> — naked icosahedral <b>circular dsDNA</b>, strictly <b>species- and site-specific</b>, <b>epitheliotropic</b>, and <b>cannot be grown in cell culture</b>. Causes benign <b>warts (papillomas)</b> that usually regress spontaneously through cell-mediated immunity. <b>Bovine papillomatosis</b> — cauliflower-like warts on head, neck, teats and penis of young cattle; <b>BPV-1 and BPV-2 also infect the horse to produce the EQUINE SARCOID</b>, the commonest equine skin tumour, which is <b>locally aggressive and does not regress</b>. <b>BPV-2 (and BPV-1) with bracken-fern immunosuppression causes urinary bladder carcinoma (enzootic haematuria); BPV-4 with bracken fern causes upper alimentary carcinoma</b>; <span class="badge-new">Newly Added</span>BPV-3/6 cause cutaneous/teat frond warts, BPV-5 "rice-grain" teat fibropapillomas, and COPV causes oral warts in pups. Oncogenesis is by <b>E6 and E7 proteins inactivating p53 and Rb</b>. Treat by autogenous wart vaccine, surgical removal or crushing (which stimulates immunity).</li>
         <li><b><i>Parvoviridae</i></b> — the smallest DNA viruses, <b>naked, ssDNA</b>, therefore <b>extremely resistant</b> (survive a year in the environment; require <b>hypochlorite</b>, not alcohol) and <b>dependent on host DNA polymerase, so they replicate only in ACTIVELY DIVIDING cells</b> — this single fact explains their entire pathology. <b>Canine parvovirus 2</b> (variants 2a, 2b, 2c) attacks the <b>crypt cells of the intestine and the bone marrow</b> → <b>haemorrhagic enteritis with foul, blood-stained diarrhoea, vomiting, rapid dehydration and leucopenia</b> in pups 6 weeks to 6 months, and <b>myocarditis in pups infected under 8 weeks or in utero</b>. Diagnosis: faecal antigen ELISA/lateral flow, HA with pig RBCs, PCR. Vaccinate from 6 weeks, repeating till 16 weeks to overcome maternal antibody. <b>Feline panleukopenia</b> — the same biology in cats: enteritis with profound <b>leucopenia</b>, and infection <i>in utero</i> or in the neonate destroys the dividing external granular layer of the cerebellum → <b>cerebellar hypoplasia with ataxia and intention tremor</b>. <b>Porcine parvovirus</b> → the <b>SMEDI</b> syndrome: stillbirth, mummification, embryonic death and infertility, with mummified foetuses <b>of different sizes in one litter</b> and no illness in the sow.</li>
         <li><b><i>Circoviridae</i> &amp; <i>Anelloviridae</i></b> — the <b>smallest animal viruses (17–22 nm), naked, circular ssDNA</b>. <b>Chicken anaemia virus</b> (genus <i>Gyrovirus</i>, now family <i>Anelloviridae</i>) infects <b>haemocytoblasts in the marrow and T-cell precursors in the thymus</b> → <b>aplastic anaemia with watery blood and a PCV below 20, thymic and bursal atrophy, and gangrenous dermatitis</b> in chicks 2–4 weeks; it is <b>vertically transmitted through the egg</b> and its main cost is immunosuppression and vaccine failure — breeders are vaccinated to give maternal protection. <b>Porcine circovirus 2</b> is the cause of <b>PCVAD/PMWS — post-weaning multisystemic wasting syndrome</b>: progressive wasting, pallor, jaundice, dyspnoea and enlarged lymph nodes in pigs 6–14 weeks, plus PDNS and reproductive failure; it too is profoundly <b>immunosuppressive</b>, with basophilic botryoid (grape-like) cytoplasmic inclusions in macrophages. Highly effective PCV2 vaccines exist.</li>
       </ul>
@@ -1260,7 +1289,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
       </svg>
 <div class="print-alt">
   <div class="pa-cols">
-    <div class="pa-box b"><b>PrP<sup>C</sup> &mdash; normal</b>Host gene <i>PRNP</i> (chr 13 cattle/sheep; 20 man)<br>&alpha;-helical &middot; protease-SENSITIVE &middot; soluble</div>
+    <div class="pa-box b"><b>PrP<sup>C</sup> &mdash; normal</b><span class="badge-fix">Fixed (Was Error)</span>Host gene <i>PRNP</i> (chr 13 cattle/sheep; 20 man) <span class="was-err">(Earlier PDF wrote chr 20 only)</span><br>&alpha;-helical &middot; protease-SENSITIVE &middot; soluble</div>
     <div class="pa-box f"><b>PrP<sup>Sc</sup> &mdash; disease form</b><b class="in">&beta;-pleated sheet</b> &middot; protease-RESISTANT<br>insoluble &middot; aggregates into amyloid</div>
   </div>
   <div class="pa-q">PrP<sup>Sc</sup> acts as a template &mdash; autocatalytic conversion of PrP<sup>C</sup> &rarr; PrP<sup>Sc</sup></div>
@@ -1284,8 +1313,8 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         <div><b>Key statistic to quote</b><span>About <b>60–75% of emerging infectious diseases of humans are zoonotic</b>, and the majority of those originate in <b>wildlife</b>, with <b>bats and rodents</b> the most important reservoirs</span></div>
         <div><b>Bat-origin viruses</b><span><b>Nipah virus</b> (<i>Paramyxoviridae</i>, <i>Henipavirus</i>) — fruit bats (<i>Pteropus</i>) → <b>pigs as amplifiers in Malaysia; in India (Siliguri 2001, Kerala 2018 onward) direct bat-to-human spread through contaminated date-palm sap</b>, causing encephalitis with very high case fatality; BSL-4 agent. <b>Hendra virus</b> — bats → horses → man in Australia. Also SARS, MERS and rabies-related lyssaviruses, Ebola and Marburg</span></div>
         <div><b>Arboviral expansion</b><span><b>Bluetongue</b> moving north in Europe, <b>lumpy skin disease</b> spreading across Asia including India since 2019, <b>Rift Valley fever</b>, West Nile virus, Japanese encephalitis (pigs as amplifiers, <i>Culex</i> vector, a major zoonosis in India), Crimean-Congo haemorrhagic fever (<i>Hyalomma</i> ticks, livestock handlers)</span></div>
-        <div><b>Re-emerging in India</b><span>Lumpy skin disease, African swine fever (from 2020), highly pathogenic avian influenza H5N1, PPR in sheep and goats, canine parvovirus variants, glanders, rabies</span></div>
-        <div><b>Transboundary animal diseases (TADs)</b><span>FMD, PPR, CSF, ASF, HPAI, Newcastle disease, bluetongue, LSD, sheep and goat pox, African horse sickness, Rift Valley fever, CBPP — all <b>WOAH-listed and notifiable</b>, with major trade consequences</span></div>
+        <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Re-emerging in India</b><span>Lumpy skin disease, African swine fever (from 2020), highly pathogenic avian influenza H5N1, PPR in sheep and goats, canine parvovirus variants, rabies <span class="was-err">(Earlier PDF wrongly listed bacterial glanders in Virology)</span></span></div>
+        <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Transboundary animal diseases (TADs)</b><span>Viral: FMD, PPR, CSF, ASF, HPAI, Newcastle disease, bluetongue, LSD, sheep and goat pox, African horse sickness, Rift Valley fever (note: CBPP &amp; glanders are bacterial TADs) — all <b>WOAH-listed and notifiable</b>, with major trade consequences</span></div>
         <div><b>The One Health response</b><span>Integrated <b>human, animal and environmental</b> surveillance; the <b>WOAH-FAO-WHO-UNEP quadripartite</b>; risk analysis and early-warning systems (GLEWS); <b>disease-free zoning and compartmentalisation</b>; biosecurity, quarantine, movement control and ring vaccination; genomic surveillance and phylogenetic outbreak tracing; capacity for <b>BSL-3/BSL-4</b> containment; and in India the <b>NADCP</b>, NCDC-ICAR joint surveillance and the National One Health Mission</span></div>
       </div>
     </div>
@@ -1324,7 +1353,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <div class="bank">
       <div><b>Only DNA viruses in the cytoplasm</b><span>Pox and African swine fever</span></div>
       <div><b>Bollinger and Borrel bodies</b><span>Fowl pox</span></div>
-      <div><b>Vaccine strain for lumpy skin disease</b><span>Kenyan sheep-goat pox / Neethling</span></div>
+      <div><b>Vaccine strain for lumpy skin disease</b><span>Kenyan SGP / Neethling / Lumpi-ProVacInd</span></div>
       <div><b>Ball-of-wool virion on EM</b><span>Orf (parapoxvirus)</span></div>
       <div><b>Pox transmitted by <i>Haematopinus suis</i></b><span>Swine pox</span></div>
       <div><b>Protein layer unique to herpesviruses</b><span>Tegument</span></div>
@@ -1345,7 +1374,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
       <div><b>Parvoviruses need which cells</b><span>Actively dividing cells</span></div>
       <div><b>Cerebellar hypoplasia in kittens</b><span>Feline panleukopenia virus</span></div>
       <div><b>SMEDI syndrome</b><span>Porcine parvovirus</span></div>
-      <div><b>Smallest animal virus, aplastic anaemia</b><span>Chicken anaemia virus (circovirus)</span></div>
+      <div><b>Smallest animal virus, aplastic anaemia</b><span>Chicken anaemia virus (<i>Gyrovirus</i>; ICTV <i>Anelloviridae</i>)</span></div>
       <div><b>PMWS in weaner pigs</b><span>Porcine circovirus 2</span></div>
       <div><b>Normal and disease prion protein</b><span>PrP<sup>C</sup> α-helical · PrP<sup>Sc</sup> β-sheet</span></div>
       <div><b>Gene coding prion protein</b><span><i>PRNP</i></span></div>

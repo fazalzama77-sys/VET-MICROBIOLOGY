@@ -364,6 +364,79 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .pa-side{grid-template-columns:64mm 1fr; align-items:center}
   .pa-side > svg{margin:0!important}
 }
+
+/* ---------- AUDIT HIGHLIGHTS (FIXED ERRORS & NEWLY ADDED) ---------- */
+.badge-fix, .badge-new{
+  display:inline-block; vertical-align:middle;
+  font-family:"IBM Plex Mono",monospace; font-weight:700;
+  font-size:6pt; line-height:1.1; letter-spacing:.04em; text-transform:uppercase;
+  padding:.35mm 1.3mm; border-radius:.8mm; margin-right:1.2mm; white-space:nowrap;
+}
+.badge-fix{background:#fde8e8; color:#9b1c1c; border:.6pt solid #c81e1e}
+.badge-new{background:#def7ec; color:#03543f; border:.6pt solid #057a55}
+.was-err{display:inline; font-size:.9em; color:#9b1c1c; font-style:italic}
+.item-fix{
+  background:#fff5f5!important; border-left:2pt solid #c81e1e!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+.item-new{
+  background:#f0fdf4!important; border-left:2pt solid #057a55!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+tr.row-fix > th, tr.row-fix > td{background:#fff5f5!important}
+tr.row-fix > th:first-child, tr.row-fix > td:first-child{border-left:2.4pt solid #c81e1e!important}
+tr.row-new > th, tr.row-new > td{background:#f0fdf4!important}
+tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid #057a55!important}
+.mod.is-new{
+  border-left-color:#057a55!important; background:#f3faf7;
+  padding:1.8mm 2.2mm 1.8mm 2.8mm; border-radius:0 1.2mm 1.2mm 0;
+}
+.mod.is-new > h3{color:#03543f!important}
+.errata-box{
+  margin-top:4mm; padding:2mm 2.8mm; border:.8pt solid #c81e1e;
+  background:#fff8f8; border-radius:1.2mm; font-size:7.4pt; line-height:1.35;
+}
+.errata-box b.title{
+  display:block; font-family:"IBM Plex Mono",monospace; font-size:7pt;
+  letter-spacing:.06em; text-transform:uppercase; color:#9b1c1c; margin-bottom:1mm;
+}
+.errata-box ul{margin:0; padding-left:4mm}
+.errata-box li{margin-bottom:.5mm}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+  :root:not([data-theme="light"]) .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+  :root:not([data-theme="light"]) .was-err{color:#fca5a5}
+  :root:not([data-theme="light"]) .item-fix,
+  :root:not([data-theme="light"]) tr.row-fix > th,
+  :root:not([data-theme="light"]) tr.row-fix > td{background:#2d1618!important}
+  :root:not([data-theme="light"]) .item-new,
+  :root:not([data-theme="light"]) tr.row-new > th,
+  :root:not([data-theme="light"]) tr.row-new > td,
+  :root:not([data-theme="light"]) .mod.is-new{background:#112921!important}
+  :root:not([data-theme="light"]) .mod.is-new > h3{color:#6ee7b7!important}
+  :root:not([data-theme="light"]) .errata-box{background:#281517; border-color:#ef4444}
+  :root:not([data-theme="light"]) .errata-box b.title{color:#fca5a5}
+}
+:root[data-theme="dark"] .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+:root[data-theme="dark"] .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+:root[data-theme="dark"] .was-err{color:#fca5a5}
+:root[data-theme="dark"] .item-fix,
+:root[data-theme="dark"] tr.row-fix > th,
+:root[data-theme="dark"] tr.row-fix > td{background:#2d1618!important}
+:root[data-theme="dark"] .item-new,
+:root[data-theme="dark"] tr.row-new > th,
+:root[data-theme="dark"] tr.row-new > td,
+:root[data-theme="dark"] .mod.is-new{background:#112921!important}
+:root[data-theme="dark"] .mod.is-new > h3{color:#6ee7b7!important}
+:root[data-theme="dark"] .errata-box{background:#281517; border-color:#ef4444}
+:root[data-theme="dark"] .errata-box b.title{color:#fca5a5}
+@media print{
+  .badge-fix, .badge-new{font-size:7.2pt!important; padding:.45mm 1.5mm!important}
+  .errata-box{font-size:9.2pt!important; padding:2.5mm 3.2mm!important}
+  .errata-box b.title{font-size:8.8pt!important}
+  .mod.is-new{padding:2.4mm 3mm 2.4mm 3.5mm!important}
+  .item-fix, .item-new{break-inside:avoid; page-break-inside:avoid}
+}
 </style>
 </head>
 
@@ -405,6 +478,18 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <span><i style="background:var(--fuchsin)"></i> Dermatophytes</span>
     <span><i style="background:var(--malachite)"></i> Mycotoxins</span>
     <span><i style="background:var(--amber)"></i> Exam trap &amp; mnemonic</span>
+    <span><i style="background:#c81e1e"></i> Fixed (was error in earlier PDF)</span>
+    <span><i style="background:#057a55"></i> Newly added syllabus content</span>
+  </div>
+
+  <div class="errata-box">
+    <b class="title">Update Log vs. Earlier Printed PDF (28 Sep 2026) — Review Before Re-Printing</b>
+    <ul>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 02:</b> <i>Microsporum</i> septa clarified (6–15 in <i>M. canis</i>; 4–6 in <i>M. gypseum</i>; 1–3 in <i>M. nanum</i>); <i>M. pachydermatis</i> typo "monopolar unipolar" corrected to "unipolar"; print SVG clipping fixed.</li>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 03:</b> <i>A. niger</i> clarified as black-debris otomycosis (not systemic "black fungus" mucormycosis).</li>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 04:</b> Mycotoxin table corrected — separated <b>Yellow rice disease</b> (citreoviridin / luteoskyrin / citrinin) from <b>Patulin</b> (apples) &amp; <b>PR toxin</b> (silage); Aflatoxin UV fluorescence clarified (B = blue, G = green).</li>
+      <li><span class="badge-new">Newly Added</span> <i>T. equinum</i> (nicotinic acid), <i>Penicillium</i> culture traits, dimorphic fungi isolation/serology, plus <b>Penitrem A</b> &amp; <b>Stachybotryotoxicosis</b>.</li>
+    </ul>
   </div>
 
   <div class="sheet-foot">
@@ -667,7 +752,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
             <line x1="76" y1="16" x2="76" y2="42"/><line x1="98" y1="18" x2="98" y2="40"/>
           </g>
           <text x="4" y="54" fill="var(--ink-2)">Large, spindle-shaped, <tspan font-weight="600">rough/echinulate</tspan> thick wall,</text>
-          <text x="4" y="64" fill="var(--ink-2)">6–15 septa (<i>M. canis</i>; 4–6 in <i>M. gypseum</i>). Macroconidia abundant, microconidia few.</text>
+          <text x="4" y="64" fill="var(--ink-2)">6–15 septa (<tspan font-style="italic">M. canis</tspan>; 4–6 in <tspan font-style="italic">M. gypseum</tspan>). Macroconidia abundant, microconidia few.</text>
           <text x="4" y="74" fill="var(--ink-2)"><tspan font-style="italic">M. canis</tspan> — dog &amp; cat, <tspan font-weight="600">Wood's lamp +ve</tspan>, reverse yellow</text>
           <text x="4" y="84" fill="var(--ink-2)"><tspan font-style="italic">M. gypseum</tspan> — geophilic, soil, horses; <tspan font-style="italic">M. nanum</tspan> — pigs</text>
 
@@ -689,7 +774,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         </g>
       </svg>
 <div class="print-alt">
-  <svg style="--pw:150mm" viewBox="0 0 290 58" role="img" aria-label="Macroconidial morphology of Microsporum, Trichophyton and Epidermophyton">
+  <svg style="--pw:150mm" viewBox="0 0 290 56" role="img" aria-label="Macroconidial morphology of Microsporum and Trichophyton">
         <g font-size="8">
           <!-- Microsporum -->
           <text x="4" y="10" font-weight="700" fill="var(--fuchsin)">MICROSPORUM</text>
@@ -698,11 +783,6 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
             <line x1="30" y1="18" x2="30" y2="40"/><line x1="52" y1="16" x2="52" y2="42"/>
             <line x1="76" y1="16" x2="76" y2="42"/><line x1="98" y1="18" x2="98" y2="40"/>
           </g>
-          <text x="4" y="54" fill="var(--ink-2)">Large, spindle-shaped, <tspan font-weight="600">rough/echinulate</tspan> thick wall,</text>
-          <text x="4" y="64" fill="var(--ink-2)">6–15 septa (<i>M. canis</i>; 4–6 in <i>M. gypseum</i>). Macroconidia abundant, microconidia few.</text>
-          <text x="4" y="74" fill="var(--ink-2)"><tspan font-style="italic">M. canis</tspan> — dog &amp; cat, <tspan font-weight="600">Wood's lamp +ve</tspan>, reverse yellow</text>
-          <text x="4" y="84" fill="var(--ink-2)"><tspan font-style="italic">M. gypseum</tspan> — geophilic, soil, horses; <tspan font-style="italic">M. nanum</tspan> — pigs</text>
-
           <!-- Trichophyton -->
           <text x="180" y="10" font-weight="700" fill="var(--violet)">TRICHOPHYTON</text>
           <path d="M184 24 q40 -6 92 0 q6 8 0 14 q-52 6 -92 0 q-6 -8 0 -14 z" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1.2"/>
@@ -711,18 +791,11 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
           </g>
           <circle cx="196" cy="50" r="3" fill="var(--violet)"/><circle cx="212" cy="52" r="3" fill="var(--violet)"/>
           <circle cx="228" cy="50" r="3" fill="var(--violet)"/><circle cx="244" cy="52" r="3" fill="var(--violet)"/>
-          <text x="180" y="66" fill="var(--ink-2)">Cigar / pencil-shaped, <tspan font-weight="600">smooth thin</tspan> wall, 2–6 septa.</text>
-          <text x="180" y="76" fill="var(--ink-2)"><tspan font-weight="600">Microconidia abundant</tspan> (grape-like clusters, above).</text>
-          <text x="180" y="86" fill="var(--ink-2)"><tspan font-style="italic">T. verrucosum</tspan> — <tspan font-weight="600">cattle ringworm</tspan>, needs thiamine + inositol,</text>
-          <text x="180" y="96" fill="var(--ink-2)">grows best at 37 °C. <tspan font-style="italic">T. mentagrophytes</tspan> — rodents, dogs, horses</text>
-
-          <line x1="4" y1="102" x2="336" y2="102" stroke="var(--rule)" stroke-width=".7"/>
-          <text x="4" y="114" fill="var(--ink-2)"><tspan font-weight="700" fill="var(--safranin)">EPIDERMOPHYTON</tspan> — club-shaped smooth macroconidia in twos and threes, <tspan font-weight="600">NO microconidia</tspan>; skin &amp; nail only, never hair; human pathogen</text>
         </g>
       </svg>
   <div class="pa-cols">
-    <div class="pa-box f"><b>MICROSPORUM</b>Large, spindle-shaped, <b class="in">rough/echinulate</b> thick wall, 6&ndash;15 septa. Macroconidia abundant, microconidia few.<br><i>M. canis</i> &mdash; dog &amp; cat, <b class="in">Wood's lamp +ve</b>, reverse yellow<br><i>M. gypseum</i> &mdash; geophilic, soil, horses; <i>M. nanum</i> &mdash; pigs</div>
-    <div class="pa-box v"><b>TRICHOPHYTON</b>Cigar / pencil-shaped, <b class="in">smooth thin</b> wall, 2&ndash;6 septa. <b class="in">Microconidia abundant</b> (grape-like clusters, above).<br><i>T. verrucosum</i> &mdash; <b class="in">cattle ringworm</b>, needs thiamine + inositol, grows best at 37 &deg;C. <i>T. mentagrophytes</i> &mdash; rodents, dogs, horses</div>
+    <div class="pa-box f"><b>MICROSPORUM</b><span class="badge-fix">Fixed (Was Error)</span>Large, spindle-shaped, <b class="in">rough/echinulate</b> thick wall, 6&ndash;15 septa (<i>M. canis</i>; 4&ndash;6 in <i>M. gypseum</i>; 1&ndash;3 in <i>M. nanum</i>). <span class="was-err">(Earlier PDF: "6–15 septa" generally)</span> Macroconidia abundant, microconidia few.<br><i>M. canis</i> &mdash; dog &amp; cat, <b class="in">Wood's lamp +ve</b>, reverse yellow<br><i>M. gypseum</i> &mdash; geophilic, soil, horses; <i>M. nanum</i> &mdash; pigs</div>
+    <div class="pa-box v"><b>TRICHOPHYTON</b>Cigar / pencil-shaped, <b class="in">smooth thin</b> wall, 2&ndash;6 septa. <b class="in">Microconidia abundant</b> (grape-like clusters, above).<br><i>T. verrucosum</i> &mdash; <b class="in">cattle ringworm</b>, needs thiamine + inositol, grows best at 37 &deg;C. <i>T. mentagrophytes</i> &mdash; rodents, dogs, horses. <span class="badge-new">Newly Added</span><i>T. equinum</i> &mdash; horse ringworm, needs nicotinic acid.</div>
   </div>
   <div class="pa-box r"><b>EPIDERMOPHYTON</b>Club-shaped smooth macroconidia in twos and threes, <b class="in">NO microconidia</b>; skin &amp; nail only, never hair; human pathogen</div>
 </div>
@@ -746,7 +819,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <div class="mod m-violet">
       <h3><i>Malassezia pachydermatis</i> <span class="kind">systematic</span></h3>
       <ul class="k" style="font-size:7.4pt">
-        <li><b>Morphology:</b> small oval-to-bottle-shaped budding yeast with a characteristic <b>broad-based "footprint" / peanut or bowling-pin shape</b> and a <b>unipolar bud with a collarette</b>.</li>
+        <li class="item-fix"><span class="badge-fix">Fixed (Was Error)</span><b>Morphology:</b> small oval-to-bottle-shaped budding yeast with a characteristic <b>broad-based "footprint" / peanut or bowling-pin shape</b> and a <b>unipolar bud with a collarette</b>. <span class="was-err">(Earlier PDF wrote "monopolar unipolar")</span></li>
         <li><b>Key point:</b> <i>M. pachydermatis</i> is <b>non-lipid-dependent</b> and therefore <b>grows on plain SDA</b> — unlike the human species (<i>M. furfur</i>) which need an olive-oil overlay.</li>
         <li><b>Disease:</b> normal skin and ear-canal flora of dogs that overgrows with allergy, endocrinopathy, moisture or excess ceruminous secretion → <b>ceruminous otitis externa and seborrhoeic dermatitis of dogs</b>, greasy rancid smell, erythema and lichenification of skin folds. Also intertrigo and paronychia.</li>
         <li><b>Diagnosis:</b> tape-strip or ear swab, stained with Diff-Quik — counting &gt;5 yeasts per oil-immersion field supports the diagnosis. Culture is confirmatory.</li>
@@ -900,12 +973,12 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <div class="mod m-safranin">
       <h3>Aspergillosis &amp; penicilliosis <span class="kind">systematic</span></h3>
       <ul class="k" style="font-size:7.3pt">
-        <li><b><i>A. fumigatus</i></b> — the chief pathogen; blue-green velvety colony, <b>uniseriate phialides on the upper half of the vesicle only</b>, <b>thermotolerant (grows at 45 °C)</b>. <i>A. flavus</i> — yellow-green, biseriate, radiate head, <b>aflatoxin</b>. <i>A. niger</i> — black, biseriate, radiate, ochratoxin, "black fungus" otomycosis. <i>A. terreus</i>, <i>A. nidulans</i> less common.</li>
+        <li class="item-fix"><span class="badge-fix">Fixed (Was Error)</span><b><i>A. fumigatus</i></b> — the chief pathogen; blue-green velvety colony, <b>uniseriate phialides on the upper half of the vesicle only</b>, <b>thermotolerant (grows at 45 °C)</b>. <i>A. flavus</i> — yellow-green, biseriate, radiate head, <b>aflatoxin</b>. <i>A. niger</i> — black, biseriate, radiate, ochratoxin; causes black-debris otomycosis (systemic "black fungus" refers to mucormycosis). <span class="was-err">(Earlier PDF called A. niger "black fungus")</span> <i>A. terreus</i>, <i>A. nidulans</i> less common.</li>
         <li><b>Brooder pneumonia of chicks</b> — the classic vet lesion: inhalation of spores from mouldy litter or hatchery contamination; <b>yellow-white caseous nodules/plaques in lung and air sacs</b>, gasping, high mortality in the first 2 weeks. Also <b>mycotic keratitis, encephalitis and ophthalmitis</b> in birds.</li>
         <li><b>Other hosts:</b> <b>mycotic abortion in cattle</b> (raised, leathery placentitis with cotyledonary necrosis and ringworm-like plaques on the foetal skin); <b>guttural pouch mycosis</b> in horses (fatal epistaxis from internal carotid erosion); nasal aspergillosis in dogs (<b>turbinate destruction, <i>A. fumigatus</i></b>); air-sacculitis and disseminated disease in penguins and raptors.</li>
         <li><b>Virulence:</b> small hydrophobic conidia (2–3 µm) reaching the alveoli, thermotolerance, gliotoxin, elastase, catalase, adhesion to fibrinogen and laminin.</li>
         <li><b>Diagnosis:</b> <b>KOH/LPCB shows dichotomously branching septate hyphae at 45°</b>; culture on SDA <b>without cycloheximide</b>; histopathology with GMS/PAS; <b>galactomannan and β-D-glucan</b> assays; AGID; PCR. <b>Positive culture alone is not proof</b> — <i>Aspergillus</i> is a ubiquitous contaminant; correlate with lesions.</li>
-        <li><b><i>Penicillium</i></b> — mostly a contaminant and a toxin producer (ochratoxin A, citrinin, patulin, PR toxin); <i>Talaromyces (Penicillium) marneffei</i> is the one dimorphic species, causing disseminated disease in bamboo rats and man in South-East Asia.</li>
+        <li class="item-new"><span class="badge-new">Newly Added</span><b><i>Penicillium</i> (cultural &amp; clinical):</b> rapid growth on SDA (no cycloheximide) forming velvety/powdery <b>blue-green colonies with white apron</b>; brush-like conidiophores (metulae + phialides, no vesicle); mostly contaminant and toxin producer (ochratoxin A, citrinin, patulin, PR toxin, penitrem A); <i>Talaromyces (Penicillium) marneffei</i> is the one dimorphic species, causing disseminated disease in bamboo rats and man in South-East Asia.</li>
       </ul>
     </div>
   </div>
@@ -923,6 +996,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         </tbody>
       </table>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Dimorphism</span> Mould in nature and on SDA at 25 °C; <b>yeast (or spherule) in the host at 37 °C</b>. The switch is driven by <b>temperature</b> (and CO₂/cysteine for <i>Histoplasma</i>), and the <b>mould form is the infectious form</b> while the <b>yeast form is the invasive form</b> — that sentence answers the standard "define dimorphism with examples" question.</div>
+      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>Dimorphic isolation &amp; serology:</b> Yeast phase induced on <b>BHI blood agar (+ cysteine for <i>Histoplasma</i>) at 37 °C</b>; confirm by exoantigen test, CF/ID (H &amp; M bands for <i>Histoplasma</i>), urinary antigen ELISA, or ITS PCR.</div>
     </div>
 
     <div class="mod m-amber">
@@ -1004,7 +1078,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <div class="tw"><table>
       <thead><tr><th style="width:15%">Mycotoxin</th><th style="width:17%">Producer</th><th style="width:16%">Substrate</th><th style="width:16%">Target organ &amp; mechanism</th><th>Signs &amp; the fact that gets asked</th></tr></thead>
       <tbody>
-        <tr><th>Aflatoxin B₁, B₂, G₁, G₂</th><td><i>Aspergillus flavus</i>, <i>A. parasiticus</i></td><td>Groundnut cake, maize, cottonseed</td><td><b>Liver</b> — bioactivated by cytochrome P450 to the 8,9-epoxide which binds DNA</td><td>Most potent natural <b>hepatocarcinogen</b>. Ducklings &amp; young poultry most susceptible; icterus, ascites, hepatic fibrosis, ↓growth, immunosuppression. <b>B₁ is excreted in milk as M₁</b> — the public-health point. Blue-green fluorescence at 365 nm; detected by TLC/HPLC/ELISA. <b>Turkey X disease, 1960</b></td></tr>
+        <tr><th>Aflatoxin B₁, B₂, G₁, G₂</th><td><i>Aspergillus flavus</i>, <i>A. parasiticus</i></td><td>Groundnut cake, maize, cottonseed</td><td><b>Liver</b> — bioactivated by cytochrome P450 to the 8,9-epoxide which binds DNA</td><td>Most potent natural <b>hepatocarcinogen</b>. Ducklings &amp; young poultry most susceptible; icterus, ascites, hepatic fibrosis, ↓growth, immunosuppression. <b>B₁ is excreted in milk as M₁</b> — the public-health point. <b>UV 365 nm: B = blue, G = green</b> fluorescence; TLC/HPLC/ELISA. <b>Turkey X disease, 1960</b></td></tr>
         <tr><th>Ochratoxin A</th><td><i>A. ochraceus</i>, <i>Penicillium verrucosum</i></td><td>Stored cereals, barley</td><td><b>Kidney</b> — inhibits phenylalanine-tRNA synthetase</td><td>Nephropathy of pigs and poultry; pale swollen kidneys, polyuria, poor shell quality; also immunosuppressive and teratogenic</td></tr>
         <tr><th>Fumonisin B₁</th><td><i>Fusarium verticillioides</i> (<i>moniliforme</i>)</td><td><b>Maize</b></td><td>Blocks <b>ceramide synthase</b> → sphingolipid disruption</td><td><b>Equine leucoencephalomalacia (ELEM) — "mouldy corn poisoning", liquefactive necrosis of cerebral white matter</b>; <b>porcine pulmonary oedema</b>; hepatotoxic in other species</td></tr>
         <tr><th>T-2 toxin &amp; DON (vomitoxin)</th><td><i>Fusarium sporotrichioides</i>, <i>F. graminearum</i></td><td>Wheat, maize, damp grain</td><td><b>Trichothecene</b> — inhibits protein synthesis at the ribosome; radiomimetic</td><td><b>Oral and gastric ulceration, beak &amp; mouth lesions in poultry</b>, feed refusal and vomiting in pigs (DON), bone-marrow suppression, haemorrhagic syndrome, contact dermatitis; <b>alimentary toxic aleukia</b> in man</td></tr>
@@ -1012,7 +1086,9 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         <tr><th>Ergot alkaloids</th><td><i>Claviceps purpurea</i>, <i>C. fusiformis</i></td><td>Rye, bajra, grasses</td><td>α-adrenergic vasoconstriction; dopamine agonism → ↓prolactin</td><td><b>Gangrenous ergotism</b> — dry gangrene of extremities, ear tips, tail, hooves; convulsive form; agalactia in mares and sows. <b>Fescue toxicosis</b> (<i>Neotyphodium coenophialum</i> ergovaline) — fescue foot, summer slump, fat necrosis</td></tr>
         <tr><th>Slaframine</th><td><i>Rhizoctonia leguminicola</i></td><td>Red clover ("black patch")</td><td>Cholinergic (muscarinic) agonist</td><td><b>Slobbers syndrome</b> — profuse salivation, lacrimation, bloat</td></tr>
         <tr><th>Sporidesmin</th><td><i>Pithomyces chartarum</i></td><td>Pasture litter (rye grass)</td><td>Bile-duct necrosis → phylloerythrin retention</td><td><b>Facial eczema</b> of sheep — hepatogenous <b>secondary photosensitisation</b> of unpigmented skin</td></tr>
-        <tr><th>Citrinin · Patulin · PR toxin</th><td><i>Penicillium</i> spp.</td><td>Rice, apples, silage</td><td>Nephrotoxic / cytotoxic</td><td>Yellow rice disease; often asked as a one-line item only</td></tr>
+        <tr class="row-fix"><th><span class="badge-fix">Fixed (Was Error)</span>Yellow rice toxins (Citreoviridin · Luteoskyrin · Citrinin)</th><td><i>P. citreoviride</i>, <i>P. islandicum</i>, <i>P. citrinum</i></td><td>Mouldy / yellowed rice</td><td>Neurotoxic (cardiac beriberi) · hepatotoxic · nephrotoxic</td><td><b>True "Yellow rice disease"</b> <span class="was-err">(Earlier PDF grouped Patulin &amp; PR toxin under Yellow rice disease)</span></td></tr>
+        <tr class="row-fix"><th><span class="badge-fix">Fixed (Was Error)</span>Patulin · PR toxin</th><td><i>P. expansum</i> · <i>P. roqueforti</i></td><td>Rotting apples/juice · mouldy silage</td><td>GI/genotoxic · cytotoxic/hepatorenal</td><td>Apple juice spoilage (patulin); mouldy maize silage toxicity in cattle (PR toxin)</td></tr>
+        <tr class="row-new"><th><span class="badge-new">Newly Added</span>Penitrem A · Satratoxins (Stachybotrys)</th><td><i>P. crustosum</i> · <i>Stachybotrys chartarum</i></td><td>Mouldy food/compost · damp straw/hay</td><td>Tremorgenic (GABA block) · macrocyclic trichothecene</td><td><b>Mycotoxic tremors/staggers in dogs</b> (Penitrem A); <b>Stachybotryotoxicosis</b> — oral/nasal necrosis &amp; haemorrhagic diathesis in horses &amp; cattle</td></tr>
       </tbody>
     </table></div>
     <div class="mnem" style="margin-top:1.2mm"><span class="key">Diagnosis &amp; control of any mycotoxicosis</span> <b>Diagnosis:</b> herd history of a new feed batch + multiple animals affected + no fever + no response to antibiotics + non-contagious → examine feed for mould, UV screening, TLC/HPLC/LC-MS/MS, ELISA kits, and a <b>feeding trial</b>. <b>Control:</b> harvest and dry to <b>&lt;14% moisture (a<sub>w</sub> &lt; 0.70)</b>, aerated storage, mould inhibitors (propionic/sorbic acid), <b>adsorbents — hydrated sodium calcium aluminosilicate (HSCAS), bentonite, esterified glucomannan</b>, ammoniation for aflatoxin, dilution with clean feed, added antioxidants, methionine and vitamins. There is <b>no specific antidote</b> — remove the feed.</div>

@@ -364,6 +364,79 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .pa-side{grid-template-columns:64mm 1fr; align-items:center}
   .pa-side > svg{margin:0!important}
 }
+
+/* ---------- AUDIT HIGHLIGHTS (FIXED ERRORS & NEWLY ADDED) ---------- */
+.badge-fix, .badge-new{
+  display:inline-block; vertical-align:middle;
+  font-family:"IBM Plex Mono",monospace; font-weight:700;
+  font-size:6pt; line-height:1.1; letter-spacing:.04em; text-transform:uppercase;
+  padding:.35mm 1.3mm; border-radius:.8mm; margin-right:1.2mm; white-space:nowrap;
+}
+.badge-fix{background:#fde8e8; color:#9b1c1c; border:.6pt solid #c81e1e}
+.badge-new{background:#def7ec; color:#03543f; border:.6pt solid #057a55}
+.was-err{display:inline; font-size:.9em; color:#9b1c1c; font-style:italic}
+.item-fix{
+  background:#fff5f5!important; border-left:2pt solid #c81e1e!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+.item-new{
+  background:#f0fdf4!important; border-left:2pt solid #057a55!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+tr.row-fix > th, tr.row-fix > td{background:#fff5f5!important}
+tr.row-fix > th:first-child, tr.row-fix > td:first-child{border-left:2.4pt solid #c81e1e!important}
+tr.row-new > th, tr.row-new > td{background:#f0fdf4!important}
+tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid #057a55!important}
+.mod.is-new{
+  border-left-color:#057a55!important; background:#f3faf7;
+  padding:1.8mm 2.2mm 1.8mm 2.8mm; border-radius:0 1.2mm 1.2mm 0;
+}
+.mod.is-new > h3{color:#03543f!important}
+.errata-box{
+  margin-top:4mm; padding:2mm 2.8mm; border:.8pt solid #c81e1e;
+  background:#fff8f8; border-radius:1.2mm; font-size:7.4pt; line-height:1.35;
+}
+.errata-box b.title{
+  display:block; font-family:"IBM Plex Mono",monospace; font-size:7pt;
+  letter-spacing:.06em; text-transform:uppercase; color:#9b1c1c; margin-bottom:1mm;
+}
+.errata-box ul{margin:0; padding-left:4mm}
+.errata-box li{margin-bottom:.5mm}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+  :root:not([data-theme="light"]) .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+  :root:not([data-theme="light"]) .was-err{color:#fca5a5}
+  :root:not([data-theme="light"]) .item-fix,
+  :root:not([data-theme="light"]) tr.row-fix > th,
+  :root:not([data-theme="light"]) tr.row-fix > td{background:#2d1618!important}
+  :root:not([data-theme="light"]) .item-new,
+  :root:not([data-theme="light"]) tr.row-new > th,
+  :root:not([data-theme="light"]) tr.row-new > td,
+  :root:not([data-theme="light"]) .mod.is-new{background:#112921!important}
+  :root:not([data-theme="light"]) .mod.is-new > h3{color:#6ee7b7!important}
+  :root:not([data-theme="light"]) .errata-box{background:#281517; border-color:#ef4444}
+  :root:not([data-theme="light"]) .errata-box b.title{color:#fca5a5}
+}
+:root[data-theme="dark"] .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+:root[data-theme="dark"] .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+:root[data-theme="dark"] .was-err{color:#fca5a5}
+:root[data-theme="dark"] .item-fix,
+:root[data-theme="dark"] tr.row-fix > th,
+:root[data-theme="dark"] tr.row-fix > td{background:#2d1618!important}
+:root[data-theme="dark"] .item-new,
+:root[data-theme="dark"] tr.row-new > th,
+:root[data-theme="dark"] tr.row-new > td,
+:root[data-theme="dark"] .mod.is-new{background:#112921!important}
+:root[data-theme="dark"] .mod.is-new > h3{color:#6ee7b7!important}
+:root[data-theme="dark"] .errata-box{background:#281517; border-color:#ef4444}
+:root[data-theme="dark"] .errata-box b.title{color:#fca5a5}
+@media print{
+  .badge-fix, .badge-new{font-size:7.2pt!important; padding:.45mm 1.5mm!important}
+  .errata-box{font-size:9.2pt!important; padding:2.5mm 3.2mm!important}
+  .errata-box b.title{font-size:8.8pt!important}
+  .mod.is-new{padding:2.4mm 3mm 2.4mm 3.5mm!important}
+  .item-fix, .item-new{break-inside:avoid; page-break-inside:avoid}
+}
 </style>
 </head>
 
@@ -405,6 +478,18 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <span><i style="background:var(--fuchsin)"></i> Blotting &amp; hybridisation</span>
     <span><i style="background:var(--malachite)"></i> Sequencing &amp; informatics</span>
     <span><i style="background:var(--amber)"></i> Exam trap &amp; mnemonic</span>
+    <span><i style="background:#c81e1e"></i> Fixed (was error in earlier PDF)</span>
+    <span><i style="background:#057a55"></i> Newly added syllabus content</span>
+  </div>
+
+  <div class="errata-box">
+    <b class="title">Update Log vs. Earlier Printed PDF (28 Sep 2026) — Review Before Re-Printing</b>
+    <ul>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 02:</b> Fixed blue-white screening SVG caption clipping (earlier PDF truncated at <i>"screens fo"</i>).</li>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 03:</b> Western blot vet use — removed routine bluetongue serology (confirmed by c-ELISA/AGID/VNT); clarified Northern/Western pre-gel denaturation.</li>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 04:</b> Biosafety corrected (routine rabies diagnostics = BSL-2; FMD = BSL-3 Ag); CPCSEA updated to <b>CCSEA (formerly CPCSEA)</b>.</li>
+      <li><span class="badge-new">Newly Added</span> Prokaryotic vs eukaryotic expression hosts, pBR322 key map features, cDNA synthesis steps, <b>VTCC Hisar</b> repository, and CRISPR-Cas9 / RNAi short-note lines.</li>
+    </ul>
   </div>
 
   <div class="sheet-foot">
@@ -536,6 +621,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         </tbody>
       </table>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Properties of an ideal vector</span> <b>1</b> Origin of replication (autonomous) · <b>2</b> One or more <b>selectable markers</b> · <b>3</b> Unique restriction sites in a polylinker · <b>4</b> Small size and high copy number · <b>5</b> Easy to isolate · <b>6</b> Able to enter the host efficiently. Six points, six marks.</div>
+      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>Expression hosts &amp; pBR322 (t02):</b> <b><i>E. coli</i></b> = high yield/cheap, forms <b>inclusion bodies</b>, lacks glycosylation; <b>yeast (<i>Pichia</i>) / baculovirus (Sf9) / CHO cells</b> give proper folding &amp; glycosylation (essential for viral glycoprotein vaccines). <b>pBR322 (4361 bp)</b> carries <i>ori</i>, <i>rop</i>, <i>amp</i><sup>R</sup> (<i>Pst</i>I site) &amp; <i>tet</i><sup>R</sup> (<i>Bam</i>HI, <i>Sal</i>I sites) + unique <i>Eco</i>RI/<i>Hind</i>III.</div>
     </div>
   </div>
 
@@ -633,7 +719,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
 
     <div class="mod m-amber">
       <h3>Selection &amp; screening of recombinants <span class="kind">mechanism</span></h3>
-      <svg style="--pw:97mm" viewBox="0 0 200 118" role="img" aria-label="Blue white screening showing insertional inactivation of lacZ">
+      <svg style="--pw:97mm" viewBox="0 0 200 124" role="img" aria-label="Blue white screening showing insertional inactivation of lacZ">
         <g font-size="7.6">
           <circle cx="52" cy="40" r="34" fill="none" stroke="var(--ink-3)" stroke-width="1.1"/>
           <g fill="#2f6fd0"><circle cx="38" cy="28" r="4"/><circle cx="64" cy="30" r="4"/><circle cx="44" cy="52" r="4"/><circle cx="66" cy="52" r="4"/></g>
@@ -652,7 +738,8 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
           <text x="100" y="94" fill="var(--ink-2)"><tspan font-weight="600">= RECOMBINANT — pick this</tspan></text>
 
           <line x1="6" y1="102" x2="196" y2="102" stroke="var(--rule)" stroke-width=".7"/>
-          <text x="6" y="113" fill="var(--ink-2)">Ampicillin first selects <tspan font-weight="600">any transformant</tspan>; X-gal then screens for the <tspan font-weight="600">recombinant</tspan> among them</text>
+          <text x="6" y="111" fill="var(--ink-2)">Ampicillin first selects <tspan font-weight="600">any transformant</tspan>;</text>
+          <text x="6" y="120" fill="var(--ink-2)">X-gal then screens for the <tspan font-weight="600">recombinant</tspan> among them.</text>
         </g>
       </svg>
       <ul class="k" style="margin-top:1mm; font-size:7.3pt">
@@ -682,6 +769,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         </tbody>
       </table>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Library completeness</span> Number of clones needed <b>N = ln(1 − P) / ln(1 − f)</b>, where P is the desired probability and f the fraction of the genome per insert. The practical point to state: a genomic library must contain enough <b>overlapping</b> clones that every sequence is represented at least once — that is why partial digestion is used.</div>
+      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>cDNA synthesis sequence (t07):</b> Isolate poly(A)⁺ mRNA → anneal <b>oligo-dT primer</b> → <b>reverse transcriptase</b> makes 1st-strand cDNA → <b>RNase H / alkali</b> nicks/removes RNA → <b>DNA Pol I (Klenow)</b> makes 2nd strand → <b>S1 nuclease</b> trims hairpin → ligate linkers &amp; clone.</div>
     </div>
 
     <div class="mod m-fuchsin">
@@ -833,7 +921,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
           <tr><th>Transfer</th><td>Capillary, vacuum or electroblotting</td><td>Capillary</td><td><b>Electroblotting</b></td></tr>
           <tr><th>Detected with</th><td>Labelled <b>DNA probe</b></td><td>Labelled <b>DNA/RNA probe</b></td><td><b>Antibody</b> + enzyme-labelled conjugate</td></tr>
           <tr><th>Tells you</th><td>Is the gene present? How many copies? Is it rearranged?</td><td>Is the gene <b>expressed</b>, and how much?</td><td>Is the <b>protein</b> present, and what size?</td></tr>
-          <tr><th>Vet use</th><td>RFLP typing, transgene confirmation, IS<i>900</i> in Johne's</td><td>Viral mRNA, expression studies</td><td><b>Confirmatory test for BSE/scrapie (PrP<sup>Sc</sup>)</b>, EIA, bluetongue serology, FIV/BIV confirmation</td></tr>
+          <tr class="row-fix"><th><span class="badge-fix">Fixed (Was Error)</span>Vet use</th><td>RFLP typing, transgene confirmation, IS<i>900</i> in Johne's</td><td>Viral mRNA, expression studies</td><td><b>Confirmatory test for BSE/scrapie (PrP<sup>Sc</sup>)</b>, EIA, FIV/BIV confirmation <span class="was-err">(Earlier PDF included bluetongue serology; bluetongue is confirmed by c-ELISA / AGID / VNT)</span></td></tr>
         </tbody>
       </table>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Order to write the steps</span> <b>Southern: Extract → digest → separate → denature → transfer → immobilise (bake/UV) → hybridise → wash → detect.</b> (Note: Northern &amp; Western <b>denature before separation</b>, and Western membranes are <b>not</b> baked/UV-cross-linked — they are blocked before antibody probing). <b>South-West blot</b> = DNA-binding protein; <b>Eastern blot</b> = post-translational modification; <b>dot blot</b> = no separation step at all.</div>
@@ -936,7 +1024,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         <div><b>Alignment</b><span><b>ClustalW/Omega, MUSCLE, MAFFT</b> for multiple alignment; pairwise by Needleman-Wunsch (global) and Smith-Waterman (local)</span></div>
         <div><b>Phylogeny</b><span><b>MEGA</b>; neighbour-joining, maximum likelihood, maximum parsimony; <b>bootstrap value</b> shows branch reliability</span></div>
         <div><b>Primer design</b><span>Primer3, Primer-BLAST; check for self-complementarity, GC 40–60%, similar T<sub>m</sub></span></div>
-        <div><b>Gene banks / repositories</b><span><i>ex situ</i> conservation of germplasm, semen, embryos and DNA — <b>NBAGR Karnal</b> for animal genetic resources in India; <b>NBPGR</b> for plants; cryobanks for indigenous breeds</span></div>
+        <div class="item-new"><b><span class="badge-new">Newly Added</span>Gene banks / repositories (t09)</b><span><i>ex situ</i> conservation of germplasm, semen, embryos and DNA — <b>NBAGR Karnal</b> for animal genetic resources in India; <b>NBPGR</b> for plants; <b>VTCC (Hisar)</b> for veterinary microbial cultures; cryobanks for indigenous breeds</span></div>
       </div>
       <div class="trap" style="margin-top:1.2mm"><b>Common exam question:</b> "How would you identify an unknown bacterial isolate using bioinformatics?" — amplify and sequence the <b>16S rRNA gene</b> → clean and assemble the read → <b>BLASTn against GenBank</b> → accept the top hit only if identity is <b>&gt;97–99%</b> with good query coverage → confirm by building a phylogenetic tree with reference sequences in MEGA with bootstrap support.</div>
     </div>
@@ -952,9 +1040,10 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         <div><b>International</b><span><b>TRIPS</b> under WTO · <b>WIPO</b> · <b>Convention on Biological Diversity</b> (sovereign rights, access &amp; benefit sharing) · <b>Cartagena Protocol on Biosafety</b> (transboundary movement of LMOs)</span></div>
         <div><b>Indian law</b><span>Patents Act 1970 (amended 2005) · <b>Biological Diversity Act 2002</b> and NBA · Protection of Plant Varieties &amp; Farmers' Rights Act 2001</span></div>
         <div><b>Indian regulatory tiers for GMOs</b><span>Rules 1989 under the Environment Protection Act 1986: <b>IBSC</b> (institute level) → <b>RCGM</b> (DBT) → <b>GEAC</b> (MoEF, apex approval) → SBCC and DLC for monitoring</span></div>
-        <div><b>Animal ethics</b><span><b>CPCSEA</b> and the <b>IAEC</b> clear all animal experiments; the <b>3 Rs — Replacement, Reduction, Refinement</b>; Prevention of Cruelty to Animals Act 1960</span></div>
-        <div><b>Biosafety levels</b><span><b>BSL-1</b> to <b>BSL-4</b>; routine rabies diagnostics run at BSL-2 with vaccination/PPE (BSL-3 for aerosols), FMD requires BSL-3 Ag livestock containment, and BSL-4 handles the highest-risk agents. Biosafety cabinets Class I, II and III</span></div>
+        <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Animal ethics</b><span><b>CCSEA</b> (formerly CPCSEA) and the <b>IAEC</b> clear all animal experiments; the <b>3 Rs — Replacement, Reduction, Refinement</b>; Prevention of Cruelty to Animals Act 1960 <span class="was-err">(Earlier PDF used old name CPCSEA only)</span></span></div>
+        <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Biosafety levels</b><span><b>BSL-1</b> to <b>BSL-4</b>; routine rabies diagnostics run at <b>BSL-2</b> with vaccination/PPE (BSL-3 for aerosols), FMD requires <b>BSL-3 Ag</b> livestock containment, and BSL-4 handles the highest-risk agents. Biosafety cabinets Class I, II and III <span class="was-err">(Earlier PDF stated "FMD and rabies work needs BSL-3")</span></span></div>
         <div><b>Ethical concerns to list</b><span>Animal welfare in transgenesis, biosafety and escape of GMOs, biopiracy of indigenous germplasm, antibiotic-resistance marker genes, food safety and labelling of GM feed, dual use and bioterrorism, equitable access</span></div>
+        <div class="item-new"><b><span class="badge-new">Newly Added</span>CRISPR-Cas9 &amp; RNAi (t01, t10)</b><span><b>CRISPR-Cas9:</b> guide RNA (sgRNA) directs Cas9 endonuclease to target DNA beside a <b>PAM sequence (NGG)</b> → double-strand break → NHEJ knockout or HDR knock-in (e.g. PRRS-resistant pigs). <b>RNAi (siRNA/miRNA):</b> RISC degrades complementary mRNA → sequence-specific gene silencing.</span></div>
       </div>
     </div>
   </div>
@@ -976,7 +1065,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
       <div><b>Identity cut-off for species by 16S</b><span>&gt;97%</span></div>
       <div><b>Term of a patent</b><span>20 years from filing</span></div>
       <div><b>Apex GMO regulator in India</b><span>GEAC</span></div>
-      <div><b>Clears animal experiments in India</b><span>CPCSEA / IAEC</span></div>
+      <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Clears animal experiments in India</b><span>CCSEA (formerly CPCSEA) / IAEC</span></div>
       <div><b>The three Rs</b><span>Replacement, Reduction, Refinement</span></div>
     </div>
     <div class="tags">

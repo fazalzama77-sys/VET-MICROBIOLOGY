@@ -1912,7 +1912,7 @@ var app = (function () {
       pages: 26,
       topics: 34,
       passTime: "30 min pass",
-      sizeLabel: "1.14 MB",
+      sizeLabel: "1.32 MB",
       summary: "All 34 syllabus topics compressed to six working sheets — diagrams, differentiating tables, one-liners and answer skeletons for Paper I, Unit 1.",
       sheetList: [
         "01 · Bacterial cell, staining, growth & microscopy (t01–t07)",
@@ -1935,10 +1935,10 @@ var app = (function () {
       file: "revision-pdf/Unit-2-Mycology.pdf",
       filename: "Unit-2-Mycology.pdf",
       sheets: 4,
-      pages: 14,
+      pages: 15,
       topics: 10,
       passTime: "20 min pass",
-      sizeLabel: "714 KB",
+      sizeLabel: "846 KB",
       summary: "All 10 syllabus topics on four working sheets — built around the key exam reflexes: microscopic picture, toxin-to-lesion pairing and diagnostic media.",
       sheetList: [
         "01 · Fungal cell, classification, growth & lab toolkit (t01–t02)",
@@ -1962,7 +1962,7 @@ var app = (function () {
       pages: 15,
       topics: 10,
       passTime: "20 min pass",
-      sizeLabel: "722 KB",
+      sizeLabel: "896 KB",
       summary: "All 10 syllabus topics on four working sheets — numbered process sequences, enzymes at each step, and answer-sheet diagrams for Paper I, Unit 3.",
       sheetList: [
         "01 · rDNA concept, enzyme toolkit, vectors & cloning cycle (t01–t02)",
@@ -1986,7 +1986,7 @@ var app = (function () {
       pages: 20,
       topics: 19,
       passTime: "25 min pass",
-      sizeLabel: "831 KB",
+      sizeLabel: "953 KB",
       summary: "All 19 syllabus topics on five working sheets — featuring the six core diagrams: antibody, complement cascade, antigen presentation, hypersensitivities, serology & vaccines.",
       sheetList: [
         "01 · History, lymphoid organs & cells, innate vs acquired (t01–t03)",
@@ -2011,7 +2011,7 @@ var app = (function () {
       pages: 26,
       topics: 33,
       passTime: "30 min pass",
-      sizeLabel: "998 KB",
+      sizeLabel: "1.13 MB",
       summary: "All 33 syllabus topics on six working sheets — organised by viral genome type and family so structure, diagnosis and vaccines follow systematically.",
       sheetList: [
         "01 · General properties, structure, classification & cultivation (t01–t03, t08)",

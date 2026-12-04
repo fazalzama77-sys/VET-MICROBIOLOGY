@@ -364,6 +364,79 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .pa-side{grid-template-columns:64mm 1fr; align-items:center}
   .pa-side > svg{margin:0!important}
 }
+
+/* ---------- AUDIT HIGHLIGHTS (FIXED ERRORS & NEWLY ADDED) ---------- */
+.badge-fix, .badge-new{
+  display:inline-block; vertical-align:middle;
+  font-family:"IBM Plex Mono",monospace; font-weight:700;
+  font-size:6pt; line-height:1.1; letter-spacing:.04em; text-transform:uppercase;
+  padding:.35mm 1.3mm; border-radius:.8mm; margin-right:1.2mm; white-space:nowrap;
+}
+.badge-fix{background:#fde8e8; color:#9b1c1c; border:.6pt solid #c81e1e}
+.badge-new{background:#def7ec; color:#03543f; border:.6pt solid #057a55}
+.was-err{display:inline; font-size:.9em; color:#9b1c1c; font-style:italic}
+.item-fix{
+  background:#fff5f5!important; border-left:2pt solid #c81e1e!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+.item-new{
+  background:#f0fdf4!important; border-left:2pt solid #057a55!important;
+  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
+}
+tr.row-fix > th, tr.row-fix > td{background:#fff5f5!important}
+tr.row-fix > th:first-child, tr.row-fix > td:first-child{border-left:2.4pt solid #c81e1e!important}
+tr.row-new > th, tr.row-new > td{background:#f0fdf4!important}
+tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid #057a55!important}
+.mod.is-new{
+  border-left-color:#057a55!important; background:#f3faf7;
+  padding:1.8mm 2.2mm 1.8mm 2.8mm; border-radius:0 1.2mm 1.2mm 0;
+}
+.mod.is-new > h3{color:#03543f!important}
+.errata-box{
+  margin-top:4mm; padding:2mm 2.8mm; border:.8pt solid #c81e1e;
+  background:#fff8f8; border-radius:1.2mm; font-size:7.4pt; line-height:1.35;
+}
+.errata-box b.title{
+  display:block; font-family:"IBM Plex Mono",monospace; font-size:7pt;
+  letter-spacing:.06em; text-transform:uppercase; color:#9b1c1c; margin-bottom:1mm;
+}
+.errata-box ul{margin:0; padding-left:4mm}
+.errata-box li{margin-bottom:.5mm}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+  :root:not([data-theme="light"]) .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+  :root:not([data-theme="light"]) .was-err{color:#fca5a5}
+  :root:not([data-theme="light"]) .item-fix,
+  :root:not([data-theme="light"]) tr.row-fix > th,
+  :root:not([data-theme="light"]) tr.row-fix > td{background:#2d1618!important}
+  :root:not([data-theme="light"]) .item-new,
+  :root:not([data-theme="light"]) tr.row-new > th,
+  :root:not([data-theme="light"]) tr.row-new > td,
+  :root:not([data-theme="light"]) .mod.is-new{background:#112921!important}
+  :root:not([data-theme="light"]) .mod.is-new > h3{color:#6ee7b7!important}
+  :root:not([data-theme="light"]) .errata-box{background:#281517; border-color:#ef4444}
+  :root:not([data-theme="light"]) .errata-box b.title{color:#fca5a5}
+}
+:root[data-theme="dark"] .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
+:root[data-theme="dark"] .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
+:root[data-theme="dark"] .was-err{color:#fca5a5}
+:root[data-theme="dark"] .item-fix,
+:root[data-theme="dark"] tr.row-fix > th,
+:root[data-theme="dark"] tr.row-fix > td{background:#2d1618!important}
+:root[data-theme="dark"] .item-new,
+:root[data-theme="dark"] tr.row-new > th,
+:root[data-theme="dark"] tr.row-new > td,
+:root[data-theme="dark"] .mod.is-new{background:#112921!important}
+:root[data-theme="dark"] .mod.is-new > h3{color:#6ee7b7!important}
+:root[data-theme="dark"] .errata-box{background:#281517; border-color:#ef4444}
+:root[data-theme="dark"] .errata-box b.title{color:#fca5a5}
+@media print{
+  .badge-fix, .badge-new{font-size:7.2pt!important; padding:.45mm 1.5mm!important}
+  .errata-box{font-size:9.2pt!important; padding:2.5mm 3.2mm!important}
+  .errata-box b.title{font-size:8.8pt!important}
+  .mod.is-new{padding:2.4mm 3mm 2.4mm 3.5mm!important}
+  .item-fix, .item-new{break-inside:avoid; page-break-inside:avoid}
+}
 </style>
 </head>
 
@@ -406,6 +479,17 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
     <span><i style="background:var(--fuchsin)"></i> Hypersensitivity &amp; tolerance</span>
     <span><i style="background:var(--malachite)"></i> Serology &amp; vaccines</span>
     <span><i style="background:var(--amber)"></i> Exam trap &amp; mnemonic</span>
+    <span><i style="background:#c81e1e"></i> Fixed (was error in earlier PDF)</span>
+    <span><i style="background:#057a55"></i> Newly added syllabus content</span>
+  </div>
+
+  <div class="errata-box">
+    <b class="title">Update Log vs. Earlier Printed PDF (28 Sep 2026) — Review Before Re-Printing</b>
+    <ul>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 02:</b> Fixed immunoglobulin diagram right-edge clipping (earlier PDF truncated <i>"placenta"</i> to <i>"placent"</i>).</li>
+      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 04:</b> Haemagglutination row — removed <b>IBDV</b> (does not haemagglutinate RBCs directly) and replaced with <b>EDS-76</b>.</li>
+      <li><span class="badge-new">Newly Added</span> Ig physicochemical table metrics (7S/19S/11S, valency, carbohydrate %, half-life), MHC genomic map &amp; cross-presentation, complement convertases (<b>C4b2a, C3bBb</b>), plus a dedicated <b>Vaccination Schedules &amp; Other Biologicals</b> card.</li>
+    </ul>
   </div>
 
   <div class="sheet-foot">
@@ -440,7 +524,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         <li><b>Classify acquired immunity — always draw this 2 × 2:</b><br>
         <b>Active natural</b> = recovery from infection · <b>Active artificial</b> = vaccination · <b>Passive natural</b> = <b>colostral/maternal antibody, transplacental</b> · <b>Passive artificial</b> = antiserum, antitoxin, hyperimmune serum.</li>
         <li><b>Active</b> — slow onset, <b>long-lasting, has memory</b>, needs a functioning immune system. <b>Passive</b> — immediate, <b>short-lived (2–3 weeks), no memory</b>, useful in an emergency (tetanus antitoxin, snake antivenin).</li>
-        <li><b>Species point that gets asked:</b> the ruminant, horse and pig placenta is <b>epitheliochorial/syndesmochorial</b> — <b>no maternal IgG crosses in utero</b>, so the neonate is <b>agammaglobulinaemic at birth</b> and depends entirely on <b>colostrum</b> absorbed by pinocytosis in the first 6–12 h (gut "closure" by 24–36 h). In dogs and cats ~5–10% crosses the endotheliochorial placenta; in primates and rabbits (haemochorial) most crosses. <b>Failure of passive transfer</b> is the single commonest cause of neonatal septicaemia in calves and foals.</li>
+        <li><b>Species point that gets asked:</b> the ruminant, horse and pig placenta is <b>epitheliochorial / syndesmochorial</b> (modern term in ruminants: <i>synepitheliochorial</i>) — <b>no maternal IgG crosses in utero</b>, so the neonate is <b>agammaglobulinaemic at birth</b> and depends entirely on <b>colostrum</b> absorbed by pinocytosis in the first 6–12 h (gut "closure" by 24–36 h). In dogs and cats ~5–10% crosses the endotheliochorial placenta; in primates and rabbits (haemochorial) most crosses. <b>Failure of passive transfer</b> is the single commonest cause of neonatal septicaemia in calves and foals.</li>
         <li><b>Other terms:</b> <b>herd immunity</b>, <b>local/mucosal immunity</b> (IgA), <b>species, breed and individual resistance</b>, <b>adoptive immunity</b> (transfer of sensitised lymphocytes).</li>
       </ul>
     </div>
@@ -610,7 +694,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   <div class="row r-2a">
     <div class="mod m-violet">
       <h3>The immunoglobulin molecule <span class="kind">mechanism</span></h3>
-      <svg style="--pw:182mm" viewBox="0 0 340 126" role="img" aria-label="Y-shaped immunoglobulin showing heavy and light chains, variable and constant domains, Fab and Fc, and enzyme cleavage sites">
+      <svg style="--pw:182mm" viewBox="0 0 348 126" role="img" aria-label="Y-shaped immunoglobulin showing heavy and light chains, variable and constant domains, Fab and Fc, and enzyme cleavage sites">
         <g font-size="7.6">
           <!-- heavy chains -->
           <path d="M170 118 L170 66 L120 24" fill="none" stroke="var(--violet)" stroke-width="3"/>
@@ -650,8 +734,8 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
             <text x="4" y="76">inter- and intra-chain</text>
             <text x="4" y="92" font-weight="700">HINGE (proline-rich)</text>
             <text x="4" y="102">flexible; absent in IgM &amp; IgE</text>
-            <text x="252" y="112" font-weight="700">Fc</text>
-            <text x="252" y="122" font-size="7">complement C1q, FcR, placenta</text>
+            <text x="236" y="112" font-weight="700">Fc</text>
+            <text x="236" y="122" font-size="7">complement C1q, FcR, placenta</text>
           </g>
         </g>
       </svg>
@@ -675,6 +759,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         </tbody>
       </table>
       <div class="trap" style="margin-top:1.2mm"><b>Birds:</b> only <b>IgM, IgY (the IgG equivalent) and IgA</b>; IgY is transferred to the <b>egg yolk</b> and IgA/IgM to the albumen — this is the basis of <b>maternal antibody in chicks</b> and of the <b>IgY technology</b> for producing antibodies from eggs.</div>
+      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>Ig physicochemical properties (t07):</b> <b>Sedimentation coef:</b> IgG 7S, IgM 19S, sIgA 11S (serum IgA 7S), IgE 8S, IgD 7S. <b>Valency:</b> IgG/IgE/IgD = 2; sIgA = 4; IgM = 10 (5 effective for large Ag). <b>Carbohydrate %:</b> IgG ~3%, IgA/IgD ~8%, IgM/IgE ~12%. <b>Serum half-life:</b> IgG ~21–23 d, IgA ~6 d, IgM ~5 d, IgE ~2 d. <b>Electrophoresis:</b> IgG slow γ; IgM/IgA/IgE/IgD β–γ.</div>
     </div>
   </div>
 
@@ -789,6 +874,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   </div>
 </div>
       <div class="trap" style="margin-top:1.2mm"><b>MHC is polygenic and the most polymorphic gene system known, is co-dominantly expressed, and is inherited as a haplotype block.</b> Consequences to quote: it determines graft acceptance or rejection, it sets the <b>immune response (Ir) gene</b> control of vaccine responsiveness, and MHC associations underlie several autoimmune and disease-resistance traits (for example BoLA associations with mastitis resistance).</div>
+      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>MHC gene map &amp; cross-presentation (t11, t13):</b> Mammals have <b>Class II</b> (DP, DQ, DR α/β genes; centromeric) → <b>Class III</b> (C4, C2, factor B, TNF) → <b>Class I</b> (A, B, C / BoLA-A; telomeric); chickens have a compact "minimal essential MHC" (<b>B complex</b>). <b>Cross-presentation:</b> dendritic cells route exogenous viral/tumour Ag to <b>MHC-I</b> to prime naïve CD8⁺ Tc; <b>CD1</b> molecules present mycobacterial lipids.</div>
     </div>
 
     <div class="mod">
@@ -859,6 +945,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         </g>
       </svg>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Five functions — the standard answer</span> <b>1</b> Cytolysis by the MAC · <b>2</b> <b>Opsonisation</b> (C3b) · <b>3</b> <b>Chemotaxis</b> (C5a) · <b>4</b> <b>Anaphylatoxin</b> and inflammation (C3a, C5a) · <b>5</b> <b>Immune-complex clearance</b> and B-cell activation (C3d–CR2). Complement is <b>heat-labile — 56 °C for 30 min destroys it</b>, which is why serum must be <b>inactivated</b> before a complement fixation test, and why guinea-pig serum is the standard source of fresh complement.</div>
+      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>Key convertases (t14):</b> Classical &amp; Lectin C3 convertase = <b>C4b2a</b> → C5 convertase = <b>C4b2a3b</b>. Alternative C3 convertase = <b>C3bBb</b> (cleaved by Factor D, stabilised by <b>properdin</b>) → C5 convertase = <b>C3bBb3b</b>.</div>
     </div>
 
     <div class="mod">
@@ -1016,7 +1103,7 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
           <tr><td><b>SRID</b> (Mancini) &amp; immunoelectrophoresis</td><td>SRID: antibody in the gel, antigen in a well; the <b>square of the ring diameter is proportional to antigen concentration</b> — used to <b>quantify immunoglobulins and assess failure of passive transfer in calves and foals</b>. Rocket electrophoresis and counter-immunoelectrophoresis are the accelerated versions</td></tr>
           <tr><th><b>Complement fixation</b></th><td>CFT</td><td>Two systems: test system (Ag + serum + complement), then the <b>indicator system (sheep RBC + haemolysin)</b>. <b>No haemolysis = POSITIVE</b> (complement was used up); haemolysis = negative. Serum must be inactivated at 56 °C/30 min. Used for <b>glanders, brucellosis, CBPP and Johne's; the WOAH standard for international trade</b></td></tr>
           <tr><th><b>Neutralisation</b></th><td>SNT / VNT · toxin neutralisation</td><td>Antibody blocks infectivity in cell culture or in a mouse; the <b>gold standard for measuring protective antibody</b> and for <b>rabies (FAVN/RFFIT)</b></td></tr>
-          <tr><th><b>Haemagglutination</b></th><td>HA and <b>HI</b></td><td>Some viruses agglutinate RBCs directly (<b>NDV, influenza, EDS-76</b>). <b>HA titrates the virus; HI titrates the antibody</b> — the routine flock-monitoring test for Newcastle disease vaccination</td></tr>
+          <tr class="row-fix"><th><b><span class="badge-fix">Fixed (Was Error)</span>Haemagglutination</b></th><td>HA and <b>HI</b></td><td>Some viruses agglutinate RBCs directly (<b>NDV, influenza, EDS-76</b>). <b>HA titrates the virus; HI titrates the antibody</b> — the routine flock-monitoring test for Newcastle disease vaccination <span class="was-err">(Earlier printed PDF wrongly listed IBDV; IBDV does not directly haemagglutinate RBCs)</span></td></tr>
           <tr><th rowspan="2"><b>Labelled assays</b></th><td><b>ELISA</b></td><td>Enzyme (HRP or ALP) + substrate → colour, read at a set wavelength. <b>Indirect</b> (detects antibody), <b>sandwich</b> (detects antigen), <b>competitive/blocking</b> (used in DIVA testing), <b>capture</b>. High throughput, objective, the workhorse of national disease-surveillance programmes</td></tr>
           <tr><td><b>FAT / IFAT</b> · RIA · immunochromatography</td><td><b>Direct FAT on brain impressions is the gold standard for rabies diagnosis.</b> RIA uses ¹²⁵I — most sensitive but radioactive. Lateral-flow strips are the pen-side format</td></tr>
         </tbody>
@@ -1173,8 +1260,22 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Failure of vaccination — list six</span> <b>1</b> Break in the <b>cold chain</b> or expired vaccine · <b>2</b> <b>Interference by maternal antibody</b> in the young (why puppies need a series to 16 weeks) · <b>3</b> Wrong route, dose or timing · <b>4</b> Immunosuppression — stress, malnutrition, parasitism, concurrent BVD/IBD/CDV, corticosteroids · <b>5</b> <b>Antigenic mismatch</b> between the vaccine and the field strain (FMD serotypes, ND genotypes) · <b>6</b> Genetic non-responders; and use of disinfectant on the needle or in the drinking water for live vaccines.</div>
     </div>
 
-    <div class="mod m-amber">
-      <h3>Sheet 05 · 60-second self-test <span class="kind">recall</span></h3>
+    <div class="mod is-new">
+      <h3><span class="badge-new">Newly Added</span>Indian Vaccination Schedules &amp; Other Biologicals (t19) <span class="kind">table</span></h3>
+      <table style="font-size:7pt">
+        <thead><tr><th style="width:22%">Species / Category</th><th>Schedule / Biologicals &amp; Quality Control</th></tr></thead>
+        <tbody>
+          <tr class="row-new"><th>Cattle &amp; Buffalo</th><td><b>FMD:</b> 4 mo, booster 1 mo later, then 6-monthly (SC/IM) · <b>HS &amp; BQ:</b> pre-monsoon (May–June), annual · <b>Anthrax (Sterne):</b> annual in endemic belts · <b>Brucella S19:</b> female calves 4–8 mo, single SC dose</td></tr>
+          <tr class="row-new"><th>Sheep &amp; Goat</th><td><b>PPR (Sungri/96):</b> ≥3 mo, single SC dose (3 yr / lifelong) · <b>ET (<i>C. perfringens</i>):</b> pre-monsoon + booster 2–4 wk · <b>Goat/Sheep pox:</b> ≥3 mo, annual</td></tr>
+          <tr class="row-new"><th>Dog &amp; Poultry</th><td><b>Dog:</b> CPV/DHPPi at 6–8 wk, repeat q3–4 wk till 16 wk, then annual; <b>Rabies</b> at 12 wk + annual. <b>Poultry:</b> Day 0 Marek's (HVT); Day 5–7 ND (F1/LaSota) eye drop; wk 2–3 IBD; wk 4 ND LaSota; wk 8–10 ND R2B (SC)</td></tr>
+          <tr class="row-new"><th>Other biologicals &amp; QC</th><td><b>Diagnostic biologicals:</b> Tuberculin (PPD), Johnin, Mallein, RBPT / MRT / Pullorum coloured antigens. <b>Therapeutic:</b> hyperimmune sera, tetanus antitoxin, antivenin. <b>QC tests (IP/WOAH):</b> Sterility, Safety, Potency, Purity/Identity, residual moisture &amp; cold chain (2–8 °C)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="mod m-amber">
+    <h3>Sheet 05 · 60-second self-test <span class="kind">recall</span></h3>
       <table>
         <thead><tr><th style="width:54%">Prompt</th><th>Answer</th></tr></thead>
         <tbody>
@@ -1201,7 +1302,6 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
         <span class="tag">Full pass ≈ 25 min</span>
         <span class="tag">Night-before: the six diagrams + all self-tests</span>
       </div>
-    </div>
   </div>
 
   <div class="sheet-foot">
