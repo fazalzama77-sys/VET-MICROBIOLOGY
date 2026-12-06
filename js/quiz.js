@@ -1177,10 +1177,12 @@ var quizApp = (function () {
             '</button>' +
           '</div>' +
 
-          '<h2 class="quizcard__q mt-4" style="font-size: clamp(18px, 2.5vw, 22px); line-height: 1.45; font-weight: 800;">' +
-            app.esc(q.q) +
-          '</h2>' +
-          app.questionBookmarkButton("quiz", q.unitId + ":" + q.format + ":" + q.q, q.q) +
+          '<div class="question-bookmark-heading">' +
+            '<h2 class="quizcard__q" style="font-size: clamp(18px, 2.5vw, 22px); line-height: 1.45; font-weight: 800;">' +
+              app.esc(q.q) +
+            '</h2>' +
+            app.questionBookmarkButton("quiz", q.unitId + ":" + q.format + ":" + q.q, q.q) +
+          '</div>' +
 
           '<div id="qbody">' + optionsHtml(q, given, reveal) + '</div>' +
           '<div id="qexplain">' + explainHtml(q, given, reveal) + '</div>' +
