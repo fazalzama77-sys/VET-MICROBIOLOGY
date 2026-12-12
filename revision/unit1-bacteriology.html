@@ -224,7 +224,15 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
 
 /* ---------- PRINT ---------- */
 @media print{
-  @page{size:A4; margin:9mm 8mm}
+  @page{size:A4; margin:13mm 14mm 14mm}
+  :root, :root[data-theme="dark"]{
+    --paper:#ffffff; --ground:#ffffff; --ink:#1b2430; --ink-2:#4d5b6c; --ink-3:#7a8798;
+    --rule:#dae1ea; --rule-soft:#eaeff4; --tint:#f4f7fa;
+    --blue:#1565c0; --violet:#4a2d85; --safranin:#b02a37; --fuchsin:#9c1f5c;
+    --malachite:#0f6e63; --amber:#a05300;
+    --blue-w:#e7f0fa; --violet-w:#efeaf8; --safranin-w:#fbe9ea;
+    --fuchsin-w:#fbe9f2; --malachite-w:#e3f2ef; --amber-w:#fdf0e0;
+  }
   body{background:#fff; padding:0}
   .sheet{
     width:auto; min-height:0; margin:0; padding:0;
@@ -270,16 +278,6 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .bank{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
-@media print{
-  .toolbar{display:none!important}
-  .sheet{width:auto!important; min-height:0!important; padding:0!important; font-size:8.5pt!important}
-  .r-2{grid-template-columns:1fr 1fr!important}
-  .r-2a{grid-template-columns:1.35fr 1fr!important}
-  .r-2b{grid-template-columns:1fr 1.45fr!important}
-  .r-3{grid-template-columns:1fr 1fr 1fr!important}
-  .bank{grid-template-columns:1fr 1fr!important}
-  .bank.one{grid-template-columns:1fr!important}
-}
 
 /* ---------- PRINT-ONLY REFLOW VERSIONS OF THE WIDE DIAGRAMS ---------- */
 .print-alt{display:none}
@@ -364,79 +362,6 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .pa-side{grid-template-columns:64mm 1fr; align-items:center}
   .pa-side > svg{margin:0!important}
 }
-
-/* ---------- AUDIT HIGHLIGHTS (FIXED ERRORS & NEWLY ADDED) ---------- */
-.badge-fix, .badge-new{
-  display:inline-block; vertical-align:middle;
-  font-family:"IBM Plex Mono",monospace; font-weight:700;
-  font-size:6pt; line-height:1.1; letter-spacing:.04em; text-transform:uppercase;
-  padding:.35mm 1.3mm; border-radius:.8mm; margin-right:1.2mm; white-space:nowrap;
-}
-.badge-fix{background:#fde8e8; color:#9b1c1c; border:.6pt solid #c81e1e}
-.badge-new{background:#def7ec; color:#03543f; border:.6pt solid #057a55}
-.was-err{display:inline; font-size:.9em; color:#9b1c1c; font-style:italic}
-.item-fix{
-  background:#fff5f5!important; border-left:2pt solid #c81e1e!important;
-  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
-}
-.item-new{
-  background:#f0fdf4!important; border-left:2pt solid #057a55!important;
-  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
-}
-tr.row-fix > th, tr.row-fix > td{background:#fff5f5!important}
-tr.row-fix > th:first-child, tr.row-fix > td:first-child{border-left:2.4pt solid #c81e1e!important}
-tr.row-new > th, tr.row-new > td{background:#f0fdf4!important}
-tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid #057a55!important}
-.mod.is-new{
-  border-left-color:#057a55!important; background:#f3faf7;
-  padding:1.8mm 2.2mm 1.8mm 2.8mm; border-radius:0 1.2mm 1.2mm 0;
-}
-.mod.is-new > h3{color:#03543f!important}
-.errata-box{
-  margin-top:4mm; padding:2mm 2.8mm; border:.8pt solid #c81e1e;
-  background:#fff8f8; border-radius:1.2mm; font-size:7.4pt; line-height:1.35;
-}
-.errata-box b.title{
-  display:block; font-family:"IBM Plex Mono",monospace; font-size:7pt;
-  letter-spacing:.06em; text-transform:uppercase; color:#9b1c1c; margin-bottom:1mm;
-}
-.errata-box ul{margin:0; padding-left:4mm}
-.errata-box li{margin-bottom:.5mm}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
-  :root:not([data-theme="light"]) .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
-  :root:not([data-theme="light"]) .was-err{color:#fca5a5}
-  :root:not([data-theme="light"]) .item-fix,
-  :root:not([data-theme="light"]) tr.row-fix > th,
-  :root:not([data-theme="light"]) tr.row-fix > td{background:#2d1618!important}
-  :root:not([data-theme="light"]) .item-new,
-  :root:not([data-theme="light"]) tr.row-new > th,
-  :root:not([data-theme="light"]) tr.row-new > td,
-  :root:not([data-theme="light"]) .mod.is-new{background:#112921!important}
-  :root:not([data-theme="light"]) .mod.is-new > h3{color:#6ee7b7!important}
-  :root:not([data-theme="light"]) .errata-box{background:#281517; border-color:#ef4444}
-  :root:not([data-theme="light"]) .errata-box b.title{color:#fca5a5}
-}
-:root[data-theme="dark"] .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
-:root[data-theme="dark"] .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
-:root[data-theme="dark"] .was-err{color:#fca5a5}
-:root[data-theme="dark"] .item-fix,
-:root[data-theme="dark"] tr.row-fix > th,
-:root[data-theme="dark"] tr.row-fix > td{background:#2d1618!important}
-:root[data-theme="dark"] .item-new,
-:root[data-theme="dark"] tr.row-new > th,
-:root[data-theme="dark"] tr.row-new > td,
-:root[data-theme="dark"] .mod.is-new{background:#112921!important}
-:root[data-theme="dark"] .mod.is-new > h3{color:#6ee7b7!important}
-:root[data-theme="dark"] .errata-box{background:#281517; border-color:#ef4444}
-:root[data-theme="dark"] .errata-box b.title{color:#fca5a5}
-@media print{
-  .badge-fix, .badge-new{font-size:7.2pt!important; padding:.45mm 1.5mm!important}
-  .errata-box{font-size:9.2pt!important; padding:2.5mm 3.2mm!important}
-  .errata-box b.title{font-size:8.8pt!important}
-  .mod.is-new{padding:2.4mm 3mm 2.4mm 3.5mm!important}
-  .item-fix, .item-new{break-inside:avoid; page-break-inside:avoid}
-}
 </style>
 </head>
 
@@ -480,18 +405,6 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
     <span><i style="background:var(--fuchsin)"></i> Acid-fast</span>
     <span><i style="background:var(--malachite)"></i> Anaerobe / spore</span>
     <span><i style="background:var(--amber)"></i> Exam trap &amp; mnemonic</span>
-    <span><i style="background:#c81e1e"></i> Fixed (was error in earlier PDF)</span>
-    <span><i style="background:#057a55"></i> Newly added syllabus content</span>
-  </div>
-
-  <div class="errata-box">
-    <b class="title">Update Log vs. Earlier Printed PDF (28 Sep 2026) — Review Before Re-Printing</b>
-    <ul>
-      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 01:</b> Mesosome noted as chemical fixation artifact; Modified ZN corrected to 0.5% acetic acid (<i>Brucella/Coxiella/Chlamydia</i>) vs 1% H₂SO₄ (<i>Nocardia</i>); growth temperature clarified (<i>C. jejuni</i> thermophilic 42 °C).</li>
-      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 03:</b> <i>C. pseudotuberculosis</i> is Reverse CAMP with <i>S. aureus</i> (not <i>R. equi</i>); <i>Trueperella pyogenes</i> is standard CAMP −ve (was wrongly marked CAMP +).</li>
-      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 04 &amp; 05:</b> <i>C. perfringens</i> modern Type F/G note added; progressive atrophic rhinitis corrected to <i>P. multocida</i> <b>type D</b> (not A:1); <i>M. haemolytica</i> lactose in IMViC corrected from <code>+</code> to <code>v</code> (variable/slow).</li>
-      <li><span class="badge-new">Newly Added</span> Nutritional types &amp; O₂ toxicity (SOD/catalase), epizootic/enzootic/panzootic &amp; antitoxin vs toxoid, veterinary <i>Vibrio</i> spp., additional spirochaetes/Rickettsiales &amp; <i>Chlamydia/Chlamydophila</i> taxonomy, plus key practical bench highlights.</li>
-    </ul>
   </div>
 
   <div class="sheet-foot">
@@ -532,7 +445,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <path d="M80 120 l-8 12 M120 124 l-2 14" stroke="var(--fuchsin)" stroke-width="1.6"/>
         <!-- labels -->
         <g font-size="8.5" fill="var(--ink-2)">
-          <text x="4" y="24">Capsule</text><text x="4" y="34" fill="var(--violet)" font-size="7">poly-D-glut / polysacch</text>
+          <text x="4" y="20">Capsule</text><text x="4" y="30" fill="var(--violet)" font-size="6.4">poly-D-glut /</text><text x="4" y="38" fill="var(--violet)" font-size="6.4">polysacch</text>
           <text x="252" y="20">Fimbriae</text><text x="252" y="30" font-size="7">adhesion</text>
           <text x="4" y="146" fill="var(--fuchsin)">Sex pilus</text><text x="52" y="146" font-size="7">conjugation</text>
           <text x="256" y="96">Flagellum</text><text x="256" y="106" font-size="7">H antigen</text>
@@ -540,8 +453,8 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <text x="170" y="112" fill="var(--malachite)" font-size="7.5">Plasmid</text>
           <text x="228" y="130" font-size="7">70S ribosome (50S+30S)</text>
         </g>
-        <line x1="60" y1="30" x2="34" y2="22" stroke="var(--ink-3)" stroke-width=".7"/>
-        <line x1="222" y1="34" x2="248" y2="24" stroke="var(--ink-3)" stroke-width=".7"/>
+        <line x1="60" y1="26" x2="34" y2="18" stroke="var(--ink-3)" stroke-width=".7"/>
+        <line x1="186" y1="22" x2="248" y2="20" stroke="var(--ink-3)" stroke-width=".7"/>
         <line x1="216" y1="86" x2="252" y2="92" stroke="var(--ink-3)" stroke-width=".7"/>
       </svg>
       <ul class="k" style="margin-top:1mm; font-size:7.4pt">
@@ -549,8 +462,8 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <li><b>Gram +ve</b>: 20–80 nm thick peptidoglycan (~50–90% of wall), <b>teichoic + lipoteichoic acid</b>, no outer membrane, no periplasm.</li>
         <li><b>Gram −ve</b>: 2–7 nm peptidoglycan, <b>outer membrane with LPS</b>, periplasmic space, porins, Braun's lipoprotein.</li>
         <li><b>LPS = Lipid A (toxic, endotoxin) + core + O-side chain (O antigen)</b>.</li>
-        <li class="item-fix"><span class="badge-fix">Fixed (Was Error)</span><b>Mesosome</b> = membrane infoldings historically described at septum/DNA sites (proven by cryo-EM to be chemical fixation artifacts). <span class="was-err">(Earlier printed PDF presented it as an active organelle for septum/DNA segregation)</span></li>
-        <li>Spore layers outward: core → cortex (<b>Ca-dipicolinate</b>) → spore coat → exosporium.</li>
+        <li><b>Mesosome</b> = membrane infoldings historically described at septum/DNA sites (proven by cryo-EM to be chemical fixation artifacts).</li>
+        <li>Spore layers outward: core (<b>Ca-dipicolinate</b>) → cortex (modified peptidoglycan) → spore coat → exosporium.</li>
       </ul>
     </div>
 
@@ -578,38 +491,38 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
   <div class="row r-2b">
     <div class="mod m-violet">
       <h3>Staining — what each step actually does <span class="kind">mechanism</span></h3>
-      <svg class="wide" style="--pw:166mm" viewBox="0 0 340 96" role="img" aria-label="Four steps of Gram staining with the fate of positive and negative cells">
-        <g font-size="7.6">
+      <svg class="wide" style="--pw:166mm" viewBox="0 0 380 96" role="img" aria-label="Four steps of Gram staining with the fate of positive and negative cells">
+        <g font-size="7.4">
           <!-- step boxes -->
-          <rect x="2" y="8" width="76" height="26" rx="2" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
+          <rect x="2" y="8" width="86" height="26" rx="2" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
           <text x="8" y="20" fill="var(--violet)" font-weight="600">1 · Crystal violet</text>
           <text x="8" y="29" fill="var(--ink-2)">60 s — primary stain</text>
 
-          <rect x="86" y="8" width="76" height="26" rx="2" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
-          <text x="92" y="20" fill="var(--violet)" font-weight="600">2 · Gram's iodine</text>
-          <text x="92" y="29" fill="var(--ink-2)">mordant → CV-I complex</text>
+          <rect x="98" y="8" width="86" height="26" rx="2" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
+          <text x="104" y="20" fill="var(--violet)" font-weight="600">2 · Gram's iodine</text>
+          <text x="104" y="29" fill="var(--ink-2)">mordant → CV-I complex</text>
 
-          <rect x="170" y="8" width="76" height="26" rx="2" fill="var(--amber-w)" stroke="var(--amber)" stroke-width=".9"/>
-          <text x="176" y="20" fill="var(--amber)" font-weight="600">3 · Decolouriser</text>
-          <text x="176" y="29" fill="var(--ink-2)">acetone-alcohol, 5–10 s</text>
+          <rect x="194" y="8" width="86" height="26" rx="2" fill="var(--amber-w)" stroke="var(--amber)" stroke-width=".9"/>
+          <text x="200" y="20" fill="var(--amber)" font-weight="600">3 · Decolouriser</text>
+          <text x="200" y="29" fill="var(--ink-2)">acetone-alcohol, 5–10 s</text>
 
-          <rect x="254" y="8" width="84" height="26" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
-          <text x="260" y="20" fill="var(--safranin)" font-weight="600">4 · Safranin</text>
-          <text x="260" y="29" fill="var(--ink-2)">counterstain, 30 s</text>
+          <rect x="290" y="8" width="88" height="26" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
+          <text x="296" y="20" fill="var(--safranin)" font-weight="600">4 · Safranin</text>
+          <text x="296" y="29" fill="var(--ink-2)">counterstain, 30 s</text>
 
-          <path d="M78 21 h8 M162 21 h8 M246 21 h8" stroke="var(--ink-3)" stroke-width="1"/>
-          <path d="M84 19 l4 2 l-4 2 z M168 19 l4 2 l-4 2 z M252 19 l4 2 l-4 2 z" fill="var(--ink-3)"/>
+          <path d="M88 21 h10 M184 21 h10 M280 21 h10" stroke="var(--ink-3)" stroke-width="1"/>
+          <path d="M94 19 l4 2 l-4 2 z M190 19 l4 2 l-4 2 z M286 19 l4 2 l-4 2 z" fill="var(--ink-3)"/>
 
           <!-- outcomes -->
-          <rect x="2" y="48" width="164" height="40" rx="2" fill="none" stroke="var(--violet)" stroke-width=".9"/>
+          <rect x="2" y="48" width="184" height="40" rx="2" fill="none" stroke="var(--violet)" stroke-width=".9"/>
           <text x="8" y="60" fill="var(--violet)" font-weight="600">Gram POSITIVE</text>
           <text x="8" y="70" fill="var(--ink-2)">Thick peptidoglycan dehydrates,</text>
           <text x="8" y="79" fill="var(--ink-2)">pores shut → CV-I trapped → stays VIOLET</text>
 
-          <rect x="174" y="48" width="164" height="40" rx="2" fill="none" stroke="var(--safranin)" stroke-width=".9"/>
-          <text x="180" y="60" fill="var(--safranin)" font-weight="600">Gram NEGATIVE</text>
-          <text x="180" y="70" fill="var(--ink-2)">Alcohol dissolves the lipid-rich outer</text>
-          <text x="180" y="79" fill="var(--ink-2)">membrane → CV-I washes out → takes PINK</text>
+          <rect x="194" y="48" width="184" height="40" rx="2" fill="none" stroke="var(--safranin)" stroke-width=".9"/>
+          <text x="200" y="60" fill="var(--safranin)" font-weight="600">Gram NEGATIVE</text>
+          <text x="200" y="70" fill="var(--ink-2)">Alcohol dissolves the lipid-rich outer</text>
+          <text x="200" y="79" fill="var(--ink-2)">membrane → CV-I washes out → takes PINK</text>
         </g>
       </svg>
 <div class="print-alt">
@@ -634,12 +547,12 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <div><b>Negative</b><span>India ink, nigrosin — <i>Cryptococcus</i> capsule; background stained, cell clear</span></div>
         <div><b>Gram (1884)</b><span>Christian Gram — differential; violet vs pink</span></div>
         <div><b>Ziehl-Neelsen</b><span>Carbol fuchsin + heat, 20% H₂SO₄ (or 3% acid-alcohol), methylene blue → AFB red on blue</span></div>
-        <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Modified ZN</b><span>0.5% acetic acid (Stamp's: <i>Brucella</i>, <i>Coxiella</i>, <i>Chlamydia</i>) · 1% H₂SO₄ (<i>Nocardia</i>) <span class="was-err">(Earlier PDF wrote "0.5–1% H₂SO₄ only")</span></span></div>
+        <div><b>Modified ZN</b><span>0.5% acetic acid (Stamp's: <i>Brucella</i>, <i>Coxiella</i>, <i>Chlamydia</i>) · 1% H₂SO₄ (<i>Nocardia</i>)</span></div>
         <div><b>Capsule</b><span>McFadyean's (polychrome methylene blue) — blue bacilli, <b>pink capsule</b>; Anthony's (CuSO₄)</span></div>
         <div><b>Spore</b><span>Schaeffer-Fulton — malachite green (heat) + safranin → green spore, red vegetative cell</span></div>
         <div><b>Flagella</b><span>Leifson / Ryu — mordant-thickened; Fontana for spirochaetes (silver impregnation)</span></div>
         <div><b>Metachromatic granules</b><span>Albert's, Neisser's, Loeffler's methylene blue — <i>Corynebacterium</i> (Babes-Ernst granules)</span></div>
-        <div><b>Giemsa</b><span>Blood parasites, <i>Anaplasma</i>, <i>Chlamydia</i> inclusions, <i>Haemobartonella</i></span></div>
+        <div><b>Giemsa</b><span>Blood parasites, <i>Anaplasma</i>, <i>Chlamydia</i> inclusions, haemotropic <i>Mycoplasma</i> (ex-<i>Haemobartonella</i>)</span></div>
       </div>
     </div>
   </div>
@@ -648,7 +561,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
     <div class="mod">
       <h3>Microscopy &amp; micrometry <span class="kind">rapid-fire</span></h3>
       <div class="bank one">
-        <div><b>Resolving power</b><span class="mono">RP = 0.61λ / NA</span></div>
+        <div><b>Limit of resolution</b><span><span class="mono">d = 0.61λ / NA</span> (smaller <i>d</i> = sharper; resolving power = 1/<i>d</i>)</span></div>
         <div><b>Light micro. limit</b><span>≈ 0.2 µm; useful mag ≈ 1000–1500×</span></div>
         <div><b>Oil immersion</b><span>Cedar wood oil, RI 1.515 = glass; raises NA to 1.25–1.4</span></div>
         <div><b>Dark field</b><span>Live, unstained — <i>Leptospira</i>, <i>Treponema</i></span></div>
@@ -672,19 +585,19 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <g font-size="7" fill="var(--ink-2)">
           <text x="26" y="98">LAG</text><text x="64" y="98">LOG</text><text x="112" y="98">STATIONARY</text><text x="164" y="98">DECLINE</text>
           <text x="26" y="62" font-size="6.4">enzyme</text><text x="26" y="69" font-size="6.4">synthesis</text>
-          <text x="64" y="78" font-size="6.4" fill="var(--malachite)">generation time</text>
-          <text x="64" y="85" font-size="6.4" fill="var(--malachite)">constant · stain best</text>
+          <text x="56" y="78" font-size="6.0" fill="var(--malachite)">gen. time</text>
+          <text x="56" y="85" font-size="6.0" fill="var(--malachite)">const. · stain best</text>
           <text x="108" y="36" font-size="6.4">division = death;</text>
           <text x="108" y="43" font-size="6.4">spores &amp; exotoxin</text>
         </g>
-        <text x="4" y="48" font-size="7" fill="var(--ink-2)" transform="rotate(-90 8 50)">log viable count</text>
+        <text x="8" y="50" font-size="7" fill="var(--ink-2)" transform="rotate(-90 12 52)">log viable count</text>
       </svg>
       <ul class="k" style="font-size:7.3pt">
         <li><b>Generation time</b>: <i>E. coli</i> 20 min · <i>M. tuberculosis</i> 18–24 h · <i>M. leprae</i> ~13 d.</li>
-        <li class="item-fix"><span class="badge-fix">Fixed (Was Error)</span>Temperature: psychrophile &lt;20 · <b>mesophile 25–40 (most pathogens)</b> · thermophile 55–80; note <i>Campylobacter jejuni</i> is thermophilic (optimal 42 °C) and <i>Listeria</i>/<i>Yersinia</i> grow at 4 °C. <span class="was-err">(Earlier PDF wrote "all pathogens" at 25–40 °C)</span></li>
+        <li>Temperature: psychrophile &lt;20 °C · <b>mesophile 25–40 °C (most pathogens)</b> · thermophile 55–80 °C; note <i>Campylobacter jejuni</i> is thermotolerant ("thermophilic", optimal 42 °C) and <i>Listeria</i>/<i>Yersinia</i> grow at 4 °C.</li>
         <li>pH: most 7.2–7.4; <i>Vibrio</i> alkaline 8.5–9.0; fungi acidic 5.6.</li>
         <li>O₂: obligate aerobe · facultative anaerobe · <b>microaerophile (<i>Campylobacter</i> 5% O₂)</b> · obligate anaerobe · capnophile (5–10% CO₂ — <i>Brucella abortus</i>).</li>
-        <li class="item-new"><span class="badge-new">Newly Added</span><b>Nutritional types &amp; O₂ toxicity (t06):</b> <b>Phototrophs</b> (light) vs <b>chemotrophs</b> (chemical bonds); <b>autotrophs</b> (CO₂) vs <b>heterotrophs</b> (organic C — all animal pathogens). Growth factors needed by fastidious bugs: X/V (<i>Haemophilus</i>), serum/sterol (<i>Mycoplasma</i>), mycobactin J (MAP). <b>Why obligate anaerobes die in O₂:</b> lack <b>superoxide dismutase (SOD)</b>, <b>catalase</b> &amp; peroxidase, so toxic O₂⁻ and H₂O₂ accumulate.</li>
+        <li><b>Nutritional types &amp; O₂ toxicity:</b> <b>Phototrophs</b> (light) vs <b>chemotrophs</b> (chemical bonds); <b>autotrophs</b> (CO₂) vs <b>heterotrophs</b> (organic C — all animal pathogens). Growth factors needed by fastidious bugs: X/V (<i>Haemophilus</i>), serum/sterol (<i>Mycoplasma</i>), mycobactin J (MAP). <b>Why obligate anaerobes die in O₂:</b> lack <b>superoxide dismutase (SOD)</b>, <b>catalase</b> &amp; peroxidase, so toxic O₂⁻ and H₂O₂ accumulate.</li>
       </ul>
     </div>
 
@@ -699,7 +612,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <div><b>Indicator</b><span>Wilson-Blair (black colonies of <i>Salmonella</i>)</span></div>
         <div><b>Transport</b><span>Cary-Blair, Stuart's, Amies</span></div>
         <div><b>Anaerobic</b><span>Robertson's cooked meat, thioglycollate, Brewer's</span></div>
-        <div><b>Sugar-free</b><span>For toxin studies of <i>C. diphtheriae</i></span></div>
+        <div><b>Low-iron / sugar-free</b><span>Deferrated medium for toxin studies of <i>C. diphtheriae</i> (Fe represses <i>tox</i>)</span></div>
       </div>
       <div class="mnem" style="margin-top:1.4mm"><span class="key">Anaerobiosis</span> McIntosh–Fildes jar · GasPak · Robertson's meat (unsaturated fat + glutathione) · <b>Methylene blue indicator: blue = O₂ present, colourless = anaerobic</b>.</div>
     </div>
@@ -731,7 +644,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <div><b>Koch 1876/1882</b><span><i>B. anthracis</i>; tubercle bacillus; solid media, postulates</span></div>
         <div><b>Lister 1867</b><span>Antisepsis — carbolic acid</span></div>
         <div><b>Ehrlich</b><span>Salvarsan; side-chain theory</span></div>
-        <div><b>Fleming 1928</b><span>Penicillin from <i>P. notatum</i></span></div>
+        <div><b>Fleming 1928</b><span>Penicillin from <i>Penicillium notatum</i></span></div>
         <div><b>Iwanowski 1892</b><span>TMV — birth of virology</span></div>
         <div><b>Gram 1884</b><span>Differential staining</span></div>
         <div><b>Petri 1887</b><span>Petri dish</span></div>
@@ -744,7 +657,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <li>Pure culture reproduces the same disease in a susceptible host.</li>
           <li>Re-isolated from the experimentally infected host.</li>
         </ol>
-        <b>Exceptions to quote:</b> <i>M. leprae</i> &amp; <i>T. pallidum</i> (not cultivable), viruses/prions, carriers, polymicrobial &amp; toxin-mediated disease. Modern answer: <b>molecular Koch's postulates</b> (gene knockout abolishes virulence, restoration returns it).
+        <b>Exceptions to quote:</b> <i>Mycobacterium leprae</i> &amp; <i>Treponema pallidum</i> (not cultivable), viruses/prions, carriers, polymicrobial &amp; toxin-mediated disease. Modern answer: <b>molecular Koch's postulates</b> (gene knockout abolishes virulence, restoration returns it).
       </div>
     </div>
   </div>
@@ -757,7 +670,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <div><b>Binomial rule</b><span>Genus capitalised, species lower case, both italic/underlined: <i>Staphylococcus aureus</i>; abbreviate <i>S. aureus</i> after first use</span></div>
         <div><b>Hierarchy</b><span>Domain→Phylum→Class→Order→Family→Genus→Species</span></div>
         <div><b>Species (bacteria)</b><span>Strains with ≥70% DNA–DNA hybridisation, &lt;5 °C ΔTm</span></div>
-        <div><b>Gold standard now</b><span><b>16S rRNA gene sequencing</b> (~1500 bp; &gt;97% identity = same species)</span></div>
+        <div><b>Gold standard now</b><span><b>16S rRNA gene sequencing</b> (~1500 bp; &gt;97% identity, ≥98.7% modern consensus = same species)</span></div>
         <div><b>Sub-species terms</b><span>Serovar (antigen) · biovar (biochemical) · pathovar · phagovar · biotype</span></div>
         <div><b>Type strain</b><span>Nomenclatural reference; deposited (ATCC, NCTC, MTCC)</span></div>
         <div><b>Other schemes</b><span>Numerical taxonomy (Adansonian), chemotaxonomy, MLST, MALDI-TOF MS</span></div>
@@ -773,7 +686,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <tr><td>Chemical unique to bacterial spore</td><td>Calcium dipicolinate</td></tr>
           <tr><td>Toxic moiety of endotoxin</td><td>Lipid A</td></tr>
           <tr><td>Stain for anthrax capsule</td><td>McFadyean's</td></tr>
-          <tr class="row-fix"><td><span class="badge-fix">Fixed (Was Error)</span>Acid used in modified ZN</td><td>0.5% acetic acid (<i>Brucella</i>) / 1% H₂SO₄ (<i>Nocardia</i>) <span class="was-err">(Earlier PDF: "0.5–1% H₂SO₄")</span></td></tr>
+          <tr><td>Acid used in modified ZN</td><td>0.5% acetic acid (<i>Brucella</i>) / 1% H₂SO₄ (<i>Nocardia</i>)</td></tr>
           <tr><td>Enzyme cross-linking peptidoglycan</td><td>Transpeptidase (PBP)</td></tr>
           <tr><td>Phase with maximum exotoxin/spores</td><td>Stationary phase</td></tr>
           <tr><td>Ribosome of bacteria</td><td>70S = 50S + 30S</td></tr>
@@ -821,8 +734,8 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <tr><th>Ingestion</th><td>Contaminated feed/water/milk</td><td>Salmonellosis, Johne's</td></tr>
           <tr><th>Inhalation</th><td>Aerosol, droplet nuclei</td><td>Tuberculosis, pasteurellosis</td></tr>
           <tr><th>Contact</th><td>Direct / fomite / venereal</td><td>Dermatophilosis, campylobacteriosis</td></tr>
-          <tr><th>Vector</th><td>Biological or mechanical arthropod</td><td>Anaplasmosis, HS spread by flies</td></tr>
-          <tr><th>Vertical</th><td>Transplacental, transovarian, milk</td><td>Brucellosis, <i>S. pullorum</i></td></tr>
+          <tr><th>Vector</th><td>Biological or mechanical arthropod</td><td>Anaplasmosis, <i>Moraxella bovis</i> (face flies), <i>Trueperella pyogenes</i> (<i>Hydrotaea</i> flies)</td></tr>
+          <tr><th>Vertical</th><td>Transplacental, transovarian, milk</td><td>Brucellosis, <i>S.</i> Pullorum</td></tr>
           <tr><th>Iatrogenic</th><td>Needles, instruments, surgery</td><td>Tetanus, abscess</td></tr>
         </tbody>
       </table>
@@ -830,36 +743,36 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
 
     <div class="mod m-safranin">
       <h3>Pathogenicity → disease <span class="kind">mechanism</span></h3>
-      <svg class="wide" style="--pw:100mm" viewBox="0 0 200 176" role="img" aria-label="Sequence from entry to disease with virulence determinants at each stage">
+      <svg class="wide" style="--pw:100mm" viewBox="0 0 256 184" role="img" aria-label="Sequence from entry to disease with virulence determinants at each stage">
         <g font-size="7.4">
-          <rect x="4" y="4" width="192" height="22" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
+          <rect x="4" y="4" width="248" height="22" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
           <text x="10" y="14" font-weight="600" fill="var(--safranin)">1 · ADHESION &amp; COLONISATION</text>
           <text x="10" y="22" fill="var(--ink-2)">Fimbriae (K88/F4, K99/F5, 987P), LTA, biofilm</text>
 
-          <rect x="4" y="34" width="192" height="22" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
+          <rect x="4" y="34" width="248" height="22" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
           <text x="10" y="44" font-weight="600" fill="var(--safranin)">2 · INVASION</text>
           <text x="10" y="52" fill="var(--ink-2)">Invasins, T3SS injectisome, hyaluronidase, collagenase</text>
 
-          <rect x="4" y="64" width="192" height="26" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
+          <rect x="4" y="64" width="248" height="30" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
           <text x="10" y="74" font-weight="600" fill="var(--safranin)">3 · EVASION OF DEFENCE</text>
-          <text x="10" y="82" fill="var(--ink-2)">Capsule (antiphagocytic), protein A, coagulase,</text>
-          <text x="10" y="88" fill="var(--ink-2)">IgA protease, catalase, antigenic variation, intracellular survival</text>
+          <text x="10" y="83" fill="var(--ink-2)">Capsule (antiphagocytic), protein A, coagulase,</text>
+          <text x="10" y="91" fill="var(--ink-2)">IgA protease, catalase, antigenic variation, intracellular survival</text>
 
-          <rect x="4" y="98" width="192" height="22" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
-          <text x="10" y="108" font-weight="600" fill="var(--safranin)">4 · IRON ACQUISITION</text>
-          <text x="10" y="116" fill="var(--ink-2)">Siderophores — enterobactin, aerobactin; Tf/Lf receptors</text>
+          <rect x="4" y="102" width="248" height="22" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
+          <text x="10" y="112" font-weight="600" fill="var(--safranin)">4 · IRON ACQUISITION</text>
+          <text x="10" y="120" fill="var(--ink-2)">Siderophores — enterobactin, aerobactin; Tf/Lf receptors</text>
 
-          <rect x="4" y="128" width="192" height="22" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
-          <text x="10" y="138" font-weight="600" fill="var(--safranin)">5 · DAMAGE</text>
-          <text x="10" y="146" fill="var(--ink-2)">Exotoxin, endotoxin, enzymes, immunopathology</text>
+          <rect x="4" y="132" width="248" height="22" rx="2" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
+          <text x="10" y="142" font-weight="600" fill="var(--safranin)">5 · DAMAGE</text>
+          <text x="10" y="150" fill="var(--ink-2)">Exotoxin, endotoxin, enzymes, immunopathology</text>
 
-          <rect x="4" y="158" width="192" height="14" rx="2" fill="var(--ink)" stroke="none"/>
-          <text x="10" y="168" font-weight="600" fill="var(--paper)">DISEASE</text>
+          <rect x="4" y="162" width="248" height="16" rx="2" fill="var(--ink)" stroke="none"/>
+          <text x="10" y="173" font-weight="600" fill="var(--paper)">DISEASE</text>
 
           <g stroke="var(--safranin)" stroke-width="1">
-            <line x1="100" y1="26" x2="100" y2="34"/><line x1="100" y1="56" x2="100" y2="64"/>
-            <line x1="100" y1="90" x2="100" y2="98"/><line x1="100" y1="120" x2="100" y2="128"/>
-            <line x1="100" y1="150" x2="100" y2="158"/>
+            <line x1="128" y1="26" x2="128" y2="34"/><line x1="128" y1="56" x2="128" y2="64"/>
+            <line x1="128" y1="94" x2="128" y2="102"/><line x1="128" y1="124" x2="128" y2="132"/>
+            <line x1="128" y1="154" x2="128" y2="162"/>
           </g>
         </g>
       </svg>
@@ -898,7 +811,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         </tbody>
       </table>
       <div class="trap" style="margin-top:1.2mm"><b>Also define:</b> <b>Bacteraemia</b> = organisms in blood, transient, no multiplication. <b>Septicaemia</b> = multiplication in blood + systemic signs. <b>Toxaemia</b> = toxin in blood without the organism (tetanus, enterotoxaemia). <b>Pyaemia</b> = pus-forming organisms in blood → metastatic abscesses.</div>
-      <div class="item-new" style="margin-top:1.2mm; font-size:7.3pt"><span class="badge-new">Newly Added</span><b>Epidemic terms &amp; Toxin immunity (t08, t10):</b> <b>Enzootic</b> = constantly present in a region/animal population (e.g. HS, brucellosis in India). <b>Epizootic</b> = sudden outbreak/high incidence spreading rapidly across a wide area (e.g. LSD wave). <b>Panzootic</b> = cross-continental epizootic. <b>Sporadic</b> = isolated scattered cases. <b>Toxoid</b> = formalin-inactivated exotoxin inducing <b>active</b> immunity (TT); <b>Antitoxin</b> = hyperimmune serum antibodies giving immediate <b>passive</b> neutralisation (TAT).</div>
+      <div style="margin-top:1.2mm; font-size:7.3pt"><b>Epidemic terms &amp; Toxin immunity:</b> <b>Enzootic</b> = constantly present in a region/animal population (e.g. HS, brucellosis in India). <b>Epizootic</b> = sudden outbreak/high incidence spreading rapidly across a wide area (e.g. LSD wave). <b>Panzootic</b> = cross-continental epizootic. <b>Sporadic</b> = isolated scattered cases. <b>Toxoid</b> = formalin-inactivated exotoxin inducing <b>active</b> immunity (TT); <b>Antitoxin</b> = hyperimmune serum antibodies giving immediate <b>passive</b> neutralisation (TAT).</div>
     </div>
 
     <div class="mod m-violet">
@@ -923,7 +836,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
   <div class="row r-3">
     <div class="mod m-malachite">
       <h3>Gene transfer — the three routes <span class="kind">mechanism</span></h3>
-      <svg class="wide" style="--pw:103mm" viewBox="0 0 200 128" role="img" aria-label="Transformation, transduction and conjugation compared">
+      <svg class="wide" style="--pw:103mm" viewBox="0 0 236 134" role="img" aria-label="Transformation, transduction and conjugation compared">
         <g font-size="7.2">
           <text x="2" y="10" font-weight="600" fill="var(--malachite)">TRANSFORMATION</text>
           <circle cx="26" cy="28" r="11" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
@@ -933,7 +846,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <text x="80" y="32" fill="var(--ink-2)"><tspan font-style="italic">competent</tspan> cell · Griffith 1928</text>
           <text x="80" y="40" fill="var(--ink-2)">Avery, MacLeod &amp; McCarty 1944</text>
 
-          <line x1="2" y1="48" x2="198" y2="48" stroke="var(--rule)" stroke-width=".6"/>
+          <line x1="2" y1="48" x2="234" y2="48" stroke="var(--rule)" stroke-width=".6"/>
 
           <text x="2" y="60" font-weight="600" fill="var(--malachite)">TRANSDUCTION</text>
           <path d="M22 70 l8 0 l0 6 l-4 6 l-4 -6 z" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
@@ -944,14 +857,14 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <text x="80" y="86" fill="var(--ink-2)"><tspan font-weight="600">Specialised</tspan> — lysogenic, adjacent genes</text>
           <text x="80" y="94" fill="var(--ink-2)">Zinder &amp; Lederberg 1952</text>
 
-          <line x1="2" y1="100" x2="198" y2="100" stroke="var(--rule)" stroke-width=".6"/>
+          <line x1="2" y1="100" x2="234" y2="100" stroke="var(--rule)" stroke-width=".6"/>
 
           <text x="2" y="112" font-weight="600" fill="var(--malachite)">CONJUGATION</text>
           <circle cx="20" cy="122" r="6" fill="var(--malachite-w)" stroke="var(--malachite)" stroke-width="1"/>
           <circle cx="54" cy="122" r="6" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
           <line x1="26" y1="122" x2="48" y2="122" stroke="var(--fuchsin)" stroke-width="1.4"/>
           <text x="80" y="118" fill="var(--ink-2)">Sex pilus, cell contact · F⁺ → F⁻</text>
-          <text x="80" y="126" fill="var(--ink-2)">Hfr = integrated F · Lederberg &amp; Tatum 1946</text>
+          <text x="80" y="128" fill="var(--ink-2)">Hfr = integrated F · Lederberg &amp; Tatum 1946</text>
         </g>
       </svg>
 <div class="print-alt">
@@ -971,7 +884,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <div><b>Frameshift</b><span>Insertion / deletion (not ×3)</span></div>
         <div><b>Spontaneous rate</b><span>10⁻⁶ – 10⁻⁹ per cell per division</span></div>
         <div><b>Mutagens</b><span>UV (thymine dimers), alkylating agents, base analogues, acridine dyes</span></div>
-        <div><b>Ames test</b><span>Mutagenicity screen using <i>S. typhimurium</i> his⁻</span></div>
+        <div><b>Ames test</b><span>Mutagenicity screen using <i>S.</i> Typhimurium his⁻</span></div>
         <div><b>F plasmid</b><span>Fertility — conjugation</span></div>
         <div><b>R plasmid</b><span>RTF + r-determinant; multidrug resistance</span></div>
         <div><b>Col plasmid</b><span>Bacteriocins (colicin)</span></div>
@@ -990,7 +903,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <tr><th>Target alteration</th><td><b>PBP2a (<i>mecA</i>) = MRSA</b>; ribosomal methylation (<i>erm</i>); DNA gyrase mutation → quinolone R</td></tr>
           <tr><th>Reduced uptake</th><td>Porin loss (<i>Pseudomonas</i>)</td></tr>
           <tr><th>Efflux pumps</th><td>Tetracycline (<i>tet</i>), multidrug RND pumps</td></tr>
-          <tr><th>Bypass pathway</th><td>Sulphonamide resistance via exogenous folate</td></tr>
+          <tr><th>Bypass pathway</th><td>Plasmid-encoded drug-insensitive enzymes (<i>sul1/sul2</i> DHPS, <i>dfr</i> DHFR) or PABA overproduction</td></tr>
           <tr><th>Biofilm / persisters</th><td>Phenotypic tolerance, not genetic</td></tr>
         </tbody>
       </table>
@@ -1053,58 +966,58 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
 
   <div class="mod m-violet">
     <h3>Sorting the Gram-positives at the bench <span class="kind">mechanism</span></h3>
-    <svg class="wide" viewBox="0 0 700 130" role="img" aria-label="Decision tree separating Gram positive cocci and rods by catalase, coagulase and haemolysis">
+    <svg class="wide" viewBox="0 0 760 130" role="img" aria-label="Decision tree separating Gram positive cocci and rods by catalase, coagulase and haemolysis">
       <g font-size="10">
-        <rect x="270" y="2" width="160" height="20" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
-        <text x="284" y="16" fill="var(--violet)" font-weight="700">Gram-positive isolate</text>
+        <rect x="300" y="2" width="160" height="20" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
+        <text x="314" y="16" fill="var(--violet)" font-weight="700">Gram-positive isolate</text>
 
-        <line x1="350" y1="22" x2="350" y2="30" stroke="var(--violet)" stroke-width="1"/>
-        <line x1="170" y1="30" x2="530" y2="30" stroke="var(--violet)" stroke-width="1"/>
-        <line x1="170" y1="30" x2="170" y2="40" stroke="var(--violet)" stroke-width="1"/>
-        <line x1="530" y1="30" x2="530" y2="40" stroke="var(--violet)" stroke-width="1"/>
+        <line x1="380" y1="22" x2="380" y2="30" stroke="var(--violet)" stroke-width="1"/>
+        <line x1="186" y1="30" x2="574" y2="30" stroke="var(--violet)" stroke-width="1"/>
+        <line x1="186" y1="30" x2="186" y2="40" stroke="var(--violet)" stroke-width="1"/>
+        <line x1="574" y1="30" x2="574" y2="40" stroke="var(--violet)" stroke-width="1"/>
 
-        <rect x="96" y="40" width="150" height="18" rx="3" fill="none" stroke="var(--ink-3)" stroke-width=".8"/>
-        <text x="106" y="53" fill="var(--ink-2)">COCCI</text>
-        <rect x="456" y="40" width="150" height="18" rx="3" fill="none" stroke="var(--ink-3)" stroke-width=".8"/>
-        <text x="466" y="53" fill="var(--ink-2)">RODS</text>
+        <rect x="111" y="40" width="150" height="18" rx="3" fill="none" stroke="var(--ink-3)" stroke-width=".8"/>
+        <text x="121" y="53" fill="var(--ink-2)">COCCI</text>
+        <rect x="499" y="40" width="150" height="18" rx="3" fill="none" stroke="var(--ink-3)" stroke-width=".8"/>
+        <text x="509" y="53" fill="var(--ink-2)">RODS</text>
 
         <!-- cocci branch -->
-        <line x1="170" y1="58" x2="170" y2="66" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="70" y1="66" x2="270" y2="66" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="70" y1="66" x2="70" y2="76" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="270" y1="66" x2="270" y2="76" stroke="var(--ink-3)" stroke-width=".8"/>
-        <text x="176" y="64" font-size="8" fill="var(--amber)">CATALASE</text>
+        <line x1="186" y1="58" x2="186" y2="66" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="93" y1="66" x2="279" y2="66" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="93" y1="66" x2="93" y2="76" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="279" y1="66" x2="279" y2="76" stroke="var(--ink-3)" stroke-width=".8"/>
+        <text x="192" y="64" font-size="8" fill="var(--amber)">CATALASE</text>
 
-        <rect x="4" y="76" width="132" height="48" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
+        <rect x="4" y="76" width="178" height="48" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
         <text x="12" y="88" font-weight="700" fill="var(--violet)">Catalase +ve</text>
-        <text x="12" y="99" font-size="8.5" fill="var(--ink-2)">Clusters · <tspan font-style="italic">Staphylococcus</tspan></text>
-        <text x="12" y="109" font-size="8.5" fill="var(--ink-2)">Coagulase + → <tspan font-style="italic">S. aureus</tspan></text>
-        <text x="12" y="119" font-size="8.5" fill="var(--ink-2)">Coagulase − → CNS (<tspan font-style="italic">S. epidermidis</tspan>)</text>
+        <text x="12" y="99" font-size="8.4" fill="var(--ink-2)">Clusters · <tspan font-style="italic">Staphylococcus</tspan></text>
+        <text x="12" y="109" font-size="8.4" fill="var(--ink-2)">Coag + → <tspan font-style="italic">S. aureus</tspan>, <tspan font-style="italic">S. pseudintermedius</tspan></text>
+        <text x="12" y="119" font-size="8.4" fill="var(--ink-2)">Coag − → CNS (<tspan font-style="italic">S. epidermidis</tspan>)</text>
 
-        <rect x="204" y="76" width="132" height="48" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
-        <text x="212" y="88" font-weight="700" fill="var(--violet)">Catalase −ve</text>
-        <text x="212" y="99" font-size="8.5" fill="var(--ink-2)">Chains · <tspan font-style="italic">Streptococcus</tspan></text>
-        <text x="212" y="109" font-size="8.5" fill="var(--ink-2)">β-haem → <tspan font-style="italic">S. agalactiae</tspan>, <tspan font-style="italic">S. equi</tspan></text>
-        <text x="212" y="119" font-size="8.5" fill="var(--ink-2)">Bile-esculin + → <tspan font-style="italic">Enterococcus</tspan></text>
+        <rect x="190" y="76" width="178" height="48" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
+        <text x="198" y="88" font-weight="700" fill="var(--violet)">Catalase −ve</text>
+        <text x="198" y="99" font-size="8.4" fill="var(--ink-2)">Chains · <tspan font-style="italic">Streptococcus</tspan></text>
+        <text x="198" y="109" font-size="8.4" fill="var(--ink-2)">β-haem → <tspan font-style="italic">S. agalactiae</tspan>, <tspan font-style="italic">S. equi</tspan></text>
+        <text x="198" y="119" font-size="8.4" fill="var(--ink-2)">Bile-esculin + → <tspan font-style="italic">Enterococcus</tspan></text>
 
         <!-- rods branch -->
-        <line x1="530" y1="58" x2="530" y2="66" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="430" y1="66" x2="640" y2="66" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="430" y1="66" x2="430" y2="76" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="640" y1="66" x2="640" y2="76" stroke="var(--ink-3)" stroke-width=".8"/>
-        <text x="536" y="64" font-size="8" fill="var(--amber)">SPORES?</text>
+        <line x1="574" y1="58" x2="574" y2="66" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="481" y1="66" x2="667" y2="66" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="481" y1="66" x2="481" y2="76" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="667" y1="66" x2="667" y2="76" stroke="var(--ink-3)" stroke-width=".8"/>
+        <text x="580" y="64" font-size="8" fill="var(--amber)">SPORES?</text>
 
-        <rect x="364" y="76" width="132" height="48" rx="3" fill="none" stroke="var(--malachite)" stroke-width=".9"/>
-        <text x="372" y="88" font-weight="700" fill="var(--malachite)">Spore-forming</text>
-        <text x="372" y="99" font-size="8.5" fill="var(--ink-2)">Aerobe → <tspan font-style="italic">Bacillus</tspan></text>
-        <text x="372" y="109" font-size="8.5" fill="var(--ink-2)">Anaerobe → <tspan font-style="italic">Clostridium</tspan></text>
-        <text x="372" y="119" font-size="8.5" fill="var(--ink-3)">(see sheet 04)</text>
+        <rect x="392" y="76" width="178" height="48" rx="3" fill="none" stroke="var(--malachite)" stroke-width=".9"/>
+        <text x="400" y="88" font-weight="700" fill="var(--malachite)">Spore-forming</text>
+        <text x="400" y="99" font-size="8.4" fill="var(--ink-2)">Aerobe → <tspan font-style="italic">Bacillus</tspan></text>
+        <text x="400" y="109" font-size="8.4" fill="var(--ink-2)">Anaerobe → <tspan font-style="italic">Clostridium</tspan></text>
+        <text x="400" y="119" font-size="8.4" fill="var(--ink-3)">(see sheet 04)</text>
 
-        <rect x="574" y="76" width="124" height="48" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
-        <text x="582" y="88" font-weight="700" fill="var(--violet)">Non-sporing</text>
-        <text x="582" y="99" font-size="8.5" fill="var(--ink-2)">Pleomorphic, granules → <tspan font-style="italic">Coryne.</tspan></text>
-        <text x="582" y="109" font-size="8.5" fill="var(--ink-2)">Tumbling motility → <tspan font-style="italic">Listeria</tspan></text>
-        <text x="582" y="119" font-size="8.5" fill="var(--ink-2)">H₂S in TSI, non-motile → <tspan font-style="italic">Erysipelothrix</tspan></text>
+        <rect x="578" y="76" width="178" height="48" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width=".9"/>
+        <text x="586" y="88" font-weight="700" fill="var(--violet)">Non-sporing</text>
+        <text x="586" y="99" font-size="8.4" fill="var(--ink-2)">Pleomorphic, granules → <tspan font-style="italic">Coryne.</tspan></text>
+        <text x="586" y="109" font-size="8.4" fill="var(--ink-2)">Tumbling motility → <tspan font-style="italic">Listeria</tspan></text>
+        <text x="586" y="119" font-size="8.4" fill="var(--ink-2)">H₂S in TSI, non-motile → <tspan font-style="italic">Erysipelothrix</tspan></text>
       </g>
     </svg>
 <div class="print-alt">
@@ -1112,7 +1025,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
   <div class="pa-cols">
     <div>
       <div class="pa-q">COCCI &rarr; test: CATALASE</div>
-      <div class="pa-box v"><b>Catalase +ve</b>Clusters &middot; <i>Staphylococcus</i><br>Coagulase + &rarr; <i>S. aureus</i><br>Coagulase &minus; &rarr; CNS (<i>S. epidermidis</i>)</div>
+      <div class="pa-box v"><b>Catalase +ve</b>Clusters &middot; <i>Staphylococcus</i><br>Coagulase + &rarr; <i>S. aureus</i>, <i>S. pseudintermedius</i><br>Coagulase &minus; &rarr; CNS (<i>S. epidermidis</i>)</div>
       <div class="pa-box v"><b>Catalase &minus;ve</b>Chains &middot; <i>Streptococcus</i><br>&beta;-haem &rarr; <i>S. agalactiae</i>, <i>S. equi</i><br>Bile-esculin + &rarr; <i>Enterococcus</i></div>
     </div>
     <div>
@@ -1130,7 +1043,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
       <ul class="k" style="font-size:7.4pt">
         <li><b>Morphology:</b> Gram +ve cocci ~1 µm in <b>grape-like clusters</b>; non-motile, non-sporing, catalase +ve, facultative anaerobe.</li>
         <li><b>Culture:</b> Golden-yellow colonies on nutrient agar; <b>β-haemolysis</b> on blood agar; grows in <b>7.5–10% NaCl</b> (Mannitol Salt Agar — mannitol fermented, medium turns yellow); Baird-Parker = black shiny colonies with clear halo.</li>
-        <li><b>Key test:</b> <b>Coagulase</b> — slide test detects bound clumping factor, tube test detects free coagulase. Coagulase +ve = pathogenic <i>S. aureus</i>.</li>
+        <li><b>Key test:</b> <b>Coagulase</b> — slide test detects bound clumping factor, tube test detects free coagulase. Coagulase +ve = pathogenic <i>S. aureus</i>, <i>S. pseudintermedius</i>, <i>S. intermedius</i>, <i>S. hyicus</i> (variable).</li>
         <li><b>Other tests:</b> DNase +, phosphatase +, protein A present, ferments mannitol anaerobically.</li>
         <li><b>Virulence:</b> Protein A (binds Fc of IgG), coagulase, hyaluronidase, staphylokinase, lipase, α/β/γ/δ haemolysins, <b>Panton-Valentine leucocidin</b>, exfoliative toxin, <b>TSST-1 &amp; enterotoxins A–E (superantigens, heat-stable)</b>.</li>
         <li><b>Veterinary diseases:</b> bovine mastitis (chief contagious cause, hard fibrotic quarter, gangrenous mastitis in sheep = "blue bag"), tick pyaemia in lambs, <b>bumblefoot</b> and synovitis in poultry, botryomycosis, pyoderma (<i>S. pseudintermedius</i> in dogs), exudative epidermitis/greasy pig disease (<i>S. hyicus</i>).</li>
@@ -1149,10 +1062,10 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
       <table style="margin-top:1.2mm">
         <thead><tr><th>Group</th><th>Species</th><th>Disease</th></tr></thead>
         <tbody>
-          <tr><td class="mono">A</td><td><i>S. pyogenes</i></td><td>Human; strangles-like in primates</td></tr>
+          <tr><td class="mono">A</td><td><i>S. pyogenes</i></td><td>Human; occasional bovine mastitis from infected milkers</td></tr>
           <tr><td class="mono">B</td><td><i>S. agalactiae</i></td><td><b>Contagious bovine mastitis</b> — lives in udder, spread at milking</td></tr>
           <tr><td class="mono">C</td><td><i>S. equi</i> subsp. <i>equi</i></td><td><b>Strangles</b> — abscessed submandibular &amp; retropharyngeal nodes</td></tr>
-          <tr><td class="mono">C</td><td><i>S. dysgalactiae</i></td><td>Environmental/summer mastitis, polyarthritis in lambs</td></tr>
+          <tr><td class="mono">C</td><td><i>S. dysgalactiae</i></td><td>Environmental/contagious mastitis, polyarthritis in lambs</td></tr>
           <tr><td class="mono">D</td><td><i>Enterococcus faecalis/faecium</i></td><td>Enteric, UTI, VRE; bile-esculin +, 6.5% NaCl +</td></tr>
           <tr><td class="mono">E</td><td><i>S. porcinus</i></td><td>Jowl abscess in pigs</td></tr>
           <tr><td>—</td><td><i>S. uberis</i>, <i>S. suis</i></td><td>Environmental mastitis; meningitis in piglets (<b>zoonotic</b>)</td></tr>
@@ -1166,11 +1079,11 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
     <div class="mod m-amber">
       <h3><i>Corynebacterium</i>, <i>Trueperella</i>, <i>Rhodococcus</i> <span class="kind">systematic</span></h3>
       <ul class="k" style="font-size:7.4pt">
-        <li><b>Corynebacterium</b> — Gram +ve, <b>pleomorphic club-shaped</b> rods in <b>Chinese-letter / palisade / V-L</b> arrangement; <b>metachromatic (Babes-Ernst) granules</b> shown by Albert's / Neisser's stain; non-motile, non-sporing, catalase +.</li>
-        <li class="item-fix"><span class="badge-fix">Fixed (Was Error)</span><i>C. pseudotuberculosis</i> → <b>caseous lymphadenitis</b> of sheep &amp; goats (onion-ring greenish caseous nodes), ulcerative lymphangitis in horses. Toxin: <b>phospholipase D</b>. Reverse CAMP (inhibition) with <i>S. aureus</i>; synergistic haemolysis with <i>R. equi</i>. <span class="was-err">(Earlier printed PDF wrote "Reverse CAMP with R. equi")</span></li>
+        <li><b><i>Corynebacterium</i></b> — Gram +ve, <b>pleomorphic club-shaped</b> rods in <b>Chinese-letter / palisade / V-L</b> arrangement; <b>metachromatic (Babes-Ernst) granules</b> shown by Albert's / Neisser's stain; non-motile, non-sporing, catalase +.</li>
+        <li><i>C. pseudotuberculosis</i> → <b>caseous lymphadenitis</b> of sheep &amp; goats (onion-ring greenish caseous nodes), ulcerative lymphangitis in horses. Toxin: <b>phospholipase D</b>. Reverse CAMP (inhibition) with <i>S. aureus</i>; synergistic haemolysis with <i>R. equi</i>.</li>
         <li><i>C. renale</i> group → <b>bovine pyelonephritis &amp; cystitis</b>; pizzle rot (ulcerative posthitis) in wethers; urease strongly +.</li>
         <li><i>C. diphtheriae</i> → diphtheria in man; toxin is phage(β)-coded; Loeffler's serum slope, potassium tellurite (black colonies); <b>Elek's gel precipitation test</b> for toxigenicity.</li>
-        <li class="item-fix"><span class="badge-fix">Fixed (Was Error)</span><b><i>Trueperella pyogenes</i></b> (ex-<i>Arcanobacterium/Corynebacterium pyogenes</i>) — the classic <b>pus-forming</b> organism of cattle: summer mastitis, abscess, endometritis, pneumonia, arthritis. Small β-haemolytic colonies at 48 h, <b>standard CAMP −ve</b> (synergistic haemolysis with <i>R. equi</i>). <span class="was-err">(Earlier printed PDF wrongly wrote "CAMP +")</span></li>
+        <li><b><i>Trueperella pyogenes</i></b> (ex-<i>Arcanobacterium/Corynebacterium pyogenes</i>) — the classic <b>pus-forming</b> organism of cattle: summer mastitis, abscess, endometritis, pneumonia, arthritis. Small β-haemolytic colonies at 48 h, <b>standard CAMP −ve</b> (synergistic haemolysis with <i>R. equi</i>).</li>
         <li><b><i>Rhodococcus equi</i></b> — <b>partially acid-fast</b> coccobacillus, salmon-pink mucoid colonies, urease +. <b>Suppurative bronchopneumonia with abscesses in foals 1–4 months</b>; ulcerative enteritis. Virulence plasmid <b>VapA</b>; survives inside macrophages.</li>
       </ul>
     </div>
@@ -1200,12 +1113,12 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
       <table>
         <thead><tr><th>Type</th><th>Organism</th><th>Reservoir &amp; spread</th><th>Signature</th></tr></thead>
         <tbody>
-          <tr><th rowspan="3">Contagious</th><td><i>Staph. aureus</i></td><td>Infected udder → milking</td><td>Chronic, fibrosis, gangrene</td></tr>
-          <tr><td><i>Strep. agalactiae</i></td><td>Obligate udder parasite</td><td>High SCC, eradicable</td></tr>
+          <tr><th rowspan="3">Contagious</th><td><i>S. aureus</i></td><td>Infected udder → milking</td><td>Chronic, fibrosis, gangrene</td></tr>
+          <tr><td><i>S. agalactiae</i></td><td>Obligate udder parasite</td><td>High SCC, eradicable</td></tr>
           <tr><td><i>Mycoplasma bovis</i></td><td>Udder, respiratory</td><td>Multiple quarters, afebrile, refractory to antibiotics</td></tr>
           <tr><th rowspan="3">Environmental</th><td><i>E. coli</i>, <i>Klebsiella</i></td><td>Bedding, faeces</td><td>Acute toxic (endotoxic) mastitis</td></tr>
-          <tr><td><i>Strep. uberis</i>/<i>dysgalactiae</i></td><td>Environment, skin</td><td>Clinical, dry-period onset</td></tr>
-          <tr><td><i>T. pyogenes</i> + <i>F. necrophorum</i></td><td>Flies (<i>Hydrotaea</i>)</td><td><b>Summer mastitis</b> — foul-smelling pus, quarter lost</td></tr>
+          <tr><td><i>S. uberis</i>/<i>dysgalactiae</i></td><td>Environment, skin</td><td>Clinical, dry-period onset</td></tr>
+          <tr><td><i>T. pyogenes</i> + <i>Fusobacterium necrophorum</i></td><td>Flies (<i>Hydrotaea</i>)</td><td><b>Summer mastitis</b> — foul-smelling pus, quarter lost</td></tr>
         </tbody>
       </table>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Screening</span> <b>CMT / SFMT</b> (California &amp; Surf Field Mastitis Test) — detects DNA of somatic cells; <b>SCC &gt; 2 lakh/ml</b> = subclinical mastitis. Confirm by culture + ABST before dry-cow therapy.</div>
@@ -1286,7 +1199,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <tr><td><i>C. botulinum</i></td><td><b>Botulism</b> — types A–G; C &amp; D in animals; <b>preformed toxin</b> in spoiled silage/carcass; flaccid paralysis, "limberneck" in birds. Types C &amp; D = "lamziekte" with osteophagia in P-deficient cattle</td></tr>
           <tr><th rowspan="2">Histotoxic</th><td><i>C. chauvoei</i></td><td><b>Black quarter/blackleg</b> — endogenous, crepitant emphysematous myositis of heavy muscle in young cattle; rancid butter smell</td></tr>
           <tr><td><i>C. septicum</i> / <i>novyi</i> / <i>sordellii</i></td><td>Malignant oedema, braxy (abomasitis), <b>black disease</b> (<i>C. novyi</i> B with <i>Fasciola</i> migration), big head of rams, gas gangrene</td></tr>
-          <tr><th rowspan="2">Entero-<br>toxigenic</th><td><i>C. perfringens</i> A–E <span class="badge-new">Updated</span></td><td><b>A</b> gas gangrene, yellow lamb disease · <b>B</b> lamb dysentery · <b>C</b> struck, necrotic enteritis · <b>D</b> <b>pulpy kidney/enterotoxaemia (ε-toxin)</b>, glycosuria · <b>E</b> enteritis. Broiler necrotic enteritis = historically Type A, now classified as <b>Type G (NetB)</b>; CPE food poisoning = <b>Type F</b></td></tr>
+          <tr><th rowspan="2">Entero-<br>toxigenic</th><td><i>C. perfringens</i> A–G</td><td><b>A</b> gas gangrene, yellow lamb disease · <b>B</b> lamb dysentery · <b>C</b> struck, necrotic enteritis · <b>D</b> <b>pulpy kidney/enterotoxaemia (ε-toxin)</b>, glycosuria · <b>E</b> enteritis. Broiler necrotic enteritis = historically Type A, now classified as <b>Type G (NetB)</b>; CPE food poisoning = <b>Type F</b></td></tr>
           <tr><td><i>C. difficile</i></td><td>Toxins A &amp; B; colitis in horses/pigs after antibiotics</td></tr>
         </tbody>
       </table>
@@ -1365,61 +1278,61 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
 
   <div class="mod m-safranin">
     <h3>Identifying a Gram-negative rod in six moves <span class="kind">mechanism</span></h3>
-    <svg class="wide" viewBox="0 0 700 116" role="img" aria-label="Flow from oxidase and lactose reactions to the main Gram negative genera">
-      <g font-size="9.5">
-        <rect x="284" y="2" width="132" height="18" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width="1"/>
-        <text x="294" y="15" fill="var(--safranin)" font-weight="700">Gram −ve rod on MacConkey</text>
-        <line x1="350" y1="20" x2="350" y2="28" stroke="var(--safranin)" stroke-width="1"/>
-        <line x1="160" y1="28" x2="540" y2="28" stroke="var(--safranin)" stroke-width="1"/>
-        <text x="356" y="26" font-size="8" fill="var(--amber)">OXIDASE</text>
+    <svg class="wide" viewBox="0 0 780 128" role="img" aria-label="Flow from oxidase and lactose reactions to the main Gram negative genera">
+      <g font-size="9.2">
+        <rect x="315" y="2" width="150" height="18" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width="1"/>
+        <text x="390" y="15" text-anchor="middle" fill="var(--safranin)" font-weight="700">Gram −ve rod</text>
+        <line x1="390" y1="20" x2="390" y2="28" stroke="var(--safranin)" stroke-width="1"/>
+        <line x1="190" y1="28" x2="590" y2="28" stroke="var(--safranin)" stroke-width="1"/>
+        <text x="396" y="26" font-size="8" fill="var(--amber)">OXIDASE</text>
 
-        <line x1="160" y1="28" x2="160" y2="36" stroke="var(--safranin)" stroke-width="1"/>
-        <line x1="540" y1="28" x2="540" y2="36" stroke="var(--safranin)" stroke-width="1"/>
+        <line x1="190" y1="28" x2="190" y2="36" stroke="var(--safranin)" stroke-width="1"/>
+        <line x1="590" y1="28" x2="590" y2="36" stroke="var(--safranin)" stroke-width="1"/>
 
-        <rect x="4" y="36" width="312" height="16" rx="2" fill="none" stroke="var(--ink-3)" stroke-width=".8"/>
+        <rect x="4" y="36" width="372" height="16" rx="2" fill="none" stroke="var(--ink-3)" stroke-width=".8"/>
         <text x="12" y="48" fill="var(--ink-2)"><tspan font-weight="700">Oxidase −ve</tspan> · Enterobacteriaceae · glucose fermenter · nitrate → nitrite</text>
-        <rect x="384" y="36" width="312" height="16" rx="2" fill="none" stroke="var(--ink-3)" stroke-width=".8"/>
-        <text x="392" y="48" fill="var(--ink-2)"><tspan font-weight="700">Oxidase +ve</tspan> · non-enteric</text>
+        <rect x="404" y="36" width="372" height="16" rx="2" fill="none" stroke="var(--ink-3)" stroke-width=".8"/>
+        <text x="412" y="48" fill="var(--ink-2)"><tspan font-weight="700">Oxidase +ve</tspan> · non-enteric</text>
 
-        <line x1="160" y1="52" x2="160" y2="60" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="70" y1="60" x2="250" y2="60" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="70" y1="60" x2="70" y2="68" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="250" y1="60" x2="250" y2="68" stroke="var(--ink-3)" stroke-width=".8"/>
-        <text x="166" y="58" font-size="8" fill="var(--amber)">LACTOSE</text>
+        <line x1="190" y1="52" x2="190" y2="60" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="96" y1="60" x2="284" y2="60" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="96" y1="60" x2="96" y2="68" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="284" y1="60" x2="284" y2="68" stroke="var(--ink-3)" stroke-width=".8"/>
+        <text x="196" y="58" font-size="8" fill="var(--amber)">LACTOSE</text>
 
-        <rect x="4" y="68" width="132" height="44" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
+        <rect x="4" y="68" width="184" height="54" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
         <text x="12" y="80" font-weight="700" fill="var(--safranin)">Lactose FERMENTER</text>
-        <text x="12" y="91" font-size="8.5" fill="var(--ink-2)">Pink on MacConkey</text>
-        <text x="12" y="101" font-size="8.5" fill="var(--ink-2)"><tspan font-style="italic">E. coli</tspan> (IMViC ++−−, green sheen EMB)</text>
-        <text x="12" y="110" font-size="8.5" fill="var(--ink-2)"><tspan font-style="italic">Klebsiella</tspan> (mucoid, non-motile, VP+)</text>
+        <text x="12" y="91" font-size="8.3" fill="var(--ink-2)">Pink on MacConkey</text>
+        <text x="12" y="101" font-size="8.3" fill="var(--ink-2)"><tspan font-style="italic">E. coli</tspan> (IMViC ++−−, green sheen EMB)</text>
+        <text x="12" y="111" font-size="8.3" fill="var(--ink-2)"><tspan font-style="italic">Klebsiella</tspan> (mucoid, non-motile, VP+)</text>
 
-        <rect x="184" y="68" width="132" height="44" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
-        <text x="192" y="80" font-weight="700" fill="var(--safranin)">NON-fermenter</text>
-        <text x="192" y="91" font-size="8.5" fill="var(--ink-2)">Pale colonies</text>
-        <text x="192" y="101" font-size="8.5" fill="var(--ink-2)">H₂S+, motile → <tspan font-style="italic">Salmonella</tspan></text>
-        <text x="192" y="110" font-size="8.5" fill="var(--ink-2)">Swarms, urease++ → <tspan font-style="italic">Proteus</tspan>; <tspan font-style="italic">Yersinia</tspan> 22 °C motile</text>
+        <rect x="192" y="68" width="184" height="54" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width=".9"/>
+        <text x="200" y="80" font-weight="700" fill="var(--safranin)">NON-fermenter</text>
+        <text x="200" y="91" font-size="8.3" fill="var(--ink-2)">Pale colonies · H₂S+, motile → <tspan font-style="italic">Salmonella</tspan></text>
+        <text x="200" y="101" font-size="8.3" fill="var(--ink-2)">Swarms, urease++ → <tspan font-style="italic">Proteus</tspan></text>
+        <text x="200" y="111" font-size="8.3" fill="var(--ink-2)">22 °C motile, bipolar → <tspan font-style="italic">Yersinia</tspan></text>
 
-        <line x1="540" y1="52" x2="540" y2="60" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="450" y1="60" x2="630" y2="60" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="450" y1="60" x2="450" y2="68" stroke="var(--ink-3)" stroke-width=".8"/>
-        <line x1="630" y1="60" x2="630" y2="68" stroke="var(--ink-3)" stroke-width=".8"/>
-        <text x="546" y="58" font-size="8" fill="var(--amber)">GROWTH ON MacCONKEY</text>
+        <line x1="590" y1="52" x2="590" y2="60" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="496" y1="60" x2="684" y2="60" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="496" y1="60" x2="496" y2="68" stroke="var(--ink-3)" stroke-width=".8"/>
+        <line x1="684" y1="60" x2="684" y2="68" stroke="var(--ink-3)" stroke-width=".8"/>
+        <text x="596" y="58" font-size="8" fill="var(--amber)">GROWTH ON MacCONKEY</text>
 
-        <rect x="384" y="68" width="132" height="44" rx="3" fill="none" stroke="var(--safranin)" stroke-width=".9"/>
-        <text x="392" y="80" font-weight="700" fill="var(--safranin)">Grows</text>
-        <text x="392" y="91" font-size="8.5" fill="var(--ink-2)">Pigment, grape odour → <tspan font-style="italic">Pseudomonas</tspan></text>
-        <text x="392" y="101" font-size="8.5" fill="var(--ink-2)">Safety-pin, glanders → <tspan font-style="italic">Burkholderia</tspan></text>
-        <text x="392" y="110" font-size="8.5" fill="var(--ink-2)">Curved, TCBS → <tspan font-style="italic">Vibrio</tspan></text>
+        <rect x="404" y="68" width="184" height="54" rx="3" fill="none" stroke="var(--safranin)" stroke-width=".9"/>
+        <text x="412" y="80" font-weight="700" fill="var(--safranin)">Grows</text>
+        <text x="412" y="91" font-size="8.3" fill="var(--ink-2)">Pigment, grape odour → <tspan font-style="italic">Pseudomonas</tspan></text>
+        <text x="412" y="101" font-size="8.3" fill="var(--ink-2)">Safety-pin, glanders → <tspan font-style="italic">Burkholderia</tspan></text>
+        <text x="412" y="111" font-size="8.3" fill="var(--ink-2)">Curved, TCBS → <tspan font-style="italic">Vibrio</tspan></text>
 
-        <rect x="564" y="68" width="132" height="44" rx="3" fill="none" stroke="var(--safranin)" stroke-width=".9"/>
-        <text x="572" y="80" font-weight="700" fill="var(--safranin)">Poor / no growth</text>
-        <text x="572" y="91" font-size="8.5" fill="var(--ink-2)">Bipolar coccobacillus → <tspan font-style="italic">Pasteurella</tspan></text>
-        <text x="572" y="101" font-size="8.5" fill="var(--ink-2)">X &amp; V factors → <tspan font-style="italic">Haemophilus</tspan></text>
-        <text x="572" y="110" font-size="8.5" fill="var(--ink-2)">CO₂-dependent → <tspan font-style="italic">Brucella</tspan>; seagull → <tspan font-style="italic">Campylobacter</tspan></text>
+        <rect x="592" y="68" width="184" height="54" rx="3" fill="none" stroke="var(--safranin)" stroke-width=".9"/>
+        <text x="600" y="80" font-weight="700" fill="var(--safranin)">Poor / no growth</text>
+        <text x="600" y="91" font-size="8.3" fill="var(--ink-2)">Bipolar coccobacillus → <tspan font-style="italic">Pasteurella</tspan></text>
+        <text x="600" y="101" font-size="8.3" fill="var(--ink-2)">X &amp; V factors → <tspan font-style="italic">Haemophilus</tspan></text>
+        <text x="600" y="111" font-size="8.3" fill="var(--ink-2)">CO₂-dep. → <tspan font-style="italic">Brucella</tspan>; seagull → <tspan font-style="italic">Campy.</tspan></text>
       </g>
     </svg>
 <div class="print-alt">
-  <div class="pa-root">Gram &minus;ve rod on MacConkey &rarr; test: OXIDASE</div>
+  <div class="pa-root">Gram &minus;ve rod &rarr; test: OXIDASE</div>
   <div class="pa-cols">
     <div>
       <div class="pa-q">OXIDASE &minus;ve &middot; Enterobacteriaceae &middot; glucose fermenter &middot; nitrate &rarr; nitrite &nbsp;&rarr; test: LACTOSE</div>
@@ -1439,7 +1352,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
     <div class="mod m-safranin">
       <h3><i>E. coli</i>, <i>Klebsiella</i> &amp; the pathotypes <span class="kind">systematic</span></h3>
       <ul class="k" style="font-size:7.4pt">
-        <li><b>Family traits:</b> Gram −ve rods, <b>oxidase −ve</b>, ferment glucose, reduce nitrate, catalase +, facultative anaerobe. Antigens <b>O (somatic, LPS, heat-stable) · H (flagellar, protein, heat-labile) · K (capsular) · Vi (<i>S. Typhi</i>, <i>Citrobacter</i>)</b>.</li>
+        <li><b>Family traits:</b> Gram −ve rods, <b>oxidase −ve</b>, ferment glucose, reduce nitrate, catalase +, facultative anaerobe. Antigens <b>O (somatic, LPS, heat-stable) · H (flagellar, protein, heat-labile) · K (capsular) · Vi (<i>S.</i> Typhi, <i>Citrobacter</i>)</b>.</li>
         <li><b><i>E. coli</i>:</b> motile, lactose +, <b>IMViC = + + − −</b>, metallic green sheen on EMB, MR +, VP −, citrate −, indole +.</li>
       </ul>
       <table style="margin-top:1.2mm">
@@ -1475,11 +1388,11 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <thead><tr><th>Organism</th><th>Disease &amp; key point</th></tr></thead>
         <tbody>
           <tr><th><i>P. multocida</i> B:2 / E:2</th><td><b>Haemorrhagic septicaemia</b> of cattle &amp; buffalo — monsoon, sudden death, hot painful submandibular swelling, petechiae on serosa. Bipolar Gram −ve coccobacillus (Leishman/methylene blue), capsulated, non-motile, indole +, no growth on MacConkey. <b>Vaccine: alum-precipitated / oil-adjuvant HS bacterin</b></td></tr>
-          <tr class="row-fix"><th><span class="badge-fix">Fixed (Was Error)</span><i>P. multocida</i> A:1 / D</th><td><b>Fowl cholera</b> (A:1) — greenish diarrhoea, wattle abscess, petechiae in heart fat; <b>type D</b> (+ <i>Bordetella</i>) = progressive atrophic rhinitis in pigs via dermonecrotic toxin <span class="was-err">(Earlier printed PDF grouped PAR under A:1)</span></td></tr>
-          <tr><th><i>Mannheimia haemolytica</i> A1</th><td><b>Shipping fever / enzootic pneumonia</b> of cattle &amp; sheep; <b>leukotoxin (RTX)</b> kills ruminant leucocytes; β-haemolytic, grows on MacConkey, indole −</td></tr>
+          <tr><th><i>P. multocida</i> A:1 / D</th><td><b>Fowl cholera</b> (A:1) — greenish diarrhoea, wattle abscess, petechiae in heart fat; <b>type D</b> (+ <i>Bordetella</i>) = progressive atrophic rhinitis in pigs via dermonecrotic toxin</td></tr>
+          <tr><th><i>Mannheimia haemolytica</i></th><td><b>Shipping fever (serotype A1 in cattle) / enzootic pneumonia (A2 in sheep)</b>; <b>leukotoxin (RTX)</b> kills ruminant leucocytes; β-haemolytic, grows on MacConkey, indole −</td></tr>
           <tr><th><i>Actinobacillus lignieresii</i></th><td><b>Wooden tongue</b> in cattle — soft-tissue granuloma, sulphur granules, Gram −ve rosettes</td></tr>
           <tr><th><i>A. equuli</i> / <i>A. pleuropneumoniae</i></th><td>Sleepy foal disease (joint-ill, nephritis) · <b>Porcine pleuropneumonia</b> — Apx toxins, NAD-dependent, CAMP +</td></tr>
-          <tr><th><i>Haemophilus</i></th><td>Needs <b>X (haemin) and/or V (NAD)</b> factors → <b>satellitism</b> around <i>S. aureus</i> on blood agar. <i>Glaesserella (Haemophilus) parasuis</i> = <b>Glasser's disease</b> (polyserositis, arthritis, meningitis); <i>Avibacterium paragallinarum</i> = <b>infectious coryza</b> in poultry</td></tr>
+          <tr><th><i>Haemophilus</i></th><td>Needs <b>X (haemin) and/or V (NAD)</b> factors → <b>satellitism</b> around <i>S. aureus</i> on blood agar. <i>Glaesserella (Haemophilus) parasuis</i> = <b>Glässer's disease</b> (polyserositis, arthritis, meningitis); <i>Avibacterium paragallinarum</i> = <b>infectious coryza</b> in poultry</td></tr>
         </tbody>
       </table>
     </div>
@@ -1487,14 +1400,14 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
     <div class="mod m-amber">
       <h3><i>Brucella</i> <span class="kind">systematic</span></h3>
       <ul class="k" style="font-size:7.3pt">
-        <li>Gram −ve, <b>tiny coccobacilli, non-motile, non-sporing, non-capsulated</b>, aerobic, <b>catalase +, oxidase + &amp; urease + (except <i>B. ovis</i> −)</b>, <b>partially acid-fast (modified ZN / Stamp's → red on blue)</b>.</li>
+        <li>Gram −ve, <b>tiny coccobacilli, non-motile, non-sporing, non-capsulated</b>, aerobic, <b>catalase +; oxidase + &amp; urease + (except <i>B. ovis</i>, which is both oxidase − &amp; urease −)</b>, <b>partially acid-fast (modified ZN / Stamp's → red on blue)</b>.</li>
         <li><b>Species &amp; host:</b> <i>B. abortus</i> (cattle) · <i>B. melitensis</i> (goat/sheep — most pathogenic for man) · <i>B. suis</i> (pig) · <i>B. ovis</i> (ram epididymitis) · <i>B. canis</i> (dog) · <i>B. neotomae</i>, <i>B. ceti</i>, <i>B. pinnipedialis</i>.</li>
         <li><b>Growth aids:</b> <i>B. abortus</i> biovar 1 needs <b>5–10% CO₂</b>; differentiate species by CO₂ need, H₂S, urease speed, dye inhibition (<b>thionine &amp; basic fuchsin</b>), phage Tbilisi lysis, A/M monospecific sera.</li>
         <li><b>Pathogenesis:</b> facultative intracellular in macrophages &amp; trophoblasts; <b>erythritol</b> in the placenta of cattle, sheep, goat, pig favours growth → <b>abortion in the last trimester</b>, retained placenta, orchitis/epididymitis, hygroma. Man: <b>undulant/Malta fever</b> — a major lab-acquired infection.</li>
-        <li><b>Tests:</b> RBPT (screening) · <b>STAT</b> · MRT (milk ring, herd screening) · 2-ME/Rivanol (IgG, chronic) · CFT (OIE international trade standard) · <b>i-ELISA/c-ELISA</b> · FPA · AGID for <i>B. ovis</i> · PCR (<i>bcsp31</i>, IS<i>711</i>) · culture on Brucella selective agar.</li>
+        <li><b>Tests:</b> RBPT (screening) · <b>STAT</b> · MRT (milk ring, herd screening) · 2-ME/Rivanol (IgG, chronic) · CFT (WOAH international trade standard) · <b>i-ELISA/c-ELISA</b> · FPA · AGID for <i>B. ovis</i> · PCR (<i>bcsp31</i>, IS<i>711</i>) · culture on Brucella selective agar.</li>
         <li><b>Vaccine:</b> <b><i>B. abortus</i> S19</b> — live, 4–8 month heifer calves, single dose, gives lifelong immunity but antibody interferes with testing. <b>RB51</b> — rough, no smooth-LPS antibody, DIVA-compatible. <b>Rev-1</b> for sheep &amp; goats.</li>
       </ul>
-      <div class="trap" style="margin-top:1.2mm"><b>Trap:</b> Bull semen and blood are NOT reliable samples — use <b>aborted foetal stomach content, placental cotyledon, vaginal discharge, milk</b>. No treatment in animals; policy is test-and-slaughter + vaccination.</div>
+      <div class="trap" style="margin-top:1.2mm"><b>Trap:</b> Blood culture has low sensitivity in chronic cases — use <b>aborted foetal stomach content, placental cotyledon, vaginal discharge, milk</b> (and <b>semen/seminal plasma</b> in bulls). No treatment in animals; policy is test-and-slaughter + vaccination.</div>
     </div>
 
     <div class="mod m-safranin">
@@ -1504,7 +1417,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <div><b><i>Burkholderia mallei</i></b><span><b>Glanders</b> in equines — farcy nodules along lymphatics, nasal ulcers; non-motile; <b>Mallein test</b>, CFT; <b>notifiable &amp; zoonotic</b>; no treatment, destruction policy</span></div>
         <div><b><i>B. pseudomallei</i></b><span>Melioidosis — soil/water saprophyte, motile, safety-pin, caseous nodules</span></div>
         <div><b><i>Vibrio cholerae</i></b><span>Curved comma rod, single polar flagellum, <b>darting motility</b>, grows at <b>pH 8.5–9.0</b>, TCBS <b>yellow</b> colonies (sucrose +), cholera toxin ↑cAMP; O1 (classical, El Tor) &amp; O139</span></div>
-        <div class="item-new"><b><span class="badge-new">Newly Added</span>Vet <i>Vibrio</i> spp. (t27)</b><span><i>V. anguillarum</i> (vibriosis / haemorrhagic septicaemia in fish), <i>V. parahaemolyticus</i> &amp; <i>V. harveyi</i> (seafood/shrimp), <i>V. metschnikovii</i> (avian enteritis); historical <i>V. fetus</i> is now <i>Campylobacter fetus</i></span></div>
+        <div><b>Vet <i>Vibrio</i> spp.</b><span><i>V. anguillarum</i> (vibriosis / haemorrhagic septicaemia in fish), <i>V. parahaemolyticus</i> &amp; <i>V. harveyi</i> (seafood/shrimp), <i>V. metschnikovii</i> (avian enteritis); historical <i>V. fetus</i> is now <i>Campylobacter fetus</i></span></div>
         <div><b><i>Campylobacter fetus</i></b><span><b>Seagull-wing / S-shaped</b>, microaerophilic (5% O₂, 10% CO₂), 42 °C for <i>C. jejuni</i>. <i>C. fetus</i> subsp. <i>venerealis</i> = <b>bovine genital campylobacteriosis</b> — infertility, early embryonic death, repeat breeding; subsp. <i>fetus</i> = ovine abortion. <i>C. jejuni</i> = leading food-borne zoonotic enteritis, poultry reservoir, <b>Guillain-Barré</b> sequel</span></div>
         <div><b><i>Bordetella bronchiseptica</i></b><span>Motile, oxidase &amp; urease +. <b>Kennel cough</b> complex, atrophic rhinitis in pigs (dermonecrotic toxin + <i>P. multocida</i> toxigenic strain), bronchopneumonia. <i>B. avium</i> = turkey coryza</span></div>
         <div><b><i>Moraxella bovis</i></b><span><b>Infectious bovine keratoconjunctivitis — pink eye</b>; fimbriae + β-haemolytic cytotoxin; spread by face flies &amp; UV light; Gram −ve diplobacillus</span></div>
@@ -1525,12 +1438,12 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <tr><th><i>Yersinia ent.</i></th><td>±</td><td>+</td><td>+<sub>22°</sub></td><td>−</td><td>+</td><td>−</td><td>22°C</td><td>−</td><td>−</td></tr>
           <tr><th><i>Pseudomonas</i></th><td>−</td><td>−</td><td>−</td><td>+</td><td>±</td><td>−</td><td>+</td><td>−</td><td><b>+</b></td></tr>
           <tr><th><i>P. multocida</i></th><td><b>+</b></td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>+</td></tr>
-          <tr class="row-fix"><th><span class="badge-fix">Fixed (Was Error)</span><i>M. haemolytica</i></th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>v*</td><td>+</td></tr>
+          <tr><th><i>M. haemolytica</i></th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>v*</td><td>+</td></tr>
           <tr><th><i>Brucella</i></th><td>−</td><td>−</td><td>−</td><td>−</td><td><b>+</b></td><td>±</td><td>−</td><td>−</td><td>+</td></tr>
         </tbody>
       </table></div>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">IMViC</span> <b>I</b>ndole · <b>M</b>ethyl red · <b>V</b>oges-Proskauer · <b>C</b>itrate. <i>E. coli</i> = <b>+ + − −</b>; <i>Klebsiella/Enterobacter</i> = <b>− − + +</b>. That single contrast answers most viva questions on Enterobacteriaceae.</div>
-      <div class="item-fix" style="margin-top:1mm; font-size:7.1pt"><span class="badge-fix">Fixed (Was Error)</span><b>*<i>M. haemolytica</i> Lac = v (variable/slow):</b> grows on MacConkey (unlike <i>P. multocida</i>) as small pinpoint pinkish/pale colonies, but tube lactose fermentation is slow/variable. <span class="was-err">(Earlier PDF &amp; table marked Lac unconditionally +)</span></div>
+      <div style="margin-top:1mm; font-size:7.1pt"><b>*<i>M. haemolytica</i> Lac = v (variable/slow):</b> grows on MacConkey (unlike <i>P. multocida</i>) as small pinpoint pinkish/pale colonies, but tube lactose fermentation is slow/variable.</div>
     </div>
 
     <div class="mod m-amber">
@@ -1593,7 +1506,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <li><b>Disease:</b> leptospiraemia → fever, haemoglobinuria ("red water"), jaundice, <b>abortion &amp; agalactia (milk drop syndrome, flabby-bag)</b>, interstitial nephritis, recurrent uveitis (periodic ophthalmia) in horses. Man: Weil's disease — occupational zoonosis of paddy workers, sewer workers, veterinarians.</li>
         <li><b>Diagnosis:</b> <b>MAT</b> (microscopic agglutination test — reference standard, titre ≥1:100 or 4-fold rise), dark-field of fresh urine, ELISA, PCR (<i>lipL32</i>, 16S). Treat with streptomycin/oxytetracycline; vaccines are <b>serovar-specific bacterins</b>.</li>
         <li><b>Others:</b> <i>Borrelia burgdorferi</i> — Lyme disease, <i>Ixodes</i> tick, erythema migrans, lameness in dogs; <i>B. anserina</i> — avian spirochaetosis (fowl tick <i>Argas</i>). <i>Treponema pallidum</i> — syphilis (non-cultivable). <b><i>Brachyspira hyodysenteriae</i></b> — <b>swine dysentery</b>, mucohaemorrhagic colitis, strongly β-haemolytic anaerobe.</li>
-        <li class="item-new"><span class="badge-new">Newly Added</span><b>Additional vet spirochaetes (t30):</b> <i>Treponema paraluiscuniculi</i> = rabbit venereal spirochaetosis ("vent disease"); <i>Treponema</i> spp. = bovine digital dermatitis; <i>Borrelia theileri</i> = bovine tick-borne borreliosis (<i>Rhipicephalus</i>).</li>
+        <li><b>Additional vet spirochaetes:</b> <i>Treponema paraluiscuniculi</i> = rabbit venereal spirochaetosis ("vent disease"); <i>Treponema</i> spp. = bovine digital dermatitis; <i>Borrelia theileri</i> = bovine tick-borne borreliosis (<i>Rhipicephalus</i>).</li>
       </ul>
     </div>
   </div>
@@ -1617,15 +1530,15 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <tbody>
           <tr><th><i>Anaplasma marginale</i></th><td>Ticks (<i>Rhipicephalus</i>, <i>Hyalomma</i>), fomites, needles</td><td><b>Bovine anaplasmosis</b> — marginal inclusion in RBC on Giemsa, severe anaemia <b>without haemoglobinuria</b>, icterus</td></tr>
           <tr><th><i>Ehrlichia canis</i></th><td><i>Rhipicephalus sanguineus</i></td><td>Canine monocytic ehrlichiosis — morulae in monocytes, thrombocytopenia, epistaxis ("tracker dog disease")</td></tr>
-          <tr><th><i>Coxiella burnetii</i></th><td><b>Aerosol</b> from birth fluids; ticks; extremely resistant spore-like form</td><td><b>Q fever</b> — abortion in small ruminants; <b>zoonosis, very low infective dose</b>; phase I/II antigenic variation; survives pasteurisation poorly-done</td></tr>
+          <tr><th><i>Coxiella burnetii</i></th><td><b>Aerosol</b> from birth fluids; ticks; extremely resistant spore-like form</td><td><b>Q fever</b> — abortion in small ruminants; <b>zoonosis, very low infective dose</b>; phase I/II antigenic variation; survives inadequate pasteurisation</td></tr>
           <tr><th><i>Neorickettsia risticii</i></th><td>Trematode in aquatic insects</td><td>Potomac horse fever — colitis</td></tr>
-          <tr class="row-new"><th><span class="badge-new">Newly Added</span><i>E. ruminantium</i> / <i>A. phagocytophilum</i> / <i>N. helminthoeca</i></th><td><i>Amblyomma</i> tick / <i>Ixodes</i> tick / <i>Nanophyetus</i> fluke</td><td><b>Heartwater (cowdriosis)</b> in ruminants · <b>Tick-borne fever</b> (neutrophil morulae) · <b>Salmon poisoning</b> in dogs</td></tr>
+          <tr><th><i>E. ruminantium</i> / <i>A. phagocytophilum</i> / <i>N. helminthoeca</i></th><td><i>Amblyomma</i> tick / <i>Ixodes</i> tick / <i>Nanophyetus</i> fluke</td><td><b>Heartwater (cowdriosis)</b> in ruminants · <b>Tick-borne fever</b> (neutrophil morulae) · <b>Salmon poisoning</b> in dogs</td></tr>
           <tr><th><i>Rickettsia</i> spp.</th><td>Ticks, lice, fleas, mites</td><td>Spotted fever &amp; typhus groups; <b>Weil-Felix</b> heterophile test</td></tr>
           <tr><th><i>Chlamydia abortus</i>, <i>C. psittaci</i></th><td>Inhalation, ingestion</td><td><b>Enzootic abortion of ewes</b>; <b>psittacosis/ornithosis</b> in birds &amp; man; <i>C. felis</i> conjunctivitis; <i>C. pecorum</i> polyarthritis</td></tr>
         </tbody>
       </table>
-      <div class="mnem" style="margin-top:1.2mm"><span class="key">Chlamydial cycle</span> <b>Elementary body</b> = small, rigid, <b>infectious, metabolically inert</b> (the "spore") → endocytosis → reorganises into <b>Reticulate body</b> = larger, fragile, <b>non-infectious but dividing</b> → back to EB → release. Inclusions stained by Giemsa, <b>Gimenez</b>, Machiavello. <i>Chlamydia</i> and classical Rickettsiales are <b>obligate intracellular</b> (grown in eggs, cell culture or lab animals; <i>Coxiella</i> can also grow in cell-free ACCM).</div>
-      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b><i>Chlamydia</i> vs <i>Chlamydophila</i> (t33):</b> Split in 1999 into <i>Chlamydia</i> (<i>C. trachomatis, C. suis, C. muridarum</i>) and <i>Chlamydophila</i> (<i>C. abortus, C. psittaci, C. felis, C. pecorum</i>), then reunified into single genus <i>Chlamydia</i> (2015) — both names still appear in VCI exams.</div>
+      <div class="mnem" style="margin-top:1.2mm"><span class="key">Chlamydial cycle</span> <b>Elementary body</b> = small, rigid, <b>infectious, metabolically inert</b> (the "spore") → endocytosis → reorganises into <b>Reticulate body</b> = larger, fragile, <b>non-infectious but dividing</b> → back to EB → release. Inclusions stained by Giemsa, <b>Gimenez</b>, Macchiavello. <i>Chlamydia</i> and classical Rickettsiales are <b>obligate intracellular</b> (grown in eggs, cell culture or lab animals; <i>Coxiella</i> can also grow in cell-free ACCM).</div>
+      <div style="margin-top:1mm; font-size:7.2pt"><b><i>Chlamydia</i> vs <i>Chlamydophila</i>:</b> Split in 1999 into <i>Chlamydia</i> (<i>C. trachomatis, C. suis, C. muridarum</i>) and <i>Chlamydophila</i> (<i>C. abortus, C. psittaci, C. felis, C. pecorum</i>), then reunified into single genus <i>Chlamydia</i> (2015) — both names still appear in VCI exams.</div>
     </div>
   </div>
 
@@ -1638,8 +1551,8 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <div><b>Emerging bacteria</b><span>MRSA (LA-MRSA CC398), ESBL/carbapenemase <i>E. coli</i>, <i>Streptococcus suis</i>, <i>Campylobacter jejuni</i>, <i>Yersinia enterocolitica</i>, <i>Borrelia burgdorferi</i>, <i>Coxiella burnetii</i>, <i>Mycoplasma bovis</i></span></div>
         <div><b>Re-emerging in India</b><span>Anthrax (endemic belts of Odisha, Andhra, Karnataka, Tamil Nadu), brucellosis, bovine TB, glanders in equines, leptospirosis</span></div>
         <div><b>Transboundary bacterial</b><span>CBPP, CCPP, HS, anthrax, glanders, contagious agalactia, <i>Salmonella</i> Gallinarum</span></div>
-        <div><b>Bioterror agents (Cat A)</b><span><i>B. anthracis</i>, <i>Y. pestis</i>, <i>F. tularensis</i>, botulinum toxin</span></div>
-        <div><b>Control framework</b><span><b>One Health</b>; WOAH/FAO/WHO tripartite; NADCP &amp; NAP-AMR in India; disease-free zoning &amp; compartmentalisation; risk analysis, surveillance, biosecurity, ring vaccination, stamping out</span></div>
+        <div><b>Bioterror agents (Cat A)</b><span><i>B. anthracis</i>, <i>Y. pestis</i>, <i>Francisella tularensis</i>, botulinum toxin</span></div>
+        <div><b>Control framework</b><span><b>One Health</b>; WOAH/FAO/WHO/UNEP Quadripartite; NADCP &amp; NAP-AMR in India; disease-free zoning &amp; compartmentalisation; risk analysis, surveillance, biosecurity, ring vaccination, stamping out</span></div>
       </div>
     </div>
 

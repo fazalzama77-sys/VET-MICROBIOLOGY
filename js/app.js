@@ -1912,7 +1912,7 @@ var app = (function () {
       pages: 26,
       topics: 34,
       passTime: "30 min pass",
-      sizeLabel: "1.32 MB",
+      sizeLabel: "1.21 MB",
       summary: "All 34 syllabus topics compressed to six working sheets — diagrams, differentiating tables, one-liners and answer skeletons for Paper I, Unit 1.",
       sheetList: [
         "01 · Bacterial cell, staining, growth & microscopy (t01–t07)",
@@ -1920,7 +1920,7 @@ var app = (function () {
         "03 · Gram-positive cocci & non-sporing rods (t13–t16)",
         "04 · Spore-formers, acid-fast & filamentous bacteria (t17–t20)",
         "05 · Gram-negative enteric & respiratory rods (t21–t28)",
-        "06 · Anaerobes, spirochaetes & intracellular bacteria (t29–t34)"
+        "06 · Anaerobes, spirochaetes, cell-wall-deficient & obligate intracellular (t29–t34)"
       ]
     },
     {
@@ -1938,12 +1938,12 @@ var app = (function () {
       pages: 15,
       topics: 10,
       passTime: "20 min pass",
-      sizeLabel: "846 KB",
+      sizeLabel: "776 KB",
       summary: "All 10 syllabus topics on four working sheets — built around the key exam reflexes: microscopic picture, toxin-to-lesion pairing and diagnostic media.",
       sheetList: [
         "01 · Fungal cell, classification, growth & lab toolkit (t01–t02)",
         "02 · Yeasts (Candida, Cryptococcus, Malassezia) & dermatophytes (t03, t05)",
-        "03 · Moulds, dimorphic fungi, zygomycetes & mycetoma (t04, t06–t08)",
+        "03 · Moulds, dimorphic fungi, subcutaneous mycoses, zygomycetes & mycetoma (t04, t06–t08)",
         "04 · Mycotic mastitis & abortion, mycotoxicoses & antifungals (t09–t10)"
       ]
     },
@@ -1962,7 +1962,7 @@ var app = (function () {
       pages: 15,
       topics: 10,
       passTime: "20 min pass",
-      sizeLabel: "896 KB",
+      sizeLabel: "799 KB",
       summary: "All 10 syllabus topics on four working sheets — numbered process sequences, enzymes at each step, and answer-sheet diagrams for Paper I, Unit 3.",
       sheetList: [
         "01 · rDNA concept, enzyme toolkit, vectors & cloning cycle (t01–t02)",
@@ -1983,11 +1983,11 @@ var app = (function () {
       file: "revision-pdf/Unit-4-Immunology-and-Serology.pdf",
       filename: "Unit-4-Immunology-and-Serology.pdf",
       sheets: 5,
-      pages: 20,
+      pages: 21,
       topics: 19,
       passTime: "25 min pass",
-      sizeLabel: "953 KB",
-      summary: "All 19 syllabus topics on five working sheets — featuring the six core diagrams: antibody, complement cascade, antigen presentation, hypersensitivities, serology & vaccines.",
+      sizeLabel: "911 KB",
+      summary: "All 19 syllabus topics on five working sheets — six core diagrams (lymphoid organs, antibody, MHC, complement, serology, hybridoma) plus key summary tables (hypersensitivities, vaccines).",
       sheetList: [
         "01 · History, lymphoid organs & cells, innate vs acquired (t01–t03)",
         "02 · Antigens, haptens, adjuvants, Ig classes & diversity (t04–t08)",
@@ -2011,15 +2011,15 @@ var app = (function () {
       pages: 26,
       topics: 33,
       passTime: "30 min pass",
-      sizeLabel: "1.13 MB",
+      sizeLabel: "1.03 MB",
       summary: "All 33 syllabus topics on six working sheets — organised by viral genome type and family so structure, diagnosis and vaccines follow systematically.",
       sheetList: [
         "01 · General properties, structure, classification & cultivation (t01–t03, t08)",
-        "02 · Replication, CPE, pathogenesis, latency & oncogenesis (t04–t07)",
+        "02 · Replication, viral interactions, CPE, pathogenesis, latency & oncogenesis (t04–t07)",
         "03 · dsRNA & negative-sense RNA viruses (t09–t15)",
         "04 · Positive-sense RNA viruses & retroviruses (t16–t22)",
         "05 · Large DNA viruses: pox, asfar & herpesviruses (t23–t27)",
-        "06 · Small DNA viruses, prions & emerging infections (t28–t33)"
+        "06 · Small DNA viruses, prions, emerging & transboundary infections (t28–t33)"
       ]
     }
   ];
@@ -2064,10 +2064,18 @@ var app = (function () {
       var frame = el("#rev-reader-frame");
       if (d.type === "rev-ready") {
         if (Array.isArray(d.sheets)) revReaderState.sheetsMeta = d.sheets;
-        if (frame && d.height) frame.style.height = Math.max(420, d.height + 16) + "px";
+        if (frame && d.height) {
+          var nextH = Math.max(420, Math.round(d.height));
+          var curH = parseInt(frame.style.height, 10) || 0;
+          if (Math.abs(curH - nextH) > 2) frame.style.height = nextH + "px";
+        }
         syncRevFrameState();
       } else if (d.type === "rev-height") {
-        if (frame && d.height) frame.style.height = Math.max(420, d.height + 16) + "px";
+        if (frame && d.height) {
+          var nextH2 = Math.max(420, Math.round(d.height));
+          var curH2 = parseInt(frame.style.height, 10) || 0;
+          if (Math.abs(curH2 - nextH2) > 2) frame.style.height = nextH2 + "px";
+        }
       } else if (d.type === "rev-speak-text") {
         speakRevText(d.text || "");
       }

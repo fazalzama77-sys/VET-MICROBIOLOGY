@@ -225,6 +225,17 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
 /* ---------- PRINT ---------- */
 @media print{
   @page{size:A4; margin:9mm 8mm}
+  :root, :root[data-theme="dark"]{
+    --paper:#ffffff; --paper-2:#f6f7fa;
+    --ink:#131720; --ink-2:#3b4457; --ink-3:#68738a;
+    --rule:#d4dae6; --rule-2:#b7c0d2;
+    --blue:#1e40af; --blue-w:#eef3ff;
+    --malachite:#0f766e; --malachite-w:#e8f6f4;
+    --safranin:#b91c1c; --safranin-w:#fef0f0;
+    --fuchsin:#a21caf; --fuchsin-w:#fdf2fe;
+    --amber:#b45309; --amber-w:#fef6e7;
+    --violet:#5b21b6; --violet-w:#f3eeff;
+  }
   body{background:#fff; padding:0}
   .sheet{
     width:auto; min-height:0; margin:0; padding:0;
@@ -270,16 +281,6 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .bank{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
-@media print{
-  .toolbar{display:none!important}
-  .sheet{width:auto!important; min-height:0!important; padding:0!important; font-size:8.5pt!important}
-  .r-2{grid-template-columns:1fr 1fr!important}
-  .r-2a{grid-template-columns:1.35fr 1fr!important}
-  .r-2b{grid-template-columns:1fr 1.45fr!important}
-  .r-3{grid-template-columns:1fr 1fr 1fr!important}
-  .bank{grid-template-columns:1fr 1fr!important}
-  .bank.one{grid-template-columns:1fr!important}
-}
 
 /* ---------- PRINT-ONLY REFLOW VERSIONS OF THE WIDE DIAGRAMS ---------- */
 .print-alt{display:none}
@@ -364,79 +365,6 @@ svg text{font-family:"IBM Plex Sans Condensed",sans-serif}
   .pa-side{grid-template-columns:64mm 1fr; align-items:center}
   .pa-side > svg{margin:0!important}
 }
-
-/* ---------- AUDIT HIGHLIGHTS (FIXED ERRORS & NEWLY ADDED) ---------- */
-.badge-fix, .badge-new{
-  display:inline-block; vertical-align:middle;
-  font-family:"IBM Plex Mono",monospace; font-weight:700;
-  font-size:6pt; line-height:1.1; letter-spacing:.04em; text-transform:uppercase;
-  padding:.35mm 1.3mm; border-radius:.8mm; margin-right:1.2mm; white-space:nowrap;
-}
-.badge-fix{background:#fde8e8; color:#9b1c1c; border:.6pt solid #c81e1e}
-.badge-new{background:#def7ec; color:#03543f; border:.6pt solid #057a55}
-.was-err{display:inline; font-size:.9em; color:#9b1c1c; font-style:italic}
-.item-fix{
-  background:#fff5f5!important; border-left:2pt solid #c81e1e!important;
-  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
-}
-.item-new{
-  background:#f0fdf4!important; border-left:2pt solid #057a55!important;
-  padding:1mm 1.6mm!important; border-radius:0 1mm 1mm 0;
-}
-tr.row-fix > th, tr.row-fix > td{background:#fff5f5!important}
-tr.row-fix > th:first-child, tr.row-fix > td:first-child{border-left:2.4pt solid #c81e1e!important}
-tr.row-new > th, tr.row-new > td{background:#f0fdf4!important}
-tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid #057a55!important}
-.mod.is-new{
-  border-left-color:#057a55!important; background:#f3faf7;
-  padding:1.8mm 2.2mm 1.8mm 2.8mm; border-radius:0 1.2mm 1.2mm 0;
-}
-.mod.is-new > h3{color:#03543f!important}
-.errata-box{
-  margin-top:4mm; padding:2mm 2.8mm; border:.8pt solid #c81e1e;
-  background:#fff8f8; border-radius:1.2mm; font-size:7.4pt; line-height:1.35;
-}
-.errata-box b.title{
-  display:block; font-family:"IBM Plex Mono",monospace; font-size:7pt;
-  letter-spacing:.06em; text-transform:uppercase; color:#9b1c1c; margin-bottom:1mm;
-}
-.errata-box ul{margin:0; padding-left:4mm}
-.errata-box li{margin-bottom:.5mm}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
-  :root:not([data-theme="light"]) .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
-  :root:not([data-theme="light"]) .was-err{color:#fca5a5}
-  :root:not([data-theme="light"]) .item-fix,
-  :root:not([data-theme="light"]) tr.row-fix > th,
-  :root:not([data-theme="light"]) tr.row-fix > td{background:#2d1618!important}
-  :root:not([data-theme="light"]) .item-new,
-  :root:not([data-theme="light"]) tr.row-new > th,
-  :root:not([data-theme="light"]) tr.row-new > td,
-  :root:not([data-theme="light"]) .mod.is-new{background:#112921!important}
-  :root:not([data-theme="light"]) .mod.is-new > h3{color:#6ee7b7!important}
-  :root:not([data-theme="light"]) .errata-box{background:#281517; border-color:#ef4444}
-  :root:not([data-theme="light"]) .errata-box b.title{color:#fca5a5}
-}
-:root[data-theme="dark"] .badge-fix{background:#3b1818; color:#fca5a5; border-color:#ef4444}
-:root[data-theme="dark"] .badge-new{background:#12382b; color:#6ee7b7; border-color:#10b981}
-:root[data-theme="dark"] .was-err{color:#fca5a5}
-:root[data-theme="dark"] .item-fix,
-:root[data-theme="dark"] tr.row-fix > th,
-:root[data-theme="dark"] tr.row-fix > td{background:#2d1618!important}
-:root[data-theme="dark"] .item-new,
-:root[data-theme="dark"] tr.row-new > th,
-:root[data-theme="dark"] tr.row-new > td,
-:root[data-theme="dark"] .mod.is-new{background:#112921!important}
-:root[data-theme="dark"] .mod.is-new > h3{color:#6ee7b7!important}
-:root[data-theme="dark"] .errata-box{background:#281517; border-color:#ef4444}
-:root[data-theme="dark"] .errata-box b.title{color:#fca5a5}
-@media print{
-  .badge-fix, .badge-new{font-size:7.2pt!important; padding:.45mm 1.5mm!important}
-  .errata-box{font-size:9.2pt!important; padding:2.5mm 3.2mm!important}
-  .errata-box b.title{font-size:8.8pt!important}
-  .mod.is-new{padding:2.4mm 3mm 2.4mm 3.5mm!important}
-  .item-fix, .item-new{break-inside:avoid; page-break-inside:avoid}
-}
 </style>
 </head>
 
@@ -478,18 +406,6 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
     <span><i style="background:var(--fuchsin)"></i> Blotting &amp; hybridisation</span>
     <span><i style="background:var(--malachite)"></i> Sequencing &amp; informatics</span>
     <span><i style="background:var(--amber)"></i> Exam trap &amp; mnemonic</span>
-    <span><i style="background:#c81e1e"></i> Fixed (was error in earlier PDF)</span>
-    <span><i style="background:#057a55"></i> Newly added syllabus content</span>
-  </div>
-
-  <div class="errata-box">
-    <b class="title">Update Log vs. Earlier Printed PDF (28 Sep 2026) — Review Before Re-Printing</b>
-    <ul>
-      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 02:</b> Fixed blue-white screening SVG caption clipping (earlier PDF truncated at <i>"screens fo"</i>).</li>
-      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 03:</b> Western blot vet use — removed routine bluetongue serology (confirmed by c-ELISA/AGID/VNT); clarified Northern/Western pre-gel denaturation.</li>
-      <li><span class="badge-fix">Fixed (Was Error)</span> <b>Sheet 04:</b> Biosafety corrected (routine rabies diagnostics = BSL-2; FMD = BSL-3 Ag); CPCSEA updated to <b>CCSEA (formerly CPCSEA)</b>.</li>
-      <li><span class="badge-new">Newly Added</span> Prokaryotic vs eukaryotic expression hosts, pBR322 key map features, cDNA synthesis steps, <b>VTCC Hisar</b> repository, and CRISPR-Cas9 / RNAi short-note lines.</li>
-    </ul>
   </div>
 
   <div class="sheet-foot">
@@ -508,60 +424,60 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
 
   <div class="mod m-violet">
     <h3>Gene cloning — the six steps, in order <span class="kind">mechanism</span></h3>
-    <svg class="wide" viewBox="0 0 700 108" role="img" aria-label="Six steps of gene cloning from isolation of insert to expression of product">
+    <svg class="wide" viewBox="0 0 730 112" role="img" aria-label="Six steps of gene cloning from isolation of insert to expression of product">
       <g font-size="9">
-        <rect x="2" y="6" width="110" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
+        <rect x="2" y="6" width="112" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
         <text x="10" y="19" font-weight="700" fill="var(--violet)">1 · ISOLATE</text>
         <text x="10" y="30" fill="var(--ink-2)">Gene of interest —</text>
         <text x="10" y="40" fill="var(--ink-2)">genomic DNA, cDNA or PCR</text>
 
-        <rect x="120" y="6" width="110" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
-        <text x="128" y="19" font-weight="700" fill="var(--violet)">2 · CUT</text>
-        <text x="128" y="30" fill="var(--ink-2)">Same restriction enzyme on</text>
-        <text x="128" y="40" fill="var(--ink-2)">insert AND vector</text>
+        <rect x="122" y="6" width="112" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
+        <text x="130" y="19" font-weight="700" fill="var(--violet)">2 · CUT</text>
+        <text x="130" y="30" fill="var(--ink-2)">Same restriction enzyme on</text>
+        <text x="130" y="40" fill="var(--ink-2)">insert AND vector</text>
 
-        <rect x="238" y="6" width="110" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
-        <text x="246" y="19" font-weight="700" fill="var(--violet)">3 · LIGATE</text>
-        <text x="246" y="30" fill="var(--ink-2)">T4 DNA ligase + ATP,</text>
-        <text x="246" y="40" fill="var(--ink-2)">16 °C overnight → chimera</text>
+        <rect x="242" y="6" width="112" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
+        <text x="250" y="19" font-weight="700" fill="var(--violet)">3 · LIGATE</text>
+        <text x="250" y="30" fill="var(--ink-2)">T4 DNA ligase + ATP,</text>
+        <text x="250" y="40" fill="var(--ink-2)">16 °C overnight → chimera</text>
 
-        <rect x="356" y="6" width="110" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
-        <text x="364" y="19" font-weight="700" fill="var(--violet)">4 · INTRODUCE</text>
-        <text x="364" y="30" fill="var(--ink-2)">Transform competent host</text>
-        <text x="364" y="40" fill="var(--ink-2)">(CaCl₂ heat-shock / electro)</text>
+        <rect x="362" y="6" width="126" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
+        <text x="370" y="19" font-weight="700" fill="var(--violet)">4 · INTRODUCE</text>
+        <text x="370" y="30" fill="var(--ink-2)">Transform competent host</text>
+        <text x="370" y="40" fill="var(--ink-2)">(CaCl₂ heat-shock / electro)</text>
 
-        <rect x="474" y="6" width="110" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
-        <text x="482" y="19" font-weight="700" fill="var(--violet)">5 · SELECT</text>
-        <text x="482" y="30" fill="var(--ink-2)">Antibiotic marker +</text>
-        <text x="482" y="40" fill="var(--ink-2)">blue-white screening</text>
+        <rect x="496" y="6" width="112" height="40" rx="3" fill="var(--violet-w)" stroke="var(--violet)" stroke-width="1"/>
+        <text x="504" y="19" font-weight="700" fill="var(--violet)">5 · SELECT</text>
+        <text x="504" y="30" fill="var(--ink-2)">Antibiotic marker +</text>
+        <text x="504" y="40" fill="var(--ink-2)">blue-white screening</text>
 
-        <rect x="592" y="6" width="106" height="40" rx="3" fill="var(--ink)" stroke="none"/>
-        <text x="600" y="19" font-weight="700" fill="var(--paper)">6 · EXPRESS</text>
-        <text x="600" y="30" fill="var(--paper)">Induce, harvest &amp; purify</text>
-        <text x="600" y="40" fill="var(--paper)">the recombinant protein</text>
+        <rect x="616" y="6" width="112" height="40" rx="3" fill="var(--ink)" stroke="none"/>
+        <text x="624" y="19" font-weight="700" fill="var(--paper)">6 · EXPRESS</text>
+        <text x="624" y="30" fill="var(--paper)">Induce, harvest &amp; purify</text>
+        <text x="624" y="40" fill="var(--paper)">the recombinant protein</text>
 
         <g stroke="var(--violet)" stroke-width="1.2" fill="var(--violet)">
-          <line x1="112" y1="26" x2="120" y2="26"/><line x1="230" y1="26" x2="238" y2="26"/>
-          <line x1="348" y1="26" x2="356" y2="26"/><line x1="466" y1="26" x2="474" y2="26"/><line x1="584" y1="26" x2="592" y2="26"/>
+          <line x1="114" y1="26" x2="122" y2="26"/><line x1="234" y1="26" x2="242" y2="26"/>
+          <line x1="354" y1="26" x2="362" y2="26"/><line x1="488" y1="26" x2="496" y2="26"/><line x1="608" y1="26" x2="616" y2="26"/>
         </g>
 
         <!-- sticky vs blunt -->
-        <line x1="2" y1="56" x2="698" y2="56" stroke="var(--rule)" stroke-width=".7"/>
+        <line x1="2" y1="56" x2="728" y2="56" stroke="var(--rule)" stroke-width=".7"/>
         <text x="2" y="70" font-weight="700" fill="var(--amber)">STICKY (COHESIVE) ENDS</text>
         <g font-family="IBM Plex Mono" font-size="9" fill="var(--ink)">
-          <text x="2" y="84">5'-G     AATTC-3'</text>
-          <text x="2" y="95">3'-CTTAA     G-5'</text>
+          <text x="2" y="84" xml:space="preserve">5'-G     AATTC-3'</text>
+          <text x="2" y="95" xml:space="preserve">3'-CTTAA     G-5'</text>
         </g>
         <text x="150" y="84" font-size="8" fill="var(--ink-2)"><tspan font-style="italic">Eco</tspan>RI · staggered cut · self-anneal easily</text>
-        <text x="150" y="95" font-size="8" fill="var(--ink-2)">→ high ligation efficiency, directional cloning</text>
+        <text x="150" y="95" font-size="8" fill="var(--ink-2)">→ high ligation efficiency (two different enzymes give directional cloning)</text>
 
-        <text x="386" y="70" font-weight="700" fill="var(--amber)">BLUNT ENDS</text>
+        <text x="412" y="70" font-weight="700" fill="var(--amber)">BLUNT ENDS</text>
         <g font-family="IBM Plex Mono" font-size="9" fill="var(--ink)">
-          <text x="386" y="84">5'-GTT  AAC-3'</text>
-          <text x="386" y="95">3'-CAA  TTG-5'</text>
+          <text x="412" y="84" xml:space="preserve">5'-GTT  AAC-3'</text>
+          <text x="412" y="95" xml:space="preserve">3'-CAA  TTG-5'</text>
         </g>
-        <text x="510" y="84" font-size="8" fill="var(--ink-2)"><tspan font-style="italic">Hpa</tspan>I · straight cut · any blunt end joins</text>
-        <text x="510" y="95" font-size="8" fill="var(--ink-2)">any other → versatile but inefficient</text>
+        <text x="536" y="84" font-size="8" fill="var(--ink-2)"><tspan font-style="italic">Hpa</tspan>I · straight cut · any blunt end joins</text>
+        <text x="536" y="95" font-size="8" fill="var(--ink-2)">any other → versatile but inefficient</text>
       </g>
     </svg>
 <div class="print-alt">
@@ -575,7 +491,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
   </div>
   <div class="pa-cols">
     <div class="pa-box a"><b>STICKY (COHESIVE) ENDS</b><span class="pa-mono">5'-G     AATTC-3'
-3'-CTTAA     G-5'</span><i>Eco</i>RI &middot; staggered cut &middot; self-anneal easily &rarr; high ligation efficiency, directional cloning</div>
+3'-CTTAA     G-5'</span><i>Eco</i>RI &middot; staggered cut &middot; self-anneal easily &rarr; high ligation efficiency (two different enzymes give directional cloning)</div>
     <div class="pa-box a"><b>BLUNT ENDS</b><span class="pa-mono">5'-GTT  AAC-3'
 3'-CAA  TTG-5'</span><i>Hpa</i>I &middot; straight cut &middot; any blunt end joins any other &rarr; versatile but inefficient</div>
   </div>
@@ -608,7 +524,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
       <table>
         <thead><tr><th style="width:26%">Vector</th><th style="width:22%">Insert capacity</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><th>Plasmid<br><span class="mono" style="font-size:6.4pt">pBR322, pUC19</span></th><td class="num">up to ~10 kb</td><td>Workhorse. pUC19 has a <b>polylinker/MCS inside <i>lacZ</i></b> → blue-white screening</td></tr>
+          <tr><th>Plasmid<br><span class="mono" style="font-size:6.4pt">pBR322, pUC19</span></th><td class="num">up to ~10 kb</td><td>Workhorse. pUC19 has a <b>polylinker/MCS inside <i>lacZα</i></b> → α-complementation (blue-white screening)</td></tr>
           <tr><th>Bacteriophage λ</th><td class="num">10–23 kb</td><td>High efficiency by <i>in vitro</i> packaging; <b>insertion</b> vs <b>replacement</b> vectors; used for genomic libraries</td></tr>
           <tr><th>Cosmid</th><td class="num">35–45 kb</td><td>Plasmid + λ <b><i>cos</i> sites</b> — packaged like phage, replicates like a plasmid</td></tr>
           <tr><th>Phagemid</th><td class="num">~10 kb</td><td>Plasmid + f1 phage origin → produces ssDNA for sequencing/mutagenesis</td></tr>
@@ -621,7 +537,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         </tbody>
       </table>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Properties of an ideal vector</span> <b>1</b> Origin of replication (autonomous) · <b>2</b> One or more <b>selectable markers</b> · <b>3</b> Unique restriction sites in a polylinker · <b>4</b> Small size and high copy number · <b>5</b> Easy to isolate · <b>6</b> Able to enter the host efficiently. Six points, six marks.</div>
-      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>Expression hosts &amp; pBR322 (t02):</b> <b><i>E. coli</i></b> = high yield/cheap, forms <b>inclusion bodies</b>, lacks glycosylation; <b>yeast (<i>Pichia</i>) / baculovirus (Sf9) / CHO cells</b> give proper folding &amp; glycosylation (essential for viral glycoprotein vaccines). <b>pBR322 (4361 bp)</b> carries <i>ori</i>, <i>rop</i>, <i>amp</i><sup>R</sup> (<i>Pst</i>I site) &amp; <i>tet</i><sup>R</sup> (<i>Bam</i>HI, <i>Sal</i>I sites) + unique <i>Eco</i>RI/<i>Hind</i>III.</div>
+      <div class="mnem" style="margin-top:1mm; font-size:7.2pt"><b>Expression hosts &amp; pBR322:</b> <b><i>E. coli</i></b> = high yield/cheap, forms <b>inclusion bodies</b>, lacks glycosylation; <b>yeast (<i>Pichia</i>) / baculovirus (Sf9) / CHO cells</b> give proper folding &amp; glycosylation (essential for viral glycoprotein vaccines). <b>pBR322 (4361 bp)</b> carries <i>ori</i>, <i>rop</i>, <i>amp</i><sup>R</sup> (<i>Pst</i>I site) &amp; <i>tet</i><sup>R</sup> (<i>Bam</i>HI, <i>Sal</i>I sites) + unique <i>Eco</i>RI/<i>Hin</i>dIII.</div>
     </div>
   </div>
 
@@ -694,8 +610,8 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
 <section class="sheet">
   <div class="sheet-head">
     <span class="no">02</span>
-    <h2>Getting DNA In · Selecting It · Storing It in Libraries</h2>
-    <span class="sub">t03, t06–t07</span>
+    <h2>Getting DNA In · Selecting It · Storing It in Libraries · Probes</h2>
+    <span class="sub">t03, t06, t07</span>
   </div>
 
   <div class="row r-2a">
@@ -719,7 +635,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
 
     <div class="mod m-amber">
       <h3>Selection &amp; screening of recombinants <span class="kind">mechanism</span></h3>
-      <svg style="--pw:97mm" viewBox="0 0 200 124" role="img" aria-label="Blue white screening showing insertional inactivation of lacZ">
+      <svg style="--pw:97mm" viewBox="0 0 250 124" role="img" aria-label="Blue white screening showing insertional inactivation of lacZ alpha">
         <g font-size="7.6">
           <circle cx="52" cy="40" r="34" fill="none" stroke="var(--ink-3)" stroke-width="1.1"/>
           <g fill="#2f6fd0"><circle cx="38" cy="28" r="4"/><circle cx="64" cy="30" r="4"/><circle cx="44" cy="52" r="4"/><circle cx="66" cy="52" r="4"/></g>
@@ -728,16 +644,16 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <text x="18" y="95" fill="var(--ink-2)">+ ampicillin</text>
 
           <text x="100" y="20" font-weight="700" fill="#2f6fd0">BLUE colony</text>
-          <text x="100" y="30" fill="var(--ink-2)">Intact <tspan font-style="italic">lacZ</tspan> → β-galactosidase</text>
+          <text x="100" y="30" fill="var(--ink-2)">Intact <tspan font-style="italic">lacZα</tspan> → β-galactosidase</text>
           <text x="100" y="39" fill="var(--ink-2)">cleaves X-gal → blue dye</text>
           <text x="100" y="48" fill="var(--ink-2)"><tspan font-weight="600">= vector re-ligated, NO insert</tspan></text>
 
           <text x="100" y="66" font-weight="700" fill="var(--ink)">WHITE colony</text>
-          <text x="100" y="76" fill="var(--ink-2)">Insert interrupts <tspan font-style="italic">lacZ</tspan> —</text>
+          <text x="100" y="76" fill="var(--ink-2)">Insert interrupts <tspan font-style="italic">lacZα</tspan> —</text>
           <text x="100" y="85" fill="var(--ink-2)"><tspan font-weight="600">insertional inactivation</tspan></text>
           <text x="100" y="94" fill="var(--ink-2)"><tspan font-weight="600">= RECOMBINANT — pick this</tspan></text>
 
-          <line x1="6" y1="102" x2="196" y2="102" stroke="var(--rule)" stroke-width=".7"/>
+          <line x1="6" y1="102" x2="246" y2="102" stroke="var(--rule)" stroke-width=".7"/>
           <text x="6" y="111" fill="var(--ink-2)">Ampicillin first selects <tspan font-weight="600">any transformant</tspan>;</text>
           <text x="6" y="120" fill="var(--ink-2)">X-gal then screens for the <tspan font-weight="600">recombinant</tspan> among them.</text>
         </g>
@@ -769,7 +685,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         </tbody>
       </table>
       <div class="mnem" style="margin-top:1.2mm"><span class="key">Library completeness</span> Number of clones needed <b>N = ln(1 − P) / ln(1 − f)</b>, where P is the desired probability and f the fraction of the genome per insert. The practical point to state: a genomic library must contain enough <b>overlapping</b> clones that every sequence is represented at least once — that is why partial digestion is used.</div>
-      <div class="item-new" style="margin-top:1mm; font-size:7.2pt"><span class="badge-new">Newly Added</span><b>cDNA synthesis sequence (t07):</b> Isolate poly(A)⁺ mRNA → anneal <b>oligo-dT primer</b> → <b>reverse transcriptase</b> makes 1st-strand cDNA → <b>RNase H / alkali</b> nicks/removes RNA → <b>DNA Pol I (Klenow)</b> makes 2nd strand → <b>S1 nuclease</b> trims hairpin → ligate linkers &amp; clone.</div>
+      <div class="mnem" style="margin-top:1mm; font-size:7.2pt"><b>cDNA synthesis sequence:</b> Isolate poly(A)⁺ mRNA → anneal <b>oligo-dT primer</b> → <b>reverse transcriptase</b> makes 1st-strand cDNA → <b>Gubler–Hoffman: RNase H</b> nicks RNA → intact <b>DNA Pol I (5′→3′ exo) + T4 DNA ligase</b> (or classical hairpin: alkali removes RNA → <b>Klenow</b> extends 3′ hairpin → <b>S1 nuclease</b> trims hairpin) → ligate linkers &amp; clone.</div>
     </div>
 
     <div class="mod m-fuchsin">
@@ -811,7 +727,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <tr><td>DNA delivery by gold particles</td><td>Biolistics / gene gun</td></tr>
           <tr><td>Substrate in blue-white screening</td><td>X-gal (inducer IPTG)</td></tr>
           <tr><td>Colour of a recombinant colony</td><td>White</td></tr>
-          <tr><td>Gene inactivated by the insert</td><td><i>lacZ</i></td></tr>
+          <tr><td>Gene inactivated by the insert</td><td><i>lacZα</i> (α-complementation)</td></tr>
           <tr><td>Library without introns</td><td>cDNA library</td></tr>
           <tr><td>Primer used to make cDNA</td><td>Oligo-dT</td></tr>
           <tr><td>Commonest non-radioactive label</td><td>Digoxigenin / biotin</td></tr>
@@ -839,39 +755,41 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
 
   <div class="mod m-safranin">
     <h3>PCR — the cycle, the components, the reading <span class="kind">mechanism</span></h3>
-    <svg class="wide" viewBox="0 0 700 116" role="img" aria-label="The three temperature steps of a PCR cycle and exponential amplification">
+    <svg class="wide" viewBox="0 0 760 132" role="img" aria-label="The three temperature steps of a PCR cycle and exponential amplification">
       <g font-size="9">
-        <rect x="4" y="6" width="150" height="52" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width="1"/>
+        <rect x="4" y="6" width="148" height="52" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width="1"/>
         <text x="12" y="20" font-weight="700" fill="var(--safranin)">1 · DENATURATION</text>
         <text x="12" y="32" font-family="IBM Plex Mono" fill="var(--ink)">94–95 °C · 30 s</text>
         <text x="12" y="44" fill="var(--ink-2)">Hydrogen bonds break;</text>
         <text x="12" y="54" fill="var(--ink-2)">dsDNA → two single strands</text>
 
-        <rect x="162" y="6" width="150" height="52" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width="1"/>
-        <text x="170" y="20" font-weight="700" fill="var(--safranin)">2 · ANNEALING</text>
-        <text x="170" y="32" font-family="IBM Plex Mono" fill="var(--ink)">50–60 °C · 30 s</text>
-        <text x="170" y="44" fill="var(--ink-2)">Primers bind. <tspan font-weight="600">The step that</tspan></text>
-        <text x="170" y="54" fill="var(--ink-2)"><tspan font-weight="600">decides specificity</tspan> — set 5 °C below T<tspan font-size="6" dy="2">m</tspan></text>
+        <rect x="160" y="6" width="170" height="52" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width="1"/>
+        <text x="168" y="20" font-weight="700" fill="var(--safranin)">2 · ANNEALING</text>
+        <text x="168" y="32" font-family="IBM Plex Mono" fill="var(--ink)">50–60 °C · 30 s</text>
+        <text x="168" y="44" fill="var(--ink-2)">Primers bind. <tspan font-weight="600">The step that</tspan></text>
+        <text x="168" y="54" fill="var(--ink-2)"><tspan font-weight="600">decides specificity</tspan> — set 5 °C below T<tspan font-size="6" dy="2">m</tspan></text>
 
-        <rect x="320" y="6" width="150" height="52" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width="1"/>
-        <text x="328" y="20" font-weight="700" fill="var(--safranin)">3 · EXTENSION</text>
-        <text x="328" y="32" font-family="IBM Plex Mono" fill="var(--ink)">72 °C · 1 min per kb</text>
-        <text x="328" y="44" fill="var(--ink-2)">Taq adds dNTPs 5'→3';</text>
-        <text x="328" y="54" fill="var(--ink-2)">final extension 72 °C / 5–10 min</text>
+        <rect x="338" y="6" width="152" height="52" rx="3" fill="var(--safranin-w)" stroke="var(--safranin)" stroke-width="1"/>
+        <text x="346" y="20" font-weight="700" fill="var(--safranin)">3 · EXTENSION</text>
+        <text x="346" y="32" font-family="IBM Plex Mono" fill="var(--ink)">72 °C · 1 min per kb</text>
+        <text x="346" y="44" fill="var(--ink-2)">Taq adds dNTPs 5'→3';</text>
+        <text x="346" y="54" fill="var(--ink-2)">final extension 72 °C / 5–10 min</text>
 
-        <path d="M154 32 h8 M312 32 h8" stroke="var(--safranin)" stroke-width="1.2"/>
-        <path d="M470 32 q22 0 22 20 q0 20 -240 20 q-248 0 -248 -20 q0 -20 22 -20" fill="none" stroke="var(--safranin)" stroke-width="1" stroke-dasharray="4 3"/>
-        <text x="212" y="80" font-size="8" fill="var(--safranin)" font-weight="600">repeat 25–40 cycles → 2ⁿ copies (exponential)</text>
+        <path d="M152 32 h8 M330 32 h8" stroke="var(--safranin)" stroke-width="1.2"/>
+        <path d="M414 58 v14 H78 v-14" fill="none" stroke="var(--safranin)" stroke-width="1" stroke-dasharray="4 3"/>
+        <polygon points="75,63 78,58 81,63" fill="var(--safranin)"/>
+        <text x="168" y="83" font-size="8" fill="var(--safranin)" font-weight="600">repeat 25–40 cycles → 2ⁿ copies (exponential)</text>
 
-        <rect x="484" y="6" width="212" height="52" rx="3" fill="none" stroke="var(--ink-3)" stroke-width=".9"/>
-        <text x="492" y="19" font-weight="700" fill="var(--ink)">REACTION MIX — name all seven</text>
-        <text x="492" y="30" fill="var(--ink-2)">Template DNA · forward &amp; reverse primers (18–25 nt)</text>
-        <text x="492" y="40" fill="var(--ink-2)">dNTPs · <tspan font-weight="600">Taq polymerase</tspan> · <tspan font-weight="600">MgCl₂ (cofactor)</tspan></text>
-        <text x="492" y="50" fill="var(--ink-2)">10× buffer (KCl, Tris pH 8.3) · nuclease-free water</text>
+        <rect x="500" y="6" width="256" height="52" rx="3" fill="none" stroke="var(--ink-3)" stroke-width=".9"/>
+        <text x="508" y="19" font-weight="700" fill="var(--ink)">REACTION MIX — name all seven</text>
+        <text x="508" y="30" fill="var(--ink-2)">Template DNA · forward &amp; reverse primers (18–25 nt)</text>
+        <text x="508" y="40" fill="var(--ink-2)">dNTPs · <tspan font-weight="600">Taq polymerase</tspan> · <tspan font-weight="600">MgCl₂ (cofactor)</tspan></text>
+        <text x="508" y="50" fill="var(--ink-2)">10× buffer (KCl, Tris pH 8.3) · nuclease-free water</text>
 
-        <line x1="4" y1="90" x2="696" y2="90" stroke="var(--rule)" stroke-width=".7"/>
+        <line x1="4" y1="90" x2="756" y2="90" stroke="var(--rule)" stroke-width=".7"/>
         <text x="4" y="102" font-size="8" fill="var(--ink-2)"><tspan font-weight="700" fill="var(--amber)">READING THE GEL:</tspan> run the product on <tspan font-weight="600">agarose + ethidium bromide</tspan> beside a <tspan font-weight="600">100 bp ladder</tspan>. A band of the expected size = positive.</text>
-        <text x="4" y="112" font-size="8" fill="var(--ink-2)">Always run a <tspan font-weight="600">positive control</tspan> (known DNA), a <tspan font-weight="600">negative/no-template control</tspan> (detects contamination) and an <tspan font-weight="600">internal control</tspan> (detects inhibitors). Nucleic acid migrates <tspan font-weight="600">cathode → anode</tspan> because the phosphate backbone is negatively charged.</text>
+        <text x="4" y="114" font-size="8" fill="var(--ink-2)">Always run a <tspan font-weight="600">positive control</tspan> (known DNA), a <tspan font-weight="600">negative/no-template control</tspan> (detects contamination) and an <tspan font-weight="600">internal control</tspan></text>
+        <text x="4" y="125" font-size="8" fill="var(--ink-2)">(detects inhibitors). Nucleic acid migrates <tspan font-weight="600">cathode → anode</tspan> because the phosphate backbone is negatively charged.</text>
       </g>
     </svg>
 <div class="print-alt">
@@ -921,10 +839,10 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
           <tr><th>Transfer</th><td>Capillary, vacuum or electroblotting</td><td>Capillary</td><td><b>Electroblotting</b></td></tr>
           <tr><th>Detected with</th><td>Labelled <b>DNA probe</b></td><td>Labelled <b>DNA/RNA probe</b></td><td><b>Antibody</b> + enzyme-labelled conjugate</td></tr>
           <tr><th>Tells you</th><td>Is the gene present? How many copies? Is it rearranged?</td><td>Is the gene <b>expressed</b>, and how much?</td><td>Is the <b>protein</b> present, and what size?</td></tr>
-          <tr class="row-fix"><th><span class="badge-fix">Fixed (Was Error)</span>Vet use</th><td>RFLP typing, transgene confirmation, IS<i>900</i> in Johne's</td><td>Viral mRNA, expression studies</td><td><b>Confirmatory test for BSE/scrapie (PrP<sup>Sc</sup>)</b>, EIA, FIV/BIV confirmation <span class="was-err">(Earlier PDF included bluetongue serology; bluetongue is confirmed by c-ELISA / AGID / VNT)</span></td></tr>
+          <tr><th>Vet use</th><td>RFLP typing, transgene confirmation, IS<i>900</i> in Johne's</td><td>Viral mRNA, expression studies</td><td><b>Confirmatory test for BSE/scrapie (PrP<sup>Sc</sup>)</b>, EIA, FIV/BIV confirmation (bluetongue serology uses c-ELISA / AGID / VNT)</td></tr>
         </tbody>
       </table>
-      <div class="mnem" style="margin-top:1.2mm"><span class="key">Order to write the steps</span> <b>Southern: Extract → digest → separate → denature → transfer → immobilise (bake/UV) → hybridise → wash → detect.</b> (Note: Northern &amp; Western <b>denature before separation</b>, and Western membranes are <b>not</b> baked/UV-cross-linked — they are blocked before antibody probing). <b>South-West blot</b> = DNA-binding protein; <b>Eastern blot</b> = post-translational modification; <b>dot blot</b> = no separation step at all.</div>
+      <div class="mnem" style="margin-top:1.2mm"><span class="key">Order to write the steps</span> <b>Southern: Extract → digest → separate → denature → transfer → immobilise (bake/UV) → hybridise → wash → detect.</b> (Note: Northern &amp; Western <b>denature before separation</b>, and Western membranes are <b>not</b> baked/UV-cross-linked — they are blocked before antibody probing). <b>Southwestern blot</b> = DNA-binding protein; <b>Eastern blot</b> = post-translational modification; <b>dot blot</b> = no separation step at all.</div>
     </div>
   </div>
 
@@ -976,7 +894,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
 <section class="sheet">
   <div class="sheet-head">
     <span class="no">04</span>
-    <h2>Sequencing, Fingerprinting, Bioinformatics &amp; Regulation</h2>
+    <h2>Sequencing, Fingerprinting, Bioinformatics, IPR &amp; Regulation</h2>
     <span class="sub">t08–t10</span>
   </div>
 
@@ -986,7 +904,7 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
       <ul class="k" style="font-size:7.4pt">
         <li><b>Sanger dideoxy chain-termination method (1977)</b> — the one to describe. Template + primer + DNA polymerase + all four dNTPs + a small proportion of one <b>dideoxynucleotide (ddNTP)</b>. The ddNTP lacks the <b>3′-OH</b>, so once it is incorporated no further phosphodiester bond can form and the chain stops. The result is a nested set of fragments differing by one base, resolved on a denaturing polyacrylamide gel or by <b>capillary electrophoresis</b>; the sequence is read from the smallest fragment upward. Modern automated version uses <b>four different fluorescent dyes on the four ddNTPs in a single tube</b>, read as an electropherogram.</li>
         <li><b>Maxam-Gilbert chemical cleavage method</b> — base-specific chemical modification and cleavage; historically important, now obsolete because it uses hazardous chemicals.</li>
-        <li><b>Next-generation sequencing (NGS)</b> — massively parallel, millions of reads at once. <b>Illumina</b> (sequencing by synthesis, reversible terminators, short accurate reads), <b>Ion Torrent</b> (detects H⁺ release, semiconductor), <b>PacBio</b> and <b>Oxford Nanopore</b> (single molecule, very long reads, portable). Applications: whole-genome sequencing of pathogens, metagenomics of the rumen and gut microbiome, virus discovery, transcriptomics (RNA-seq), outbreak tracing at single-nucleotide resolution.</li>
+        <li><b>Next-generation sequencing (NGS)</b> — massively parallel, millions of reads at once. <b>Illumina</b> (sequencing by synthesis, reversible terminators, short accurate reads), <b>Ion Torrent</b> (detects H⁺ release, semiconductor), <b>PacBio</b> (benchtop) and <b>Oxford Nanopore</b> (portable — MinION): single-molecule, very long reads. Applications: whole-genome sequencing of pathogens, metagenomics of the rumen and gut microbiome, virus discovery, transcriptomics (RNA-seq), outbreak tracing at single-nucleotide resolution.</li>
         <li><b>Sequencing workflow terms:</b> read, coverage/depth, contig, scaffold, assembly, annotation.</li>
       </ul>
       <div class="trap" style="margin-top:1.2mm"><b>The one-line answer if asked "why does a ddNTP terminate the chain?"</b> — because it has no 3′-hydroxyl group, so the next nucleotide's 5′-phosphate has nothing to bond to.</div>
@@ -1024,9 +942,9 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
         <div><b>Alignment</b><span><b>ClustalW/Omega, MUSCLE, MAFFT</b> for multiple alignment; pairwise by Needleman-Wunsch (global) and Smith-Waterman (local)</span></div>
         <div><b>Phylogeny</b><span><b>MEGA</b>; neighbour-joining, maximum likelihood, maximum parsimony; <b>bootstrap value</b> shows branch reliability</span></div>
         <div><b>Primer design</b><span>Primer3, Primer-BLAST; check for self-complementarity, GC 40–60%, similar T<sub>m</sub></span></div>
-        <div class="item-new"><b><span class="badge-new">Newly Added</span>Gene banks / repositories (t09)</b><span><i>ex situ</i> conservation of germplasm, semen, embryos and DNA — <b>NBAGR Karnal</b> for animal genetic resources in India; <b>NBPGR</b> for plants; <b>VTCC (Hisar)</b> for veterinary microbial cultures; cryobanks for indigenous breeds</span></div>
+        <div><b>Gene banks / repositories</b><span><i>ex situ</i> conservation of germplasm, semen, embryos and DNA — <b>NBAGR Karnal</b> for animal genetic resources in India; <b>NBPGR</b> for plants; <b>VTCC (Hisar)</b> for veterinary microbial cultures; cryobanks for indigenous breeds</span></div>
       </div>
-      <div class="trap" style="margin-top:1.2mm"><b>Common exam question:</b> "How would you identify an unknown bacterial isolate using bioinformatics?" — amplify and sequence the <b>16S rRNA gene</b> → clean and assemble the read → <b>BLASTn against GenBank</b> → accept the top hit only if identity is <b>&gt;97–99%</b> with good query coverage → confirm by building a phylogenetic tree with reference sequences in MEGA with bootstrap support.</div>
+      <div class="trap" style="margin-top:1.2mm"><b>Common exam question:</b> "How would you identify an unknown bacterial isolate using bioinformatics?" — amplify and sequence the <b>16S rRNA gene</b> → clean and assemble the read → <b>BLASTn against GenBank</b> → accept the top hit only if identity is <b>&gt;97% (≥98.7% modern)</b> with good query coverage → confirm by building a phylogenetic tree with reference sequences in MEGA with bootstrap support.</div>
     </div>
 
     <div class="mod m-amber">
@@ -1034,16 +952,16 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
       <div class="bank one">
         <div><b>IPR</b><span>Legal rights over creations of the mind — <b>patent, copyright, trademark, trade secret, geographical indication, plant breeders' rights</b></span></div>
         <div><b>Patent</b><span>Exclusive right for <b>20 years</b> from filing, in exchange for full public disclosure. Three tests: <b>novelty, inventive step (non-obviousness) and industrial applicability</b></span></div>
-        <div><b>Not patentable in India</b><span>Section 3 of the Patents Act — a mere discovery of a living thing or a naturally occurring substance, plants and animals in whole or in part, and traditional knowledge. <b>Processes and genetically engineered micro-organisms are patentable</b></span></div>
+        <div><b>Not patentable in India</b><span>Section 3 of the Patents Act — a mere discovery of a living thing or naturally occurring substance, plants and animals in whole or in part (Sec 3(j) excludes essentially biological processes), medicinal/surgical/diagnostic/therapeutic treatment processes (Sec 3(i)), and traditional knowledge. <b>Microbiological/industrial processes and engineered micro-organisms are patentable</b></span></div>
         <div><b>Landmark case</b><span><i>Diamond v. Chakrabarty</i>, 1980 — a genetically engineered oil-degrading <i>Pseudomonas</i> was held patentable in the USA, opening biotechnology patenting</span></div>
         <div><b>Budapest Treaty</b><span>Deposit of a micro-organism in a recognised depository (in India, <b>MTCC Chandigarh</b>) satisfies the disclosure requirement</span></div>
         <div><b>International</b><span><b>TRIPS</b> under WTO · <b>WIPO</b> · <b>Convention on Biological Diversity</b> (sovereign rights, access &amp; benefit sharing) · <b>Cartagena Protocol on Biosafety</b> (transboundary movement of LMOs)</span></div>
         <div><b>Indian law</b><span>Patents Act 1970 (amended 2005) · <b>Biological Diversity Act 2002</b> and NBA · Protection of Plant Varieties &amp; Farmers' Rights Act 2001</span></div>
-        <div><b>Indian regulatory tiers for GMOs</b><span>Rules 1989 under the Environment Protection Act 1986: <b>IBSC</b> (institute level) → <b>RCGM</b> (DBT) → <b>GEAC</b> (MoEF, apex approval) → SBCC and DLC for monitoring</span></div>
-        <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Animal ethics</b><span><b>CCSEA</b> (formerly CPCSEA) and the <b>IAEC</b> clear all animal experiments; the <b>3 Rs — Replacement, Reduction, Refinement</b>; Prevention of Cruelty to Animals Act 1960 <span class="was-err">(Earlier PDF used old name CPCSEA only)</span></span></div>
-        <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Biosafety levels</b><span><b>BSL-1</b> to <b>BSL-4</b>; routine rabies diagnostics run at <b>BSL-2</b> with vaccination/PPE (BSL-3 for aerosols), FMD requires <b>BSL-3 Ag</b> livestock containment, and BSL-4 handles the highest-risk agents. Biosafety cabinets Class I, II and III <span class="was-err">(Earlier PDF stated "FMD and rabies work needs BSL-3")</span></span></div>
+        <div><b>Indian regulatory tiers for GMOs</b><span>Rules 1989 under the Environment Protection Act 1986: <b>IBSC</b> (institute level) → <b>RCGM</b> (DBT) → <b>GEAC</b> (MoEFCC, apex approval) → SBCC and DLC for monitoring</span></div>
+        <div><b>Animal ethics</b><span><b>CCSEA</b> (formerly CPCSEA) and the <b>IAEC</b> clear all animal experiments; the <b>3 Rs — Replacement, Reduction, Refinement</b>; Prevention of Cruelty to Animals Act 1960</span></div>
+        <div><b>Biosafety levels</b><span><b>BSL-1</b> to <b>BSL-4</b>; routine rabies diagnostics run at <b>BSL-2</b> with vaccination/PPE (BSL-3 for aerosols), FMD requires <b>BSL-3 Ag</b> livestock containment, and BSL-4 handles the highest-risk agents. Biosafety cabinets Class I, II and III</span></div>
         <div><b>Ethical concerns to list</b><span>Animal welfare in transgenesis, biosafety and escape of GMOs, biopiracy of indigenous germplasm, antibiotic-resistance marker genes, food safety and labelling of GM feed, dual use and bioterrorism, equitable access</span></div>
-        <div class="item-new"><b><span class="badge-new">Newly Added</span>CRISPR-Cas9 &amp; RNAi (t01, t10)</b><span><b>CRISPR-Cas9:</b> guide RNA (sgRNA) directs Cas9 endonuclease to target DNA beside a <b>PAM sequence (NGG)</b> → double-strand break → NHEJ knockout or HDR knock-in (e.g. PRRS-resistant pigs). <b>RNAi (siRNA/miRNA):</b> RISC degrades complementary mRNA → sequence-specific gene silencing.</span></div>
+        <div><b>CRISPR-Cas9 &amp; RNAi</b><span><b>CRISPR-Cas9:</b> guide RNA (sgRNA) directs Cas9 endonuclease to target DNA beside a <b>PAM sequence (NGG)</b> → double-strand break → NHEJ knockout (e.g., <i>CD163</i> knockout PRRS-resistant pigs) or HDR knock-in (e.g., <i>POLLED</i> hornless / <i>NRAMP1</i> TB-resistant cattle). <b>RNAi (siRNA/miRNA):</b> RISC degrades complementary mRNA → sequence-specific gene silencing.</span></div>
       </div>
     </div>
   </div>
@@ -1062,10 +980,10 @@ tr.row-new > th:first-child, tr.row-new > td:first-child{border-left:2.4pt solid
       <div><b>Three primary sequence databases</b><span>GenBank · EMBL-ENA · DDBJ</span></div>
       <div><b>Most-used sequence search tool</b><span>BLAST — judge by E-value</span></div>
       <div><b>Software for phylogenetic trees</b><span>MEGA</span></div>
-      <div><b>Identity cut-off for species by 16S</b><span>&gt;97%</span></div>
+      <div><b>Identity cut-off for species by 16S</b><span>&gt;97% (≥98.7% modern)</span></div>
       <div><b>Term of a patent</b><span>20 years from filing</span></div>
       <div><b>Apex GMO regulator in India</b><span>GEAC</span></div>
-      <div class="item-fix"><b><span class="badge-fix">Fixed (Was Error)</span>Clears animal experiments in India</b><span>CCSEA (formerly CPCSEA) / IAEC</span></div>
+      <div><b>Clears animal experiments in India</b><span>CCSEA (formerly CPCSEA) / IAEC</span></div>
       <div><b>The three Rs</b><span>Replacement, Reduction, Refinement</span></div>
     </div>
     <div class="tags">

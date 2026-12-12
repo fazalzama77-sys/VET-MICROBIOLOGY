@@ -17,21 +17,25 @@
   }
   applyStoredTheme();
 
+  var RECALL_SEL = ".bank div > span, tbody tr > th ~ td, tbody tr > td:not(:first-child), .skel ol";
+  var lastPostedH = 0;
+
   var style = document.createElement("style");
   style.textContent = [
+    ".rev-embedded, .rev-embedded body { height: auto !important; min-height: 0 !important; }",
     ".rev-embedded body { background: transparent !important; padding: 0 0 12px !important; margin: 0 !important; }",
     ".rev-embedded .toolbar { display: none !important; }",
     ".rev-embedded .sheet { width: 100% !important; max-width: 100% !important; min-height: auto !important; margin: 0 auto 14px !important; border-radius: 12px; font-size: calc(9.5pt * var(--rev-scale, 1)) !important; }",
     ".rev-embedded .sheet.cover { padding-top: 12mm !important; padding-bottom: 12mm !important; }",
     ".rev-embedded .sheet-foot { margin-top: 4mm !important; }",
     ".rev-hidden-sheet { display: none !important; }",
-    "body.rev-recall-on .bank div > span, body.rev-recall-on tbody td, body.rev-recall-on .skel ol { filter: blur(5.5px); cursor: pointer; user-select: none; border-radius: 3px; transition: filter 160ms ease, background 160ms ease; }",
-    "body.rev-recall-on .bank div > span:hover, body.rev-recall-on tbody td:hover, body.rev-recall-on .skel ol:hover { background: var(--blue-w); }",
+    "body.rev-recall-on .bank div > span, body.rev-recall-on tbody tr > th ~ td, body.rev-recall-on tbody tr > td:not(:first-child), body.rev-recall-on .skel ol { filter: blur(5.5px); cursor: pointer; user-select: none; border-radius: 3px; transition: filter 160ms ease, background 160ms ease; }",
+    "body.rev-recall-on .bank div > span:hover, body.rev-recall-on tbody tr > th ~ td:hover, body.rev-recall-on tbody tr > td:not(:first-child):hover, body.rev-recall-on .skel ol:hover { background: var(--blue-w); }",
     "body.rev-recall-on .rev-revealed { filter: none !important; user-select: text !important; background: transparent !important; }",
     "body.rev-focus-active .rev-focus-miss { display: none !important; }",
     "body.rev-focus-active .row.rev-row-empty { display: none !important; }",
     "body.rev-focus-active .rev-focus-hit { border-left-width: 3pt !important; }",
-    "@media print { .rev-embedded body { background: #fff !important; padding: 0 !important; } .rev-hidden-sheet { display: block !important; } body.rev-recall-on .bank div > span, body.rev-recall-on tbody td, body.rev-recall-on .skel ol { filter: none !important; } body.rev-focus-active .rev-focus-miss, body.rev-focus-active .row.rev-row-empty { display: block !important; } }"
+    "@media print { .rev-embedded body { background: #fff !important; padding: 0 !important; } .rev-hidden-sheet { display: block !important; } body.rev-recall-on .bank div > span, body.rev-recall-on tbody tr > th ~ td, body.rev-recall-on tbody tr > td:not(:first-child), body.rev-recall-on .skel ol { filter: none !important; } body.rev-focus-active .rev-focus-miss, body.rev-focus-active .row.rev-row-empty { display: block !important; } }"
   ].join("\n");
   document.head.appendChild(style);
 
@@ -63,12 +67,20 @@
     } catch (e) {}
   }
 
-  function postHeight() {
-    if (!isEmbed) return;
-    var h = Math.max(
-      document.documentElement.scrollHeight || 0,
-      document.body ? document.body.scrollHeight : 0
+  function measureContentHeight() {
+    var visible = Array.prototype.slice.call(
+      document.querySelectorAll("section.sheet:not(.rev-hidden-sheet):not(.rev-focus-miss)")
     );
+    if (!visible.length) return 320;
+    var last = visible[visible.length - 1];
+    return Math.max(320, Math.ceil(last.getBoundingClientRect().bottom + (window.scrollY || 0) + 16));
+  }
+
+  function postHeight(force) {
+    if (!isEmbed) return;
+    var h = measureContentHeight();
+    if (!force && Math.abs(h - lastPostedH) <= 1) return;
+    lastPostedH = h;
     postToParent({ type: "rev-height", height: h });
   }
 
@@ -84,7 +96,7 @@
   function setRecallMode(enabled) {
     document.body.classList.toggle("rev-recall-on", !!enabled);
     if (enabled) {
-      var targets = document.querySelectorAll(".bank div > span, tbody td, .skel ol");
+      var targets = document.querySelectorAll(RECALL_SEL);
       Array.prototype.forEach.call(targets, function (el) {
         if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
         if (!el.getAttribute("title")) el.setAttribute("title", "Tap to reveal or re-hide");
@@ -148,7 +160,7 @@
     var parts = [];
     visibleSheets.forEach(function (sec) {
       var clone = sec.cloneNode(true);
-      Array.prototype.forEach.call(clone.querySelectorAll("svg, .sheet-foot, .rev-focus-miss, .rev-row-empty"), function (el) {
+      Array.prototype.forEach.call(clone.querySelectorAll("svg, .print-alt, .sheet-foot, .rev-focus-miss, .rev-row-empty"), function (el) {
         el.remove();
       });
       var txt = (clone.textContent || "").replace(/\s+/g, " ").trim();
@@ -159,14 +171,14 @@
 
   document.addEventListener("click", function (e) {
     if (!document.body.classList.contains("rev-recall-on")) return;
-    var target = e.target.closest(".bank div > span, tbody td, .skel ol");
+    var target = e.target.closest(RECALL_SEL);
     if (target) target.classList.toggle("rev-revealed");
   });
 
   document.addEventListener("keydown", function (e) {
     if (!document.body.classList.contains("rev-recall-on")) return;
     if (e.key === "Enter" || e.key === " ") {
-      var target = e.target.closest(".bank div > span, tbody td, .skel ol");
+      var target = e.target.closest(RECALL_SEL);
       if (target) {
         e.preventDefault();
         target.classList.toggle("rev-revealed");
@@ -185,9 +197,9 @@
       if ("recall" in d) setRecallMode(d.recall);
       if ("focus" in d) setFocusMode(d.focus);
       if ("zoom" in d) setZoom(d.zoom);
-      setTimeout(postHeight, 40);
+      setTimeout(function () { postHeight(true); }, 40);
     } else if (d.type === "rev-reveal-all") {
-      var targets = document.querySelectorAll(".bank div > span, tbody td, .skel ol");
+      var targets = document.querySelectorAll(RECALL_SEL);
       Array.prototype.forEach.call(targets, function (el) {
         el.classList.toggle("rev-revealed", !!d.revealed);
       });
@@ -200,14 +212,15 @@
 
   function init() {
     var meta = getSheetsMeta();
-    postHeight();
-    postToParent({ type: "rev-ready", sheets: meta, height: document.documentElement.scrollHeight });
+    var h = measureContentHeight();
+    lastPostedH = h;
+    postToParent({ type: "rev-ready", sheets: meta, height: h });
 
     if (typeof ResizeObserver !== "undefined" && document.body) {
-      var ro = new ResizeObserver(function () { postHeight(); });
+      var ro = new ResizeObserver(function () { postHeight(false); });
       ro.observe(document.body);
     }
-    window.addEventListener("resize", postHeight);
+    window.addEventListener("resize", function () { postHeight(true); });
   }
 
   if (document.readyState === "loading") {
