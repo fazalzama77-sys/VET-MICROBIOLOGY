@@ -2584,6 +2584,7 @@
       </div>
       <footer></footer>`;
     const $ = (s) => root.querySelector(s);
+    let retell;
     const canvas = $(".vr-stage canvas"),
       play = $(".vr-play"),
       slider = $("input"),
@@ -2608,6 +2609,7 @@
       last = 0,
       frame = 0,
       preview = !reduced;
+    let exploration=null;
     const tabs = story.map((item, i) => {
       const tab = document.createElement("button");
       tab.type = "button";
@@ -2652,7 +2654,7 @@
       }
       slider.value = time;
       const clock = time >= 60 ? "1:00" : "0:" + String(floor(time)).padStart(2, "0");
-      if ($("output").textContent !== clock) $("output").textContent = clock;
+      if ($(".vr-tools output").textContent !== clock) $(".vr-tools output").textContent = clock;
       const notes = render(
         story[scene],
         (time - scene * 12) / 12,
@@ -2688,10 +2690,11 @@
       });
       const main = labels[focus];
       const finished = time === 60 && !main;
-      const head = main ? main.name.replaceAll("|", " ") : finished ? "Remember this" : story[i][1];
-      const body = main ? main.detail : finished ? window.visualTakeaways[id] : story[i][3];
-      if ($("h3").textContent !== head) $("h3").textContent = head;
+      const head = main ? main.name.replaceAll("|", " ") : exploration?.result ?? (finished ? "Remember this" : story[i][1]);
+      const body = main ? main.detail : exploration?.why ?? (finished ? window.visualTakeaways[id] : story[i][3]);
+      if ($(".vr-note h3").textContent !== head) $(".vr-note h3").textContent = head;
       if ($(".vr-note p").textContent !== body) $(".vr-note p").textContent = body;
+      if(retell)retell.hidden=!finished||root.dataset.mode!=="tour";
     }
     function schedule() {
       if (!frame && visible && (playing || preview)) frame = requestAnimationFrame(tick);
@@ -2701,13 +2704,14 @@
       if (!root.isConnected || !visible || !(playing || preview)) return;
       if (!last) last = now;
       if (now - last >= 40) {
-        time = min(60, time + (now - last) / 1000);
+        const stop=exploration ? exploration.index * 12 + 11.98 : 60;
+        time = min(stop, time + (now - last) / 1000);
         last = now;
         if (preview && time >= 11.98) {
           preview = false;
           time = 11.98;
         }
-        if (time === 60) setPlay(false);
+        if (time === stop) setPlay(false);
         draw();
       }
       schedule();
@@ -2794,14 +2798,50 @@
       else if (story[scene][0].startsWith("model:")) {
         spin += dx * 0.22;
         pitch += dy * 0.22;
-      } else time = max(0, min(60, time + dx + dy));
+      } else time = exploration ? scene*12+max(0,min(11.98,time-scene*12+dx+dy)) : max(0, min(60, time + dx + dy));
       draw();
     };
     jump.onclick = () => {
-      $("h2").focus({ preventScroll: true });
+      (root.querySelector(".study-modes [aria-pressed=true]") || $("h2")).focus({ preventScroll: true });
       root.scrollIntoView({ block: "start", behavior: "instant" });
     };
     draw();
+    if(window.mountLessonExplorer && window.lessonExplorers?.[id]){
+      const resetView=()=>{
+        lens=null;
+        lensButton.setAttribute("aria-pressed","false");
+        reference.hidden=true;
+        pinned=-1;
+        pin.textContent="Compare";
+        pin.setAttribute("aria-pressed","false");
+        scene=-1;
+      };
+      const recall=window.mountLessonExplorer(root,id,item=>{
+        setPlay(false);
+        exploration=item;
+        if(retell)retell.hidden=true;
+        if(!item)return;
+        // A custom model has its own SVG and controls. Skip the hidden 3D frame.
+        if(item.diagram){
+          $(".vr-note h3").textContent=item.result;
+          $(".vr-note p").textContent=item.why;
+          return;
+        }
+        resetView();
+        seek(item.index*12+(item.diagram||reduced?7:1.5));
+        if(!item.diagram&&!reduced)setPlay(true);
+      },index=>{
+        exploration=null;
+        resetView();
+        seek(index==null?0:index*12+6);
+        if(index==null)setPlay(true);
+      });
+      retell=document.createElement("button");
+      retell.type="button";retell.className="study-retell";retell.textContent="Explain it from memory →";
+      retell.hidden=true;
+      retell.onclick=recall;
+      $(".vr-note").after(retell);
+    }
     const observer = new IntersectionObserver((entries) => {
       if (!root.isConnected) {
         observer.disconnect();

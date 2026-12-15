@@ -53,6 +53,8 @@ var PRECACHE = [
   "js/app.js",
   "data/visual-reviews.js",
   "js/visual-review.js",
+  "js/lesson-explorer.js",
+  "data/lesson-explorers.js",
   "js/pwa.js",
 
   "revision/rev-enhance.js",
