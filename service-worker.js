@@ -22,6 +22,7 @@ var PRECACHE = [
   "assets/css/tokens.css",
   "assets/css/main.css",
   "assets/css/sections.css",
+  "assets/css/visual-review.css",
   "assets/css/deep-guide.css",
   "assets/css/events.css",
   "assets/css/animations.css",
@@ -50,6 +51,8 @@ var PRECACHE = [
   "js/deep-guide.js",
   "js/events.js",
   "js/app.js",
+  "data/visual-reviews.js",
+  "js/visual-review.js",
   "js/pwa.js",
 
   "revision/rev-enhance.js",

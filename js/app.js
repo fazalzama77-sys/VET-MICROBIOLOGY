@@ -915,6 +915,7 @@ var app = (function () {
     var readMap = store.getRead();
     var hasDeep = !!(c.eliteDesc && c.eliteDesc.trim());
     var showDeep = (detail === "deep" && hasDeep);
+    var review = window.mountVisualReview && window.visualReviews && window.visualReviews[t.id];
 
     /* ---- left rail: every topic in this unit ---- */
     var rail = u.topics.map(function (x) {
@@ -1005,6 +1006,7 @@ var app = (function () {
             '</header>' +
 
             '<div class="toolbar">' +
+              (review ? '<button type="button" class="toolbtn" id="review-jump">' + icon("eye") + ' Visual review</button>' : '') +
               '<button class="toolbtn' + (isRead ? ' is-on' : '') + '" data-act="read">' + icon("check") +
                 '<span>' + (isRead ? "Read" : "Mark read") + '</span></button>' +
               '<button class="toolbtn' + (isBm ? ' is-on' : '') + '" data-act="bookmark">' + icon("star") +
@@ -1050,6 +1052,7 @@ var app = (function () {
 
             body +
 
+            (review ? '<section class="vr" aria-label="Visual review"></section>' : '') +
             '<nav class="pager">' +
               (prev ? '<a class="pager__link" href="#/topic/' + prev.id + '">' + icon("back") +
                 '<span><small>Previous</small>' + esc(shorten(prev.title, 38)) + '</span></a>' : '<span></span>') +
@@ -1062,6 +1065,7 @@ var app = (function () {
       '</div>';
 
     wireTopicActions(t);
+    if (review) window.mountVisualReview(el(".vr"), el("#review-jump"), t.id);
     var cur = el(".rail__item.is-current");
     if (cur) cur.scrollIntoView({ block: "nearest" });
   }
