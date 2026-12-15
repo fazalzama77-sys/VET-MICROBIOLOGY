@@ -86,7 +86,7 @@ window.visualReviews = {
   ],
   "u1-t13": ["From grape clusters to mastitis",
     ["scope:cluster","Arrangement","Irregular bunches","Staphylococci are Gram-positive spheres that divide in several planes."],
-    ["scope:cluster","Gram reaction","Purple cocci","A Gram-positive envelope helps explain the purple colour. Arrangement helps separate clusters from chains."],
+    ["scope:coccusWall","Gram reaction","Purple cocci","Staphylococci have a thick peptidoglycan wall. This helps explain why the round cells appear purple in a Gram stain."],
     ["map:dots,split,drop","Catalase","Breakdown of peroxide","This enzyme typically distinguishes staphylococci from streptococci.",["Peroxide","Catalase","Water + O₂"],["Hydrogen peroxide is the starting molecule.","Catalase breaks it down.","Water and oxygen are the products."]],
     ["host:cow,udder","S. aureus","Contagious bovine mastitis","This typically coagulase-positive species can persist in the udder."],
     ["host:dog,skin","Skin disease","A different staphylococcus","S. pseudintermedius is a frequent cause of canine pyoderma."]
@@ -239,7 +239,7 @@ window.visualReviews = {
     ["map:cow,shield,net","Coordination","Connected herds","Local prevention and coordinated veterinary reporting both matter when animal populations are connected.",["Herd","Prevention","Coordination"],["A herd is part of a wider animal population.","Local prevention reduces risk.","Veterinary services share information across regions."]]
   ],
   "u5-t01": ["What made viruses a distinct group?",
-    ["scope:zoom","Discovery","An agent beyond the bacterial size limit","Ivanovsky and Beijerinck studied tobacco mosaic disease. Their work helped distinguish viruses from bacteria."],
+    ["model:helix","Discovery","Tobacco mosaic virus","Ivanovsky and Beijerinck studied tobacco mosaic disease. The illustration shows the RNA and protein of the virus we now know caused it."],
     ["host:cow,hoof","Animal virology","Foot-and-mouth disease","Loeffler and Frosch linked this livestock disease with a filterable agent."],
     ["model:ico","Virion","A complete particle","A virion packages a genome inside a protein shell. Some viruses also have an envelope."],
     ["cell:normal","Dependence","Host ribosomes required","Viruses carry genetic instructions but depend on living cells to make proteins."],
