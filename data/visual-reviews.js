@@ -1,17 +1,17 @@
-// Topic title followed by [scene, subject, visual cue, narration, optional diagram labels].
+// Topic title followed by [scene, subject, visual cue, narration, optional labels and explanations].
 window.visualReviews = {
   "u1-t01": ["Seeing a microbe vs proving a cause",
     ["scope:mixed","Leeuwenhoek","Living “animalcules”","His lenses made tiny living organisms visible."],
-    ["map:flask,shield,leaf","Pasteur","Swan-neck flask","Air could enter while dust stayed trapped, challenging spontaneous generation.",["Swan neck","Dust trapped","Air enters"]],
-    ["map:lens,link,rod","Koch","Causation","His postulates link a particular agent with disease. Healthy carriers complicate that link.",["Observe","Causal link","Agent"]],
+    ["map:flask,shield,leaf","Pasteur","Swan-neck flask","Air could enter while dust stayed trapped, challenging spontaneous generation.",["Swan neck","Dust trapped","Air enters"],["The curved neck let air through.","Dust settled in the bend instead of reaching the broth.","Air alone did not explain microbial growth."]],
+    ["map:lens,link,rod","Koch","Causation","His postulates link a particular agent with disease. Healthy carriers complicate that link.",["Observe","Causal link","Agent"],["An organism may occur alongside disease.","The question is whether it causes the disease.","Koch’s postulates helped connect an agent with an illness."]],
     ["host:cow,shield","Healthy carriers","A limit to the rule","An animal can harbour a microbe without showing illness. Presence alone cannot prove causation."],
     ["model:dna","Molecular view","From organism to gene","Molecular postulates ask how a particular gene contributes to disease."]
   ],
   "u1-t02": ["Read a bacterial name",
-    ["map:tree,rod,cluster","Genus","Shared first word","Escherichia is the broader group. Its initial is capitalised.",["Genus","Species","Strains"]],
-    ["map:lens,rod","Specific epithet","Lowercase second word","In Escherichia coli, coli completes the species name. Both words take italics.",["Escherichia","coli"]],
+    ["map:tree,rod,cluster","Genus","Shared first word","Escherichia is the broader group. Its initial is capitalised.",["Genus","Species","Strains"],["A genus groups related species.","The full two-part name identifies a species.","Different strains can belong to one species."]],
+    ["map:lens,rod","Specific epithet","Lowercase second word","In Escherichia coli, coli completes the species name. Both words take italics.",["Escherichia","coli"],["The capitalised word names the genus.","The second word completes the species name."]],
     ["scope:mixed","Phenotype","What you see","Shape, arrangement and other observable traits describe a phenotype."],
-    ["map:rod,dots","Strain","Variation within a species","Members of one species can differ in traits and disease associations.",["One species","Variation"]],
+    ["map:rod,dots","Strain","Variation within a species","Members of one species can differ in traits and disease associations.",["One species","Variation"],["One species can include many strains.","Strains may differ in their properties."]],
     ["model:dna","Genotype","What the sequence says","Sequence comparisons help distinguish bacteria that look much alike."]
   ],
   "u1-t03": ["What changes under the lens?",
@@ -44,22 +44,22 @@ window.visualReviews = {
   ],
   "u1-t07": ["Where does the organism belong?",
     ["host:cow,gut","Resident flora","A regular body site","Normal gut communities compete with incoming microbes."],
-    ["map:gut,shield","Competition","Space is limited","Established residents occupy attachment sites and consume resources that newcomers would otherwise use.",["Residents","Competition"]],
+    ["map:gut,shield","Competition","Space is limited","Established residents occupy attachment sites and consume resources that newcomers would otherwise use.",["Residents","Competition"],["Resident microbes already occupy space in the gut.","Competition leaves fewer resources for newcomers."]],
     ["cell:barrier","Opportunist","Disease when defences fail","A harmless resident may cause trouble if it crosses a tissue barrier."],
-    ["map:leaf,dots,leaf","Saprophyte","Dead organic material","Decomposition recycles nutrients in the environment.",["Dead matter","Microbes","Recycling"]],
+    ["map:leaf,dots,leaf","Saprophyte","Dead organic material","Decomposition recycles nutrients in the environment.",["Dead matter","Microbes","Recycling"],["Dead material provides nutrients.","Microbes break down the material.","The breakdown returns nutrients to the environment."]],
     ["host:cow,skin","Local habitats","Different sites, different communities","Skin and intestine differ in moisture and chemistry, so their resident communities differ too."]
   ],
   "u1-t08": ["Follow an infection between hosts",
     ["host:cow,shield","Reservoir","Where an agent persists","A reservoir can be an animal population or an environmental source."],
-    ["map:cow,cow","Direct","Immediate contact","An infected animal can pass an agent directly to another animal.",["Host","Contact"]],
-    ["map:cow,net,cow","Indirect","A shared object","A contaminated object that carries an agent is a fomite.",["Host","Object","Host"]],
-    ["map:cow,tree,cow","Vertical","Parent to offspring","Transmission across the placenta is one example. A carrier may appear healthy.",["Parent","Vertical","Offspring"]],
+    ["map:cow,cow","Direct","Immediate contact","An infected animal can pass an agent directly to another animal.",["Host","Contact"],["One animal carries the agent.","The other animal has direct contact with it."]],
+    ["map:cow,net,cow","Indirect","A shared object","A contaminated object that carries an agent is a fomite.",["Host","Object","Host"],["An infected host can contaminate an object.","A shared object is the indirect link.","Another animal encounters the same object."]],
+    ["map:cow,tree,cow","Vertical","Parent to offspring","Transmission across the placenta is one example. A carrier may appear healthy.",["Parent","Vertical","Offspring"],["The first animal is the parent.","Vertical means between generations.","The second animal represents the offspring."]],
     ["host:cow,lung","Entry","The surface matters","Respiratory, digestive and damaged skin surfaces are examples of entry sites."]
   ],
   "u1-t09": ["What makes disease possible?",
     ["cell:attach","Adhesion","Staying attached","Surface adhesins help bacteria remain on host tissue."],
     ["model:capsule","Evasion","Avoiding engulfment","A capsule can hinder phagocytosis."],
-    ["map:dots,link,rod","Iron capture","A scarce nutrient","Siderophores bind iron, which is often tightly held by host proteins.",["Iron","Siderophore","Bacterium"]],
+    ["map:dots,link,rod","Iron capture","A scarce nutrient","Siderophores bind iron, which is often tightly held by host proteins.",["Iron","Siderophore","Bacterium"],["Iron can be scarce because host proteins bind it.","A siderophore binds iron.","The bacterium can use iron held by this carrier."]],
     ["cell:lysis","Injury","Damage to host tissue","Pathogenicity is the ability to cause disease. Virulence describes its degree. Toxins can contribute to both."],
     ["cell:barrier","Invasion","Across a boundary","Attachment keeps a cell in place. Invasion takes it beyond a surface."]
   ],
@@ -72,22 +72,22 @@ window.visualReviews = {
   ],
   "u1-t11": ["Three routes of horizontal inheritance",
     ["model:dna","Mutation","A change in sequence","An inherited change can arise within a lineage without DNA arriving from another cell."],
-    ["map:dna,rod","Transformation","Free DNA","The genetic material comes from outside the recipient cell.",["Free DNA","Recipient"]],
-    ["map:phage,rod","Transduction","A bacterial virus","A bacteriophage carries bacterial genetic material.",["Phage","Recipient"]],
-    ["map:rod,link,rod","Conjugation","Cell contact","DNA passes between connected cells. Mutation instead changes an existing sequence.",["Donor","Contact","Recipient"]],
+    ["map:dna,rod","Transformation","Free DNA","The genetic material comes from outside the recipient cell.",["Free DNA","Recipient"],["The DNA is outside a cell.","The recipient takes up free DNA."]],
+    ["map:phage,rod","Transduction","A bacterial virus","A bacteriophage carries bacterial genetic material.",["Phage","Recipient"],["A bacteriophage can carry bacterial DNA.","Another bacterium receives the DNA."]],
+    ["map:rod,link,rod","Conjugation","Cell contact","DNA passes between connected cells. Mutation instead changes an existing sequence.",["Donor","Contact","Recipient"],["One bacterium is the DNA donor.","The link represents cell contact.","The second bacterium is the recipient."]],
     ["model:plasmid","Plasmid","An extra DNA molecule","A plasmid replicates separately from the bacterial chromosome. Many plasmids are circular."]
   ],
   "u1-t12": ["Why can an antibiotic lose its effect?",
-    ["map:target,split","Inactivation","Drug structure changes","An enzyme can break down the antibiotic.",["Drug","Breakdown"]],
-    ["map:target,shield","Altered target","Poor binding","A changed binding site can reduce the drug’s effect.",["Binding site","Poor fit"]],
-    ["map:rod,out,dots","Efflux","Lower concentration inside","Transport proteins move drug molecules out of the cell.",["Cell","Efflux","Drug outside"]],
+    ["map:target,split","Inactivation","Drug structure changes","An enzyme can break down the antibiotic.",["Drug","Breakdown"],["A drug needs its active structure to work.","An enzyme can change that structure."]],
+    ["map:target,shield","Altered target","Poor binding","A changed binding site can reduce the drug’s effect.",["Binding site","Poor fit"],["The drug normally binds a particular site.","A change in the site can weaken binding."]],
+    ["map:rod,out,dots","Efflux","Lower concentration inside","Transport proteins move drug molecules out of the cell.",["Cell","Efflux","Drug outside"],["The drug starts inside the bacterium.","Transport proteins move it out.","The amount remaining inside falls."]],
     ["model:negative","Permeability","Less enters","Reduced entry and active removal are different ways the internal drug concentration can fall."],
-    ["map:rod,shield,cluster","Selection","Populations change","When susceptible cells are lost, resistant cells can make up a larger fraction of survivors.",["Variation","Selection","Survivors"]]
+    ["map:rod,shield,cluster","Selection","Populations change","When susceptible cells are lost, resistant cells can make up a larger fraction of survivors.",["Variation","Selection","Survivors"],["A population may already contain different variants.","Susceptible cells are more likely to be lost.","Resistant cells can form a larger share of survivors."]]
   ],
   "u1-t13": ["From grape clusters to mastitis",
     ["scope:cluster","Arrangement","Irregular bunches","Staphylococci are Gram-positive spheres that divide in several planes."],
     ["scope:cluster","Gram reaction","Purple cocci","A Gram-positive envelope helps explain the purple colour. Arrangement helps separate clusters from chains."],
-    ["map:dots,split,drop","Catalase","Breakdown of peroxide","This enzyme typically distinguishes staphylococci from streptococci.",["Peroxide","Catalase","Water + O₂"]],
+    ["map:dots,split,drop","Catalase","Breakdown of peroxide","This enzyme typically distinguishes staphylococci from streptococci.",["Peroxide","Catalase","Water + O₂"],["Hydrogen peroxide is the starting molecule.","Catalase breaks it down.","Water and oxygen are the products."]],
     ["host:cow,udder","S. aureus","Contagious bovine mastitis","This typically coagulase-positive species can persist in the udder."],
     ["host:dog,skin","Skin disease","A different staphylococcus","S. pseudintermedius is a frequent cause of canine pyoderma."]
   ],
@@ -96,7 +96,7 @@ window.visualReviews = {
     ["host:cow,udder","S. agalactiae","Dairy herd mastitis","Group B streptococci are associated with contagious udder infection."],
     ["host:horse,wave","S. equi subsp. equi","Strangles in horses","Upper airway disease accompanies abscesses in regional lymph nodes."],
     ["host:dog,gut","Enterococcus","Intestinal resident","These cocci commonly occur in pairs or short chains and can cause opportunistic infections."],
-    ["map:wall,tree,chain","Lancefield groups","Cell wall markers","Group letters describe cell wall antigens in many streptococci. They differ from haemolysis patterns.",["Wall antigen","Group","Streptococci"]]
+    ["map:wall,tree,chain","Lancefield groups","Cell wall markers","Group letters describe cell wall antigens in many streptococci. They differ from haemolysis patterns.",["Wall antigen","Group","Streptococci"],["The marker is part of the bacterial wall.","The marker determines the group letter.","Chain formation is a separate feature."]]
   ],
   "u1-t15": ["Locate the abscess",
     ["host:sheep,rings","C. pseudotuberculosis","Layered lymph nodes","Caseous lymphadenitis in sheep and goats can leave onion-like layers."],
@@ -117,7 +117,7 @@ window.visualReviews = {
     ["model:wall","Cell envelope","The Gram-positive plan","The cell wall contains a substantial peptidoglycan layer outside the membrane."],
     ["model:spore","Persistence","Endospore","A dormant survival structure is distinct from a reproductive cell."],
     ["host:cow,shield","One Health","Anthrax in grazing animals","B. anthracis causes anthrax, a zoonosis. Other members such as B. cereus have different disease associations."],
-    ["map:cow,shield,net","Prevention","Protection across a herd","Veterinary vaccination programmes help protect susceptible livestock in anthrax-endemic areas.",["Livestock","Vaccination","Herd"]]
+    ["map:cow,shield,net","Prevention","Protection across a herd","Veterinary vaccination programmes help protect susceptible livestock in anthrax-endemic areas.",["Livestock","Vaccination","Herd"],["Individual animals are susceptible to anthrax.","Vaccination helps protect susceptible animals.","Protection across the herd reduces disease."]]
   ],
   "u1-t18": ["Mycobacteria and their main disease patterns",
     ["model:waxy","Cell envelope","A lipid-rich surface","Mycolic acids contribute to acid-fastness and distinguish this envelope from the usual Gram staining patterns."],
@@ -131,14 +131,14 @@ window.visualReviews = {
     ["host:horse,brain","Neurotoxic","Abnormal muscle tone","Tetanus causes rigid spasms. Botulism causes flaccid weakness."],
     ["host:cow,muscle","Histotoxic","Muscle necrosis","Blackleg in cattle illustrates deep tissue injury."],
     ["host:sheep,gut","Enterotoxigenic","Intestinal origin","Enterotoxaemia illustrates how toxins originating in the gut can affect distant organs."],
-    ["map:muscle,brain,muscle","Muscle tone","Rigid or flaccid","In tetanus, inhibitory control is impaired. In botulism, transmission to skeletal muscle is impaired.",["Rigid","Nerve signal","Flaccid"]]
+    ["map:muscle,brain,muscle","Muscle tone","Rigid or flaccid","In tetanus, inhibitory control is impaired. In botulism, transmission to skeletal muscle is impaired.",["Rigid","Nerve signal","Flaccid"],["Tetanus causes excessive muscle contraction.","Control of muscle activity differs between the two conditions.","Botulism causes weakness and reduced muscle tone."]]
   ],
   "u1-t20": ["Branching bacteria in different tissues",
     ["scope:branch","Branching forms","A bacterial network","Filaments can resemble fungal hyphae, although these organisms have bacterial cell organisation."],
     ["host:cow,bone","Actinomyces","Lumpy jaw","Actinomyces bovis causes chronic inflammation of the jawbone in cattle. Streptomyces species are mainly soil dwellers."],
     ["host:dog,lung","Nocardia","Partially acid-fast filaments","Branching organisms may be associated with lung disease or mastitis."],
     ["host:cow,skin","Dermatophilus","Railway-track rows","Parallel rows of coccoid cells are associated with crusting skin disease."],
-    ["map:leaf,rod,dots","Streptomyces","Soil filaments","Many streptomycetes decompose organic matter. The genus is also a source of antibiotics.",["Soil","Filaments","Decomposition"]]
+    ["map:leaf,rod,dots","Streptomyces","Soil filaments","Many streptomycetes decompose organic matter. The genus is also a source of antibiotics.",["Soil","Filaments","Decomposition"],["Soil contains abundant organic material.","Streptomycetes form branching filaments.","Breakdown of organic matter returns nutrients to soil."]]
   ],
   "u1-t21": ["Compare enteric rods",
     ["model:negative","Shared envelope","Gram-negative rods","E. coli and Klebsiella both have an outer membrane surrounding thin peptidoglycan."],
@@ -150,7 +150,7 @@ window.visualReviews = {
   "u1-t22": ["Three enteric genera, three clues",
     ["host:cow,gut","Salmonella","Enteritis and systemic disease","Host associations vary. S. Dublin is associated with cattle."],
     ["host:bird,gut","Host association","Two poultry diseases","Pullorum disease and fowl typhoid are associated with distinct poultry-adapted Salmonella biovars."],
-    ["map:dots,link,net","Yersinia","Plague and fleas","Y. pestis is linked to rodent reservoirs. Other species can cause intestinal disease.",["Rodents","Fleas","Plague"]],
+    ["map:dots,link,net","Yersinia","Plague and fleas","Y. pestis is linked to rodent reservoirs. Other species can cause intestinal disease.",["Rodents","Fleas","Plague"],["Rodents can maintain plague in nature.","Fleas can link rodent hosts.","Yersinia pestis causes plague."]],
     ["host:dog,urinary","Proteus","Urinary stones","Urease activity can raise urinary pH and favour struvite formation."],
     ["model:negative","Shared outline","Enteric rods","These genera share a Gram-negative envelope. Modern taxonomy places Proteus in Morganellaceae and Yersinia in Yersiniaceae."]
   ],
@@ -180,7 +180,7 @@ window.visualReviews = {
     ["host:sheep,tree","B. melitensis","Sheep and goats","Small ruminants are important hosts for this zoonosis."],
     ["host:pig,tree","B. suis","Swine","Reproductive disease affects both sexes. Host preferences can overlap."],
     ["host:dog,tree","B. canis","Dogs","Canine brucellosis can cause pregnancy loss and inflammation of male reproductive organs."],
-    ["map:cow,net,shield","One Health","Shared responsibility","Animal health programmes help reduce both reproductive losses and human disease.",["Livestock","Public health","Prevention"]]
+    ["map:cow,net,shield","One Health","Shared responsibility","Animal health programmes help reduce both reproductive losses and human disease.",["Livestock","Public health","Prevention"],["Livestock and humans can share zoonotic infections.","Protecting animal health also helps people.","Coordinated control benefits both groups."]]
   ],
   "u1-t27": ["Curved bacteria in context",
     ["scope:curved","Vibrio","Comma-shaped rods","Many species are aquatic. V. cholerae is associated with secretory diarrhoea."],
@@ -212,7 +212,7 @@ window.visualReviews = {
   ],
   "u1-t31": ["What follows from a missing wall?",
     ["scope:variable","Shape","Pleomorphism","Without rigid peptidoglycan, mycoplasmas can vary in outline."],
-    ["map:target,wall,split","Drug target","Intrinsic beta-lactam resistance","These drugs act on wall synthesis. The target is absent.",["Beta-lactam","No cell wall","No target"]],
+    ["map:target,wall,split","Drug target","Intrinsic beta-lactam resistance","These drugs act on wall synthesis. The target is absent.",["Beta-lactam","No cell wall","No target"],["Beta-lactams act on cell wall synthesis.","Mycoplasmas lack a peptidoglycan wall.","Without the target, this drug class cannot act in its usual way."]],
     ["host:cow,lung","Lung disease","Contagious bovine pleuropneumonia","M. mycoides affects lungs and pleura. Ureaplasma is distinguished by urea breakdown."],
     ["host:sheep,udder","Contagious agalactia","Milk production falls","M. agalactiae can cause mastitis, joint inflammation and eye disease in sheep and goats."],
     ["host:bird,lung","Avian disease","Respiratory signs","M. gallisepticum is associated with chronic respiratory disease in poultry."]
@@ -234,16 +234,16 @@ window.visualReviews = {
   "u1-t34": ["Read an outbreak map",
     ["graph:rise","Emerging","New or increasing occurrence","Recognition in a new host population can signal emergence."],
     ["graph:rebound","Re-emerging","Return after decline","An infection once brought under control can resurge when population protection falls."],
-    ["map:cow,net,cow","Transboundary","Spread across borders","Geographic spread is a separate dimension. One disease can fit several categories.",["Region A","Border","Region B"]],
-    ["map:lens,tree,net","Surveillance","Patterns across time","Reports from different herds help distinguish an isolated case from a regional increase.",["Observation","Reports","Patterns"]],
-    ["map:cow,shield,net","Coordination","Connected herds","Local prevention and coordinated veterinary reporting both matter when animal populations are connected.",["Herd","Prevention","Coordination"]]
+    ["map:cow,net,cow","Transboundary","Spread across borders","Geographic spread is a separate dimension. One disease can fit several categories.",["Region A","Border","Region B"],["Cases occur in one region.","A national boundary separates the populations.","Disease occurrence across borders makes coordination important."]],
+    ["map:lens,tree,net","Surveillance","Patterns across time","Reports from different herds help distinguish an isolated case from a regional increase.",["Observation","Reports","Patterns"],["An observation begins with one animal or herd.","Reports bring observations together.","Changes across time or place can reveal an outbreak."]],
+    ["map:cow,shield,net","Coordination","Connected herds","Local prevention and coordinated veterinary reporting both matter when animal populations are connected.",["Herd","Prevention","Coordination"],["A herd is part of a wider animal population.","Local prevention reduces risk.","Veterinary services share information across regions."]]
   ],
   "u5-t01": ["What made viruses a distinct group?",
     ["scope:zoom","Discovery","An agent beyond the bacterial size limit","Ivanovsky and Beijerinck studied tobacco mosaic disease. Their work helped distinguish viruses from bacteria."],
     ["host:cow,hoof","Animal virology","Foot-and-mouth disease","Loeffler and Frosch linked this livestock disease with a filterable agent."],
     ["model:ico","Virion","A complete particle","A virion packages a genome inside a protein shell. Some viruses also have an envelope."],
     ["cell:normal","Dependence","Host ribosomes required","Viruses carry genetic instructions but depend on living cells to make proteins."],
-    ["map:wave,wave,split","Subviral agents","Smaller sets of components","Viroids are infectious RNA molecules without a capsid. Prions are infectious proteins without a genome.",["RNA","Viroid","Prion protein"]]
+    ["map:wave,wave,split","Subviral agents","Smaller sets of components","Viroids are infectious RNA molecules without a capsid. Prions are infectious proteins without a genome.",["RNA","Viroid","Prion protein"],["Genetic material can exist outside a complete virion.","A viroid consists of RNA without a protein coat.","A prion is protein without a nucleic acid genome."]]
   ],
   "u5-t02": ["Compare three types of viral architecture",
     ["model:rna","Genome","The instructions","Viral genomes consist of DNA or RNA. Protein subunits package the genome into a nucleocapsid."],
@@ -253,8 +253,8 @@ window.visualReviews = {
     ["model:envelope","Envelope","An optional outer layer","Some virions have an outer lipid membrane with surface proteins. The envelope is separate from capsid symmetry."]
   ],
   "u5-t03": ["Three ways to describe one virus",
-    ["map:tree,virus,capsid","ICTV","Formal family and genus","Family names end in -viridae. A family can contain several genera.",["Family","Genus","Species"]],
-    ["map:dna,wave,cluster","Baltimore","Route to messenger RNA","Seven groups connect genome type to the way a cell obtains viral mRNA.",["Genome","mRNA","Protein"]],
+    ["map:tree,virus,capsid","ICTV","Formal family and genus","Family names end in -viridae. A family can contain several genera.",["Family","Genus","Species"],["A family contains related genera.","A genus includes related species.","Species is a more specific taxonomic rank."]],
+    ["map:dna,wave,cluster","Baltimore","Route to messenger RNA","Seven groups connect genome type to the way a cell obtains viral mRNA.",["Genome","mRNA","Protein"],["Different genome types have different starting points.","Every group needs a route to messenger RNA.","Host ribosomes translate the message into protein."]],
     ["model:rna","Positive RNA","A readable message","A positive-sense RNA genome in group IV already has the sense of mRNA."],
     ["model:ico","Morphology","Particle architecture","Capsid symmetry and the presence of an envelope describe physical structure."],
     ["genes:reverse","Reverse transcription","Two routes through DNA","Baltimore groups VI and VII both involve reverse transcription, but their packaged genomes differ."]
@@ -270,8 +270,8 @@ window.visualReviews = {
     ["genes:cross","Recombination","Sequence within a molecule","Genetic material from different sources appears in one continuous sequence."],
     ["genes:swap","Reassortment","Whole genome segments","Only segmented genomes have separate segments to exchange."],
     ["genes:coat","Phenotypic mixing","Outer proteins alone","The coat can change temporarily while the inherited genome remains the same."],
-    ["map:virus,link,virus","Complementation","A shared function","A missing function can be supplied by another virus in the same cell without a permanent change to the genome.",["Virus A","Shared function","Virus B"]],
-    ["map:virus,shield,virus","Interference","One infection limits another","Antiviral responses in a cell can restrict a second infection.",["First virus","Interference","Second virus"]]
+    ["map:virus,link,virus","Complementation","A shared function","A missing function can be supplied by another virus in the same cell without a permanent change to the genome.",["Virus A","Shared function","Virus B"],["One virus lacks a function.","A product from another virus supplies that function.","The helper does not have to change the first genome."]],
+    ["map:virus,shield,virus","Interference","One infection limits another","Antiviral responses in a cell can restrict a second infection.",["First virus","Interference","Second virus"],["The first infection can alter the host cell.","An antiviral response may restrict another infection.","The second virus may then reproduce less effectively."]]
   ],
   "u5-t06": ["What happened to the infected cell?",
     ["cell:make","Productive infection","New infectious particles","A cell can produce virus with or without obvious visible injury."],
@@ -327,7 +327,7 @@ window.visualReviews = {
     ["host:dog,brain","Rabies","Progressive encephalitis","Nerve involvement explains behavioural change and paralysis in affected mammals."],
     ["host:dog,paw","Paralytic rabies","Weakness can dominate","Rabies need not present as aggression. Progressive paralysis can be the main feature."],
     ["host:cow,muscle","Bovine ephemeral fever","Three-day sickness","Cattle can develop sudden fever, stiffness and a short period of recumbency."],
-    ["map:brain,shield,net","Prevention","Protection across species","Canine vaccination helps prevent human rabies. Bovine ephemeral fever is a separate vector-borne disease.",["Rabies","Vaccination","Community"]]
+    ["map:brain,shield,net","Prevention","Protection across species","Canine vaccination helps prevent human rabies. Bovine ephemeral fever is a separate vector-borne disease.",["Rabies","Vaccination","Community"],["Rabies affects the nervous system.","Canine vaccination helps prevent rabies.","Preventing disease in dogs protects people too."]]
   ],
   "u5-t14": ["Why Borna disease stands out",
     ["model:rna","Genome","Unsegmented negative RNA","Bornaviruses carry one continuous negative-sense RNA genome."],
@@ -341,14 +341,14 @@ window.visualReviews = {
     ["genes:drift","Drift","Small accumulated changes","Gradual antigenic changes can reduce recognition by existing antibodies."],
     ["genes:swap","Shift","A major antigenic jump","Reassortment of whole segments can produce an abrupt change in influenza A."],
     ["host:bird,lung","Avian influenza","A wide clinical spectrum","In poultry, low and high pathogenicity describe different disease potential. Signs can extend beyond the airways."],
-    ["map:pig,lung,whole","Pigs and horses","Respiratory outbreaks","Swine and equine influenza can cause fever and cough. Shared signs alone cannot identify the subtype.",["Pig","Airways","Horse"]]
+    ["map:pig,lung,whole","Pigs and horses","Respiratory outbreaks","Swine and equine influenza can cause fever and cough. Shared signs alone cannot identify the subtype.",["Pig","Airways","Horse"],["Pigs can develop influenza.","Fever and cough can occur in either host.","Horses also develop respiratory influenza."]]
   ],
   "u5-t16": ["One crown, different epithelia",
     ["model:envelope","Coronavirus","Spikes around an envelope","The crown-like profile surrounds a positive-sense RNA genome."],
     ["host:bird,lung","Infectious bronchitis","Chickens with respiratory signs","Some forms also involve kidneys or disrupt egg quality."],
     ["host:pig,gut","TGE","Severe diarrhoea in piglets","Loss of small intestinal villi reduces absorption and causes dehydration."],
     ["host:cat,drop","Feline infectious peritonitis","Fluid in body cavities","Effusive FIP can produce abdominal or chest fluid. Other forms have inflammatory lesions without obvious effusion."],
-    ["map:lung,gut,drop","Tissue preference","A family of contrasts","Respiratory, enteric and systemic disease can all occur within this virus family.",["Respiratory","Enteric","Systemic"]]
+    ["map:lung,gut,drop","Tissue preference","A family of contrasts","Respiratory, enteric and systemic disease can all occur within this virus family.",["Respiratory","Enteric","Systemic"],["Bronchitis affects the chicken airway.","TGE affects the intestine of piglets.","Effusive FIP can cause fluid accumulation in cats."]]
   ],
   "u5-t17": ["Equine viral arteritis from vessel to sign",
     ["model:envelope","Equine arteritis virus","Arteriviridae","A lipid envelope surrounds a positive-sense single-stranded RNA genome."],
@@ -362,7 +362,7 @@ window.visualReviews = {
     ["host:cow,hoof","Foot-and-mouth disease","Oral and foot vesicles","Lesions explain salivation and lameness in cloven-hoofed animals."],
     ["host:cow,mouth","Oral lesions","Why saliva accumulates","Painful mouth lesions interfere with eating and swallowing. Foot lesions make movement painful."],
     ["host:bird,liver","Duck viral hepatitis","Rapid liver injury in ducklings","Duck hepatitis A virus is a picornavirus associated with haemorrhagic liver lesions."],
-    ["map:capsid,antibody,shield","Serotypes","Seven classical groups","Immunity to one FMD serotype does not reliably protect against the others.",["Serotype","Recognition","Protection"]]
+    ["map:capsid,antibody,shield","Serotypes","Seven classical groups","Immunity to one FMD serotype does not reliably protect against the others.",["Serotype","Recognition","Protection"],["Surface differences help distinguish serotypes.","Antibodies recognise particular shapes.","Protection against one type may not extend to others."]]
   ],
   "u5-t19": ["Feline calicivirus at three scales",
     ["model:ico","Particle","Cup-like surface depressions","These give the non-enveloped RNA virus family its name."],
@@ -374,9 +374,9 @@ window.visualReviews = {
   "u5-t20": ["Read the equine encephalitis cycle",
     ["model:envelope","Alphaviruses","Three related viruses","Eastern, western and Venezuelan equine encephalitis viruses are enveloped positive-sense RNA viruses."],
     ["host:bird,net","Reservoirs","Birds or rodents","Birds are important in eastern and western cycles. Rodents feature in enzootic Venezuelan cycles."],
-    ["map:bird,net,whole","Vector","Mosquito link","These insects connect vertebrate hosts in the transmission cycle.",["Bird","Mosquito","Horse"]],
+    ["map:bird,net,whole","Vector","Mosquito link","These insects connect vertebrate hosts in the transmission cycle.",["Bird","Mosquito","Horse"],["Birds help maintain eastern and western cycles.","Mosquitoes connect different vertebrate hosts.","Horses can develop neurological disease."]],
     ["host:horse,brain","Equids","Neurological disease","Horses are generally dead-end hosts for eastern and western viruses. They can amplify epidemic Venezuelan strains."],
-    ["map:brain,eye,muscle","Neurological signs","From behaviour to gait","Brain inflammation can change awareness and coordination. Similar signs occur in other neurological diseases.",["Brain","Awareness","Movement"]]
+    ["map:brain,eye,muscle","Neurological signs","From behaviour to gait","Brain inflammation can change awareness and coordination. Similar signs occur in other neurological diseases.",["Brain","Awareness","Movement"],["Inflammation affects brain function.","Awareness and behaviour may change.","Disrupted coordination can alter gait."]]
   ],
   "u5-t21": ["Pestiviruses across two host species",
     ["model:envelope","Pestiviruses","One viral group","These enveloped positive-sense RNA viruses affect several livestock species."],
@@ -403,8 +403,8 @@ window.visualReviews = {
     ["model:ico","Agent","Large DNA virus","ASF virus has a complex multilayered particle. Classical swine fever virus has RNA."],
     ["host:pig,blood","Host","Domestic pigs and wild boar","Severe disease can include fever and widespread haemorrhage. Signs overlap with other diseases."],
     ["host:pig,rings","Systemic injury","Spleen and lymph nodes","An enlarged, dark spleen and haemorrhagic lymph nodes can accompany severe disease. These findings are not specific."],
-    ["map:net,pig,net","Ecology","Soft ticks in some cycles","Ornithodoros ticks participate in certain regions. Many outbreaks occur without this vector.",["Wild suids","Domestic pig","Soft ticks"]],
-    ["map:dna,wave,lens","ASF and CSF","Different genomes","African swine fever virus has DNA. Classical swine fever virus has RNA. Clinical resemblance makes laboratory confirmation important.",["ASF • DNA","CSF • RNA","Confirmation"]]
+    ["map:net,pig,net","Ecology","Soft ticks in some cycles","Ornithodoros ticks participate in certain regions. Many outbreaks occur without this vector.",["Wild suids","Domestic pig","Soft ticks"],["Wild pigs can be involved in disease cycles.","Domestic pigs can develop severe disease.","Soft ticks participate in some regions only."]],
+    ["map:dna,wave,lens","ASF and CSF","Different genomes","African swine fever virus has DNA. Classical swine fever virus has RNA. Clinical resemblance makes laboratory confirmation important.",["ASF • DNA","CSF • RNA","Confirmation"],["African swine fever virus carries DNA.","Classical swine fever virus carries RNA.","Similar clinical signs cannot reliably distinguish the two."]]
   ],
   "u5-t25": ["Herpesviruses in cattle and horses",
     ["model:ico","Herpesvirus","Layers around DNA","An icosahedral capsid encloses double-stranded DNA. Tegument and a lipid envelope lie outside it."],
@@ -453,46 +453,46 @@ window.visualReviews = {
     ["host:bird,blood","Chicken anaemia virus","Pale chicks and marrow depletion","Damage to precursor cells causes anaemia. This gyrovirus belongs to Anelloviridae."],
     ["blood:loss","Marrow injury","Why chicks become pale","Loss of erythroid precursors reduces red-cell production. Lymphoid injury can also impair immunity."],
     ["host:pig,rings","PCV2","Wasting in growing pigs","Porcine circovirus type 2 is associated with lymphoid depletion and multisystemic disease."],
-    ["map:bird,tree,pig","Family names","Similar genomes, different families","Chicken anaemia virus belongs to Anelloviridae. Porcine circoviruses belong to Circoviridae.",["Anelloviridae","Family","Circoviridae"]]
+    ["map:bird,tree,pig","Family names","Similar genomes, different families","Chicken anaemia virus belongs to Anelloviridae. Porcine circoviruses belong to Circoviridae.",["Anelloviridae","Family","Circoviridae"],["Chicken anaemia virus belongs to this family.","A similar genome shape does not establish family identity.","Porcine circoviruses belong to this family."]]
   ],
   "u5-t32": ["A disease of protein shape",
     ["genes:fold","Prion","Misfolded protein","An abnormal conformation promotes further misfolding without a nucleic acid genome."],
     ["cell:holes","Spongiform change","A microscopic pattern","Vacuoles give affected nervous tissue a sponge-like appearance."],
     ["host:sheep,skin","Scrapie","Rubbing and wool loss","Sheep and goats can develop itching and progressive incoordination."],
     ["host:cow,brain","BSE","Behavioural change in cattle","Progressive neurological signs reflect spongiform degeneration in the brain."],
-    ["map:wave,brain,moon","Time course","Slow progression","Long incubation can precede progressive nervous signs. A prion has no DNA or RNA genome.",["Misfolding","Brain injury","Slow course"]]
+    ["map:wave,brain,moon","Time course","Slow progression","Long incubation can precede progressive nervous signs. A prion has no DNA or RNA genome.",["Misfolding","Brain injury","Slow course"],["The protein changes shape.","Affected nervous tissue develops vacuoles.","Clinical signs may emerge after a long delay."]]
   ],
   "u5-t33": ["Read emerging infections as host networks",
     ["host:pig,net","Nipah","Pigs in the Malaysian outbreak","Fruit bats are reservoirs. Pigs served as amplifying hosts in that outbreak."],
     ["host:horse,net","Hendra","Horse-associated spillover in Australia","Flying foxes are reservoirs. Horses link the reservoir to human cases."],
-    ["map:net,cow,blood","CCHF","Ticks and livestock","Livestock can show little illness despite their role in the ecology of Crimean–Congo haemorrhagic fever.",["Tick","Livestock","Blood"]],
-    ["map:tree,net,tree","Transboundary spread","Movement across national borders","This classification describes geographic reach. Emergence concerns new or increasing occurrence.",["Region","Border","Region"]],
+    ["map:net,cow,blood","CCHF","Ticks and livestock","Livestock can show little illness despite their role in the ecology of Crimean–Congo haemorrhagic fever.",["Tick","Livestock","Blood"],["Ticks help maintain CCHF virus.","Livestock may show little illness.","Virus can be present in blood without obvious signs."]],
+    ["map:tree,net,tree","Transboundary spread","Movement across national borders","This classification describes geographic reach. Emergence concerns new or increasing occurrence.",["Region","Border","Region"],["An infection may be established in one area.","National boundaries are geographic divisions.","Spread across them makes a disease transboundary."]],
     ["host:sheep,tree","Rift Valley fever","A herd-level signal","Abortion storms and deaths in newborn ruminants can draw attention to this mosquito-associated zoonosis."]
   ],
   "p1-t01": ["Three layers of laboratory safety",
-    ["map:burst,eye","Hazard","What could cause harm?","A hazard is a source of possible harm. Risk includes both likelihood and consequences.",["Harm","Risk"]],
-    ["map:person,shield","Personal protection","Barrier for the wearer","Protective equipment reduces exposure to the person wearing it.",["Wearer","Barrier"]],
-    ["map:wall,shield","Engineering control","Barrier built into equipment","Physical containment separates a hazard from the surrounding workspace.",["Equipment","Containment"]],
-    ["map:tree,shield","Administrative control","Rules and supervision","Training and restricted access organise how people work safely.",["Rules","Protection"]],
-    ["map:shield,wall,tree","Layers","Protection works together","People, equipment and workplace rules address different parts of risk.",["Personal","Equipment","Organisation"]]
+    ["map:burst,eye","Hazard","What could cause harm?","A hazard is a source of possible harm. Risk includes both likelihood and consequences.",["Harm","Risk"],["A hazard is a possible source of harm.","Risk depends on likelihood and severity."]],
+    ["map:person,shield","Personal protection","Barrier for the wearer","Protective equipment reduces exposure to the person wearing it.",["Wearer","Barrier"],["The person wearing the equipment is protected.","The equipment forms a physical barrier."]],
+    ["map:wall,shield","Engineering control","Barrier built into equipment","Physical containment separates a hazard from the surrounding workspace.",["Equipment","Containment"],["The control is built into the equipment.","A physical boundary separates the hazard from the workspace."]],
+    ["map:tree,shield","Administrative control","Rules and supervision","Training and restricted access organise how people work safely.",["Rules","Protection"],["Rules define responsibilities.","Training supports safe behaviour."]],
+    ["map:shield,wall,tree","Layers","Protection works together","People, equipment and workplace rules address different parts of risk.",["Personal","Equipment","Organisation"],["Personal protection acts at the wearer.","Equipment controls act at the source or boundary.","Administrative controls organise how people work."]]
   ],
   "p1-t02": ["How broad is the intended effect?",
-    ["map:wall,drop","Cleaning","Removal of visible material","Cleaning describes physical removal. It alone makes no claim that all microbial life is gone.",["Surface","Removal"]],
+    ["map:wall,drop","Cleaning","Removal of visible material","Cleaning describes physical removal. It alone makes no claim that all microbial life is gone.",["Surface","Removal"],["Visible material can remain on a surface.","Cleaning removes material but does not guarantee sterility."]],
     ["model:spore","Sterilisation","All forms of microbial life","The definition includes bacterial spores."],
-    ["map:wall,shield","Disinfection","Inanimate surfaces","Many disinfectants act on vegetative cells but do not eliminate every spore.",["Surface","Disinfection"]],
+    ["map:wall,shield","Disinfection","Inanimate surfaces","Many disinfectants act on vegetative cells but do not eliminate every spore.",["Surface","Disinfection"],["Disinfection concerns inanimate objects.","Its effect need not include every bacterial spore."]],
     ["host:dog,skin","Antisepsis","Living tissue","The term describes antimicrobial action on skin or other living surfaces."],
-    ["map:shield,rod,shield","Asepsis","Preventing contamination","Asepsis describes prevention. The other terms describe effects on material already present.",["Prevention","Microbes","Barrier"]]
+    ["map:shield,rod,shield","Asepsis","Preventing contamination","Asepsis describes prevention. The other terms describe effects on material already present.",["Prevention","Microbes","Barrier"],["Prevention begins before contamination occurs.","Microbial contamination is the event to avoid.","A barrier helps maintain separation."]]
   ],
   "p1-t03": ["What does a medium provide?",
-    ["map:dots,rod","Nutrients","Building blocks","Cells need matter for new components as well as energy for metabolism.",["Nutrients","Cell"]],
+    ["map:dots,rod","Nutrients","Building blocks","Cells need matter for new components as well as energy for metabolism.",["Nutrients","Cell"],["Nutrients provide energy and building material.","A cell uses these resources for metabolism."]],
     ["cell:normal","Water","A molecular environment","Many metabolic reactions take place in an aqueous environment."],
-    ["map:drop,scale","Buffer","Resistance to pH change","Acidity affects protein structure and enzyme function.",["Acidity","Stability"]],
-    ["map:pair,rod","Oxygen relationship","Aerobic versus anaerobic physiology","Microbes differ in their relationship to oxygen. Nutrient content alone cannot explain that difference.",["Oxygen","Physiology"]],
-    ["map:leaf,rod,tree","Nutrition","Different roles","Carbon supplies structural material. Energy powers cell processes. One compound can serve both roles.",["Carbon","Cell","Growth"]]
+    ["map:drop,scale","Buffer","Resistance to pH change","Acidity affects protein structure and enzyme function.",["Acidity","Stability"],["Acidity can change during metabolism.","A buffer limits the resulting change in pH."]],
+    ["map:pair,rod","Oxygen relationship","Aerobic versus anaerobic physiology","Microbes differ in their relationship to oxygen. Nutrient content alone cannot explain that difference.",["Oxygen","Physiology"],["Oxygen is an environmental variable.","Different bacteria have different relationships with oxygen."]],
+    ["map:leaf,rod,tree","Nutrition","Different roles","Carbon supplies structural material. Energy powers cell processes. One compound can serve both roles.",["Carbon","Cell","Growth"],["Carbon provides material for cell structures.","Cells also require energy for metabolism.","New material and energy support growth."]]
   ],
   "p1-t04": ["Distinguish the material from the outcome",
     ["scope:mixed","Inoculum","Starting material","This term refers to the biological material introduced into a system."],
-    ["map:wall,drop","Medium","Supporting environment","The surroundings provide the chemical and physical context for cells.",["Environment","Support"]],
+    ["map:wall,drop","Medium","Supporting environment","The surroundings provide the chemical and physical context for cells.",["Environment","Support"],["A medium is the environment around cells.","It supplies physical and chemical support."]],
     ["scope:cluster","Culture","Population under study","A culture can contain one kind of organism or a mixture."],
     ["scope:rods","Population","One kind","Purity refers to the number of different kinds represented."],
     ["scope:mixed","Diversity","More than one kind","A mixed population may contain cells with similar or very different appearances."]
@@ -523,14 +523,14 @@ window.visualReviews = {
     ["scope:acid","Acid-fast","Red or pink rods","Retention of the primary colour is the key visual clue in a conventional Ziehl–Neelsen image."],
     ["scope:mixedAcid","Contrast","Two signals in one field","Pink rods can stand out against blue background material."],
     ["scope:blue","Background","Blue contrast","Non-acid-fast material appears blue with a methylene blue counterstain. Colour alone cannot establish species."],
-    ["map:eye,lens,tree","Limits","What colour cannot reveal","A colour pattern alone cannot establish species, viability or the cause of an animal’s illness.",["Colour","Observation","Limits"]]
+    ["map:eye,lens,tree","Limits","What colour cannot reveal","A colour pattern alone cannot establish species, viability or the cause of an animal’s illness.",["Colour","Observation","Limits"],["A colour is an observation.","The microscope reveals appearance.","Appearance alone cannot prove identity."]]
   ],
   "p1-t09": ["Outside the cell or inside it?",
     ["model:capsule","Capsule","Clear outer halo","A capsule surrounds the cell and can appear as a clear rim."],
     ["scope:negative","Contrast","An outer rim","A halo surrounds the whole cell. Its position differs from that of a structure within the cell."],
     ["model:spore","Endospore","Distinct body within a rod","A dormant structure develops inside the vegetative cell."],
     ["scope:free","Free spore","Separate resistant body","Loss of the mother cell can leave an independent spore. This is survival rather than multiplication."],
-    ["map:rod,spore,rod","Survival","One returns to one","An endospore is a survival state. It is not equivalent to binary fission.",["Cell","Endospore","Cell"]]
+    ["map:rod,spore,rod","Survival","One returns to one","An endospore is a survival state. It is not equivalent to binary fission.",["Cell","Endospore","Cell"],["A vegetative cell forms a survival structure.","The dormant spore persists.","One spore gives rise to one cell, without multiplication."]]
   ],
   "p1-t10": ["Read the path of a moving cell",
     ["motion:still","Reference point","Start with a fixed grid","Look at the position of each cell relative to its neighbours and the grid."],
@@ -541,24 +541,24 @@ window.visualReviews = {
   ],
   "p1-t11": ["What does a susceptibility report mean?",
     ["scope:zone","Zone","Clear circular region","This represents inhibited visible growth around a disc."],
-    ["map:rings,scale","Diameter","Distance across a circle","Radius measures from centre to edge. Diameter spans the entire circle.",["Circle","Diameter"]],
-    ["map:scale,target","Breakpoint","Interpretive threshold","Criteria are specific to the organism, drug and clinical context. Raw sizes alone cannot rank drugs.",["Measurement","Threshold"]],
-    ["map:shield,whole","Category","Laboratory interpretation","A susceptibility category summarises evidence. Clinical outcome also depends on the animal and disease site.",["Category","Patient"]],
-    ["map:cow,heart,shield","Context","The patient matters","Clinical interpretation also depends on the host species and tissue involved.",["Species","Tissue","Outcome"]]
+    ["map:rings,scale","Diameter","Distance across a circle","Radius measures from centre to edge. Diameter spans the entire circle.",["Circle","Diameter"],["The zone has a centre and an edge.","A diameter passes through the centre from edge to edge."]],
+    ["map:scale,target","Breakpoint","Interpretive threshold","Criteria are specific to the organism, drug and clinical context. Raw sizes alone cannot rank drugs.",["Measurement","Threshold"],["The measurement is a distance.","A breakpoint gives that distance clinical meaning in a specific context."]],
+    ["map:shield,whole","Category","Laboratory interpretation","A susceptibility category summarises evidence. Clinical outcome also depends on the animal and disease site.",["Category","Patient"],["A category summarises laboratory evidence.","Outcome also depends on the animal and site."]],
+    ["map:cow,heart,shield","Context","The patient matters","Clinical interpretation also depends on the host species and tissue involved.",["Species","Tissue","Outcome"],["Host species matters when interpreting a result.","A drug may reach different tissues differently.","A laboratory category cannot guarantee recovery."]]
   ],
   "p1-t12": ["Can this report answer the clinical question?",
-    ["map:cow,tree","Identity","Which animal and site","An incorrect label breaks the link between a finding and its patient.",["Animal","Site"]],
-    ["map:shield,split","Integrity","How representative the material remains","Contamination can introduce organisms unrelated to the lesion.",["Integrity","Contamination"]],
+    ["map:cow,tree","Identity","Which animal and site","An incorrect label breaks the link between a finding and its patient.",["Animal","Site"],["The animal’s identity connects the finding to the patient.","The anatomical source changes the meaning of a result."]],
+    ["map:shield,split","Integrity","How representative the material remains","Contamination can introduce organisms unrelated to the lesion.",["Integrity","Contamination"],["Integrity means the material still represents its source.","Contaminants can introduce unrelated findings."]],
     ["host:cow,udder","Anatomical origin","Site matters","The same organism can have a different meaning on skin and in inflamed mammary tissue."],
-    ["map:link,eye","Context","How the result fits the case","An organism may be a resident at one site and significant at another.",["Finding","Clinical signs"]],
-    ["map:lens,tree,whole","Uncertainty","A result is one part of a case","History, tissue changes and laboratory findings contribute different evidence.",["Evidence","History","Patient"]]
+    ["map:link,eye","Context","How the result fits the case","An organism may be a resident at one site and significant at another.",["Finding","Clinical signs"],["The result is one piece of evidence.","The clinical pattern gives that evidence context."]],
+    ["map:lens,tree,whole","Uncertainty","A result is one part of a case","History, tissue changes and laboratory findings contribute different evidence.",["Evidence","History","Patient"],["Laboratory evidence has limits.","History helps explain the finding.","The whole patient is the focus of interpretation."]]
   ],
   "p1-t13": ["Read the arrangement of cocci",
     ["scope:cluster","Common features","Round and Gram-positive","Cell colour and outline can overlap even when grouping differs."],
     ["scope:cluster","Staphylococci","Grape-like clusters","Division in multiple planes produces irregular groups."],
     ["scope:chain","Streptococci","Strings of beads","Division along one plane favours chains or pairs."],
     ["host:cow,udder","Shared disease","Mastitis in dairy cattle","Both groups can inflame the udder. Clinical signs alone do not separate them."],
-    ["map:cluster,dots,chain","Catalase","Different enzyme patterns","Most staphylococci possess catalase. Streptococci typically lack it.",["Usually +","Catalase","Usually −"]]
+    ["map:cluster,dots,chain","Catalase","Different enzyme patterns","Most staphylococci possess catalase. Streptococci typically lack it.",["Usually +","Catalase","Usually −"],["Most staphylococci possess catalase.","Catalase breaks down hydrogen peroxide.","Streptococci usually lack this enzyme."]]
   ],
   "p1-t14": ["Enteric bacteria beyond the gut",
     ["model:negative","Outer membrane","A shared envelope","Members of these enteric groups typically have thin peptidoglycan and an outer membrane."],
@@ -582,18 +582,18 @@ window.visualReviews = {
     ["host:sheep,tree","Abortion","Pregnancy loss","Fetal loss is a clinical outcome. Infectious and noninfectious causes are possible."]
   ],
   "p5-t01": ["Separate three kinds of protection",
-    ["map:burst,eye","Risk","More than a hazard","Risk combines the likelihood of harm with its potential severity.",["Hazard","Likelihood"]],
-    ["map:shield,person","Biosafety","Accidental exposure","This discipline protects workers, animals and the environment from accidental harm.",["Protection","Worker"]],
-    ["map:wall,shield","Biosecurity","Unauthorised access","Access and accountability protect biological materials from misuse.",["Access","Protection"]],
-    ["map:tree,lens","Quality assurance","Reliable records","Traceability makes it possible to connect a result with the correct case.",["Records","Traceability"]],
-    ["map:person,net,leaf","One Health","Shared responsibilities","Protection extends to people, animals and the environment.",["Animals","People","Environment"]]
+    ["map:burst,eye","Risk","More than a hazard","Risk combines the likelihood of harm with its potential severity.",["Hazard","Likelihood"],["A hazard can cause harm.","Risk also depends on how likely and severe harm would be."]],
+    ["map:shield,person","Biosafety","Accidental exposure","This discipline protects workers, animals and the environment from accidental harm.",["Protection","Worker"],["Biosafety addresses accidental harm.","Workers are among the people protected."]],
+    ["map:wall,shield","Biosecurity","Unauthorised access","Access and accountability protect biological materials from misuse.",["Access","Protection"],["Access describes who is authorised.","Biosecurity helps prevent misuse."]],
+    ["map:tree,lens","Quality assurance","Reliable records","Traceability makes it possible to connect a result with the correct case.",["Records","Traceability"],["Records connect observations to cases.","Traceability makes that connection verifiable."]],
+    ["map:person,net,leaf","One Health","Shared responsibilities","Protection extends to people, animals and the environment.",["Animals","People","Environment"],["Animal health and human health are connected.","People can share health risks with animals.","Environmental conditions also influence those risks."]]
   ],
   "p5-t02": ["What can change the meaning of a result?",
-    ["map:cow,tree","Identity","Patient and tissue source","A result only has clinical meaning when connected to the right source.",["Animal","Source"]],
+    ["map:cow,tree","Identity","Patient and tissue source","A result only has clinical meaning when connected to the right source.",["Animal","Source"],["The patient must be identifiable.","The tissue source matters to interpretation."]],
     ["host:dog,lung","Location","Different tissue compartments","Evidence from the respiratory tract answers a different question from evidence about the blood."],
     ["genes:break","Integrity","Breakdown of biological material","Degradation can obscure evidence that was originally present."],
     ["graph:immune","Timing","Stage of illness","Antibodies and viral material can follow different timelines during infection."],
-    ["map:virus,antibody","Evidence","Agent or response","Viral material and antibodies represent different biological signals.",["Agent","Response"]]
+    ["map:virus,antibody","Evidence","Agent or response","Viral material and antibodies represent different biological signals.",["Agent","Response"],["Viral material is evidence about the agent.","Antibodies are evidence about the host response."]]
   ],
   "p5-t03": ["Visualise the living egg",
     ["egg:shell","Shell","An outer boundary","A porous mineral shell protects the developing egg while permitting gas exchange."],
@@ -603,14 +603,14 @@ window.visualReviews = {
     ["egg:yolk","Yolk","Stored nutrients","The yolk sac provides a link between nutrient reserves and the developing embryo."]
   ],
   "p5-t04": ["Three needs of an animal cell",
-    ["map:dots,cell","Nutrients","Energy and building blocks","Glucose and amino acids support metabolism and protein synthesis.",["Nutrients","Cell"]],
+    ["map:dots,cell","Nutrients","Energy and building blocks","Glucose and amino acids support metabolism and protein synthesis.",["Nutrients","Cell"],["Nutrients supply energy and molecular building blocks.","The cell uses both to maintain its functions."]],
     ["cell:normal","Cell membrane","A selective boundary","Cell membranes help separate internal chemistry from the surrounding fluid."],
-    ["map:drop,scale","Buffer","Stable acidity","Large pH changes can disrupt cellular enzymes.",["Acidity","Stability"]],
+    ["map:drop,scale","Buffer","Stable acidity","Large pH changes can disrupt cellular enzymes.",["Acidity","Stability"],["Acidity affects enzymes.","Buffers resist large pH changes."]],
     ["cell:osmosis","Osmotic balance","Stable cell volume","Animal cells lack a rigid wall. Water movement can alter their volume."],
-    ["map:cell,shield,scale","Homeostasis","Connected variables","Energy supply, acidity and water balance affect the same living cell.",["Cell","Membrane","Balance"]]
+    ["map:cell,shield,scale","Homeostasis","Connected variables","Energy supply, acidity and water balance affect the same living cell.",["Cell","Membrane","Balance"],["The cell maintains its internal environment.","The membrane separates internal and external fluid.","Water balance helps preserve cell volume."]]
   ],
   "p5-t05": ["Read a cell line record",
-    ["map:tree,cell","Lineage","History of the population","A continuous cell line can keep dividing indefinitely under suitable conditions.",["Source","Descendants"]],
+    ["map:tree,cell","Lineage","History of the population","A continuous cell line can keep dividing indefinitely under suitable conditions.",["Source","Descendants"],["A cell line has an original tissue source.","Later generations share a lineage."]],
     ["cell:growth","Division","Changes in cell number","A dividing population can increase in number long before the available surface is covered."],
     ["scope:sheet","Confluence","Surface coverage","This describes the proportion of a surface occupied by adherent cells."],
     ["graph:steps","Passage number","Record of transfers","It counts subculture events and differs from the number of cell divisions."],
@@ -620,22 +620,22 @@ window.visualReviews = {
     ["scope:count","Total count","All cells counted","Both viable and nonviable cells contribute to this number."],
     ["scope:viable","Viability","Fraction alive","If 80 of 100 counted cells are viable, viability is 80%."],
     ["graph:fraction","Percentage","A fraction of the whole","The same 80 percent viability could describe eight of ten cells or eighty of one hundred."],
-    ["map:dots,scale","Concentration","Cells per unit volume","A percentage alone cannot tell you how densely cells are distributed.",["Cells","Per volume"]],
-    ["map:scale,drop,dots","Volume","A different denominator","Two samples can have the same cell count but different concentrations if their volumes differ.",["Volume","Sample","Cell count"]]
+    ["map:dots,scale","Concentration","Cells per unit volume","A percentage alone cannot tell you how densely cells are distributed.",["Cells","Per volume"],["Cell number is the numerator.","Concentration divides that count by the volume."]],
+    ["map:scale,drop,dots","Volume","A different denominator","Two samples can have the same cell count but different concentrations if their volumes differ.",["Volume","Sample","Cell count"],["Volume is the space containing the cells.","Two samples can differ in volume.","Equal counts can therefore give different concentrations."]]
   ],
   "p5-t07": ["What can happen to a frozen cell?",
     ["cell:sleep","Metabolic slowing","Reduced biochemical activity","Very low temperatures slow cellular processes."],
     ["cell:normal","Membrane","A fragile boundary","The cell depends on an intact membrane to separate its internal environment from the exterior."],
     ["cell:ice","Ice injury","Physical disruption","Crystal formation can damage delicate membranes."],
     ["cell:osmosis","Osmotic injury","Water redistribution","Changes in solute concentration can shift water across a membrane."],
-    ["map:cell,shield,scale","Recovery","Two different outcomes","Structural appearance and retained cell function are different indicators of recovery.",["Appearance","Survival","Function"]]
+    ["map:cell,shield,scale","Recovery","Two different outcomes","Structural appearance and retained cell function are different indicators of recovery.",["Appearance","Survival","Function"],["Shape describes visible structure.","Survival requires retained biological function.","Appearance alone cannot prove recovery."]]
   ],
   "p5-t08": ["From tissue origin to cell lifespan",
-    ["map:bird,cell,sheep","Origin","Species and tissue","A cell population carries a history of both the animal and the tissue it came from.",["Chicken","Cell source","Sheep"]],
+    ["map:bird,cell,sheep","Origin","Species and tissue","A cell population carries a history of both the animal and the tissue it came from.",["Chicken","Cell source","Sheep"],["Chicken embryo fibroblasts come from avian tissue.","Both animal species and tissue matter.","Lamb kidney cells come from ovine renal tissue."]],
     ["scope:fibres","CEF","Avian embryonic connective tissue","Chick embryo fibroblasts are commonly represented as elongated cells."],
     ["scope:sheet","Lamb kidney","Ovine renal tissue","Kidney-derived populations may include closely packed epithelial cells."],
     ["graph:falling","Primary cells","Finite lifespan","Cells directly derived from tissue generally have limited division potential compared with continuous lines."],
-    ["map:cell,tree,cluster","Diversity","Several cell types","A tissue contains distinct cell populations. Its cells need not all share the same outline.",["Tissue","Cell types","Population"]]
+    ["map:cell,tree,cluster","Diversity","Several cell types","A tissue contains distinct cell populations. Its cells need not all share the same outline.",["Tissue","Cell types","Population"],["Tissue is composed of several kinds of cell.","The cells can have different shapes and functions.","One population can contain several cell types."]]
   ],
   "p5-t09": ["Spot three cytopathic changes",
     ["scope:sheet","Baseline","An intact cell layer","Look at the shared boundaries between neighbouring cells before comparing different changes."],
@@ -647,9 +647,9 @@ window.visualReviews = {
   "p5-t10": ["What is the unit describing?",
     ["scope:plaque","Plaque","Local focus of cell damage","A visible focus represents an infectious event in a cell layer."],
     ["graph:half","TCID₅₀","Infection in 50% of test cultures","This is a statistical endpoint across cultures, distinct from the fraction of cells damaged."],
-    ["map:cell,burst,lens","Different scales","One focus or many cultures","A local focus describes part of one layer. A statistical endpoint summarises a group of cultures.",["Cell layer","Local focus","Observation"]],
+    ["map:cell,burst,lens","Different scales","One focus or many cultures","A local focus describes part of one layer. A statistical endpoint summarises a group of cultures.",["Cell layer","Local focus","Observation"],["The layer contains many cells.","A focus is a local region of change.","A statistical endpoint summarises multiple cultures."]],
     ["model:ico","Particle count","Physical virions","Some particles lack infectivity, so a physical count differs from an infectious titre."],
-    ["map:capsid,scale,cell","Meaning","Counts are not interchangeable","Particle number, infectious units and a statistical endpoint answer different questions.",["Particles","Units","Infectivity"]]
+    ["map:capsid,scale,cell","Meaning","Counts are not interchangeable","Particle number, infectious units and a statistical endpoint answer different questions.",["Particles","Units","Infectivity"],["A particle is a physical object.","An infectious unit measures biological activity.","Some particles cannot establish infection."]]
   ],
   "p5-t11": ["Binding and protection are different questions",
     ["model:envelope","Surface","An accessible shape","Antibodies recognise specific sites on antigens. Sites differ in their functional importance."],
@@ -663,21 +663,21 @@ window.visualReviews = {
     ["immune:bind","Antibody","Specific binding partner","Multiple binding arms allow antibodies to bridge antigen molecules."],
     ["immune:bridge","Cross-linking","From pairs to networks","Binding arms can connect neighbouring antigens into larger complexes."],
     ["immune:complex","Precipitate","Visible lattice","Large linked complexes form a line where antigen and antibody meet in suitable proportions."],
-    ["map:antibody,scale,net","Relative amounts","Why proportions matter","Excess of one partner can limit the extent of a visible lattice.",["Antibody","Proportions","Lattice"]]
+    ["map:antibody,scale,net","Relative amounts","Why proportions matter","Excess of one partner can limit the extent of a visible lattice.",["Antibody","Proportions","Lattice"],["Antibodies bind specific sites.","Relative amounts affect how many bridges form.","Many connected complexes form a visible lattice."]]
   ],
   "p5-t13": ["Read the red-cell pattern",
     ["blood:plain","Red cells","Separate particles","The appearance of many cells together depends on whether they are linked."],
     ["blood:button","Button","Compact sediment","Unlinked red cells settle together in a small area."],
     ["blood:mat","Mat","Diffuse lattice","Haemagglutination links red cells into a spreading network."],
-    ["map:blood,scale","HA titre","Measure of agglutinating activity","This describes red-cell binding activity. It does not directly count infectious virus.",["Red cells","HA activity"]],
-    ["map:virus,link,blood","Meaning","Binding is one property","A particle can retain binding activity without retaining infectivity.",["Particle","Binding","Red cells"]]
+    ["map:blood,scale","HA titre","Measure of agglutinating activity","This describes red-cell binding activity. It does not directly count infectious virus.",["Red cells","HA activity"],["Red cells can be joined into a network.","HA describes agglutinating activity."]],
+    ["map:virus,link,blood","Meaning","Binding is one property","A particle can retain binding activity without retaining infectivity.",["Particle","Binding","Red cells"],["The particle can have binding sites.","Binding can connect red cells.","Linked cells form a mat."]]
   ],
   "p5-t14": ["Why a button can mean inhibition",
     ["blood:mat","Agglutination","Linked red cells","Viral binding can connect red cells into a visible mat."],
     ["immune:block","Inhibition","Antibody blocks the link","When binding is blocked, red cells remain separate and can settle as a button."],
     ["blood:button","Compact pattern","Unlinked cells settle","The button reflects lack of a spreading network. Its meaning depends on the question being asked."],
-    ["map:antibody,scale","HI titre","Measure of blocking activity","HI describes antibody activity. HA describes the agglutinating activity itself.",["Antibody","HI activity"]],
-    ["map:blood,antibody,shield","HA and HI","What changes between them?","HA concerns agglutinating activity. HI concerns inhibition of that activity by antibodies.",["HA","Antibody","HI"]]
+    ["map:antibody,scale","HI titre","Measure of blocking activity","HI describes antibody activity. HA describes the agglutinating activity itself.",["Antibody","HI activity"],["Antibodies can prevent red-cell linking.","HI describes that blocking activity."]],
+    ["map:blood,antibody,shield","HA and HI","What changes between them?","HA concerns agglutinating activity. HI concerns inhibition of that activity by antibodies.",["HA","Antibody","HI"],["HA reflects red-cell linking.","Antibody can block the link.","HI measures inhibition of linking."]]
   ],
   "p5-t15": ["Which molecule does the report describe?",
     ["immune:bind","Antibody ELISA","Host immune response","Antibodies can reflect prior exposure or vaccination and may persist after recovery."],
@@ -686,4 +686,106 @@ window.visualReviews = {
     ["model:dna","Molecular test","Genetic material","A nucleic acid signal alone does not establish that infectious particles are present."],
     ["graph:immune","Timing","Signals can overlap","Antibodies can remain detectable after recovery. A response and a direct agent signal need not peak together."]
   ],
+};
+
+// One closing association per lesson, shown when playback ends.
+window.visualTakeaways = {
+  "u1-t01": "Leeuwenhoek saw microbes. Pasteur challenged spontaneous generation. Koch linked particular microbes to disease.",
+  "u1-t02": "Read a name from broad to narrow. Genus first, specific epithet second, then a strain designation if needed.",
+  "u1-t03": "Magnification makes it bigger. Resolution separates neighbours. Micrometry tells you its actual size.",
+  "u1-t04": "Simple stains show shape, differential stains separate groups and negative stains colour the background.",
+  "u1-t05": "Outside to inside, look for the optional capsule, the supporting wall, the membrane and the DNA within.",
+  "u1-t06": "Read the slope. Adjust, double, balance, decline.",
+  "u1-t07": "A resident belongs at a site. An opportunist takes advantage of weakened barriers. A saprophyte uses dead material.",
+  "u1-t08": "Direct contact joins hosts, a fomite links them indirectly and vertical transmission links generations.",
+  "u1-t09": "Attachment helps a bacterium stay. Evasion helps it persist. Injury explains the signs.",
+  "u1-t10": "Bacteraemia means bacteria in blood. Toxaemia means toxin in blood. Neither word alone establishes sepsis.",
+  "u1-t11": "Three routes, three carriers. Free DNA, a phage or a cell-to-cell link.",
+  "u1-t12": "A drug can fail to enter, get pumped out, be broken down or lose its binding site.",
+  "u1-t13": "Picture a grape cluster, then a cow’s udder. S. aureus is one important cause of contagious mastitis.",
+  "u1-t14": "Think chains. Group B links to the bovine udder, S. equi to strangles, and enterococci to the gut.",
+  "u1-t15": "Layered nodes in sheep, summer mastitis in cattle, lung abscesses in foals. Recall the host and the site together.",
+  "u1-t16": "Circling points to the brainstem in listeriosis. Pig erysipelas can involve skin, joints and heart valves.",
+  "u1-t17": "A Bacillus rod can form an endospore. One spore preserves one cell lineage without increasing the count.",
+  "u1-t18": "Link M. bovis with lung granulomas, Johne’s with a thickened intestine and avian TB with bird organs.",
+  "u1-t19": "Tetanus stiffens, botulism weakens, blackleg damages muscle and enterotoxaemia starts in the gut.",
+  "u1-t20": "Lumpy jaw affects bone. Wooden tongue affects soft tissue. Both can make eating difficult.",
+  "u1-t21": "An E. coli strain can be a resident or a pathogen. Site and strain both matter.",
+  "u1-t22": "Salmonella often involves the gut, Y. pestis is associated with fleas and Proteus with urinary stones.",
+  "u1-t23": "Pseudomonas links ears and fleece. Burkholderia includes the causes of glanders and melioidosis.",
+  "u1-t24": "Pasteurella links haemorrhagic septicaemia and fowl cholera. Mannheimia is a major player in shipping fever.",
+  "u1-t25": "Tongue in cattle, pleura in pigs, multiple serosal surfaces in Glässer’s disease. Follow the affected tissue.",
+  "u1-t26": "Usual hosts overlap. Remember abortus in cattle, melitensis in sheep and goats, suis in pigs and canis in dogs.",
+  "u1-t27": "Curved outlines overlap. C. jejuni links to enteritis and C. fetus to reproductive disease.",
+  "u1-t28": "Bordetella targets airways. Moraxella bovis affects the eye.",
+  "u1-t29": "Think gut, hoof and liver. Bacteroides, Dichelobacter and Fusobacterium illustrate these sites.",
+  "u1-t30": "One spiral body plan, several sites. Leptospira in kidneys, Borrelia in joints and Brachyspira in the colon.",
+  "u1-t31": "No rigid wall explains two clues together. Shape varies and beta-lactams lack their usual target.",
+  "u1-t32": "Remember the host cell. A. marginale in bovine red cells, E. canis in canine monocytes.",
+  "u1-t33": "The elementary body travels. The reticulate body divides. The inclusion houses the cycle.",
+  "u1-t34": "Emerging means new or increasing. Re-emerging means returning. Transboundary means crossing borders.",
+  "u5-t01": "Viruses package genetic instructions but depend on host ribosomes to make proteins.",
+  "u5-t02": "A helix coils, an icosahedron has 20 faces and a poxvirus is complex. An envelope is a separate feature.",
+  "u5-t03": "ICTV gives a name. Baltimore follows the route to mRNA. Morphology describes the particle.",
+  "u5-t04": "Attach and enter, uncover the genome, make parts, assemble them and release particles.",
+  "u5-t05": "Recombination changes a stretch of sequence. Reassortment exchanges whole segments. Mixing can change only the coat.",
+  "u5-t06": "Lysis breaks the boundary. Fusion joins cells. Inclusions collect material within a cell.",
+  "u5-t07": "Tropism explains where infection occurs, latency explains its return and immunity can contribute to injury.",
+  "u5-t08": "A whole host shows interacting organs. An egg contains developing tissues. A cell layer shows individual cell changes.",
+  "u5-t09": "Gumboro damages developing B cells in the bursa, so the chick can lose antibody responses.",
+  "u5-t10": "Bluetongue and African horse sickness involve vessels. Rotavirus damages intestinal villi.",
+  "u5-t11": "Newcastle disease can involve airways, intestine and nerves. The patterns can overlap in one bird.",
+  "u5-t12": "PPR in small ruminants and distemper in dogs can both weaken immune defences.",
+  "u5-t13": "Rabies mainly affects the nervous system. Bovine ephemeral fever is associated with sudden fever and stiffness.",
+  "u5-t14": "Borna disease connects an RNA virus with an unusual location, the nucleus, and a major target, the brain.",
+  "u5-t15": "Drift changes small sites. Shift is a major antigenic jump that can involve whole influenza A segments.",
+  "u5-t16": "One family, different tissues. Chicken airways, piglet intestine and systemic inflammation in feline infectious peritonitis.",
+  "u5-t17": "Inflamed blood vessels leak. Fluid outside those vessels explains swelling in equine viral arteritis.",
+  "u5-t18": "FMD vesicles in the mouth explain salivation. Foot lesions explain lameness.",
+  "u5-t19": "Calicivirus links a cat’s tongue ulcers, respiratory signs and sometimes a temporary limp.",
+  "u5-t20": "Mosquitoes connect hosts. Horses usually end eastern and western transmission chains but can amplify epidemic Venezuelan strains.",
+  "u5-t21": "Classical swine fever affects pigs. Early fetal BVD can lead to persistence in cattle. Border disease can cause trembling lambs.",
+  "u5-t22": "Retroviral RNA is copied into DNA. Integrated DNA helps explain long-term persistence.",
+  "u5-t23": "Poxviruses have complex particles. Skin nodules, scabs and oral lesions vary with virus and host.",
+  "u5-t24": "Both swine fevers can cause bleeding. African swine fever virus has DNA, classical swine fever virus has RNA.",
+  "u5-t25": "Herpesviruses can persist after recovery. In horses, EHV-1 can involve pregnancy and nerves as well as airways.",
+  "u5-t26": "Marek’s disease links nerves and T cells. Laryngotracheitis targets airways. Duck plague can involve the gut.",
+  "u5-t27": "The reservoir can look healthy. Sheep can carry the agent of malignant catarrhal fever that causes severe disease in cattle.",
+  "u5-t28": "CAV-1 links liver disease with blue eye. CAV-2 mainly affects airways. EDS-76 affects eggshells.",
+  "u5-t29": "Papillomavirus drives local tissue growth. Cellular immunity helps many warts regress.",
+  "u5-t30": "Parvovirus favours dividing cells. Damaged crypts impair gut renewal and damaged marrow lowers blood cell production.",
+  "u5-t31": "Both genomes are circular. Chicken anaemia virus and porcine circovirus belong to different families.",
+  "u5-t32": "A misfolded protein can promote more misfolding. Spongiform brain damage links scrapie in sheep with BSE in cattle.",
+  "u5-t33": "Separate the reservoir from the bridge host. Recall pigs in the Malaysian Nipah outbreak and horses in Hendra spillover.",
+  "p1-t01": "Protective equipment shields a person, engineering controls isolate hazards and administrative controls organise work.",
+  "p1-t02": "Cleaning removes material. Disinfection concerns objects, antisepsis living tissue and sterilisation includes spores.",
+  "p1-t03": "Nutrients supply material and energy. Buffers resist pH changes. Oxygen requirements vary.",
+  "p1-t04": "Inoculum is the starting material. Medium is the environment. Culture is the population under study.",
+  "p1-t05": "A colony is a visible population. Similar appearance alone cannot prove a culture is pure.",
+  "p1-t06": "Simple staining colours the cell. Negative staining colours the background.",
+  "p1-t07": "Thick peptidoglycan usually goes with purple. Thin peptidoglycan plus an outer membrane usually goes with pink.",
+  "p1-t08": "Acid-fast rods retain the primary colour. The background can take the blue counterstain.",
+  "p1-t09": "Capsule outside, endospore inside, free spore separate from the parent rod.",
+  "p1-t10": "Travel leaves a path, jitter stays local and drift carries neighbours together.",
+  "p1-t11": "A diameter is a measurement. A breakpoint gives it context. Outcome also depends on the patient.",
+  "p1-t12": "Connect the animal, the site and the clinical history before interpreting a result.",
+  "p1-t13": "Staphylococci usually cluster and have catalase. Streptococci often form chains and lack catalase.",
+  "p1-t14": "A capsule suggests Klebsiella, urinary stones can accompany Proteus and several genera cause enteric signs.",
+  "p1-t15": "Think ear, bird and muscle. Pseudomonas, Pasteurella and Clostridium each illustrate one association.",
+  "p1-t16": "Mastitis names the mammary gland, pneumonia the lung and enteritis the intestine. None names a cause.",
+  "p5-t01": "Biosafety addresses accidental harm. Biosecurity addresses misuse. Quality assurance preserves reliability.",
+  "p5-t02": "Source, integrity and timing all affect how much a result can tell you.",
+  "p5-t03": "The shell protects, membranes separate, fluid cushions and yolk nourishes the embryo.",
+  "p5-t04": "Nutrients support metabolism, buffers stabilise acidity and water movement changes cell volume.",
+  "p5-t05": "Confluence describes surface coverage. Passage number counts transfers. Neither counts cell divisions.",
+  "p5-t06": "Total count includes all cells. Viability is the fraction alive. Concentration is the number per volume.",
+  "p5-t07": "Cold slows metabolism. Ice and water shifts can each injure a membrane.",
+  "p5-t08": "Cell origin includes species and tissue. Primary populations generally have limited division potential.",
+  "p5-t09": "Rounding changes shape, fusion joins cells, lysis breaks cells and inclusions collect material.",
+  "p5-t10": "A plaque is a local focus. TCID₅₀ describes a proportion of cultures. Particle count includes noninfectious particles.",
+  "p5-t11": "Binding means recognition. Neutralisation means loss of infectivity.",
+  "p5-t12": "Antibody arms bridge antigens. Large linked complexes can become a visible line.",
+  "p5-t13": "Linked red cells form a mat. Unlinked cells settle into a button. HA measures linking activity.",
+  "p5-t14": "If antibodies prevent red-cell linking, a button can indicate inhibition. HA and HI ask different questions.",
+  "p5-t15": "Antibody reflects the host response. Antigen and nucleic acid tests look for material from the agent."
 };

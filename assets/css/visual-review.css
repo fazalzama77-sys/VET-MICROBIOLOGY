@@ -1,37 +1,39 @@
 .vr {
-  --night: color-mix(in srgb, var(--ivri-blue-dark) 23%, black);
-  --paper: color-mix(in srgb, var(--ivri-blue) 5%, white);
-  --aqua: color-mix(in srgb, var(--ivri-teal) 55%, white);
-  --sky: color-mix(in srgb, var(--ivri-blue) 54%, white);
-  --gold: color-mix(in srgb, var(--ivri-amber-fill) 76%, white);
-  --pink: color-mix(in srgb, var(--ivri-coral) 64%, white);
-  --lilac: color-mix(in srgb, var(--ivri-purple-fill) 61%, white);
+  /* Keep the teaching surface light even when the reader is in night mode. */
+  color-scheme: light;
+  --sheet: white;
+  --ink: color-mix(in srgb, var(--ivri-blue-dark) 29%, black);
+  --aqua: var(--ivri-teal-dark);
+  --sky: var(--ivri-blue);
+  --gold: var(--ivri-amber);
+  --pink: var(--hl-pink-border);
+  --lilac: var(--ivri-purple);
+  --tint: color-mix(in srgb, var(--sky) 5%, var(--sheet));
+  --line: color-mix(in srgb, var(--sky) 23%, var(--sheet));
+  --accent: var(--sky);
+  color: var(--ink);
   margin-block: var(--s8);
   overflow: hidden;
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-lg);
   scroll-margin-top: calc(var(--header-h) + var(--s2));
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--sheet);
+  border: 1px solid var(--line);
   container-type: inline-size;
 }
 .vr header,
 .vr-tools,
 .vr-stage {
-  background: var(--night);
-  color: var(--paper);
+  background: var(--sheet);
+  color: var(--ink);
 }
 .vr header {
-  padding: var(--s4) var(--s5) var(--s1);
+  padding: var(--s4) var(--s5);border-bottom:1px solid var(--line);
 }
-.vr header span {
-  font: 700 var(--fs-xs) var(--font-mono);
-  letter-spacing: 0.12em;
-  color: var(--aqua);
-}
+
 .vr h2 {
-  font-size: var(--fs-xl);
-  margin: var(--s1) 0 0;
+  font-size: var(--fs-lg);
+  margin: 0;
   line-height: var(--lh-tight);
   color: inherit;
 }
@@ -41,7 +43,7 @@
 .vr-pair {
   display: flex;
   align-items: center;
-  background: var(--night);
+  background: var(--sheet);
 }
 .vr-pair > * {
   flex: 1;
@@ -62,12 +64,12 @@
   padding: var(--s1) var(--s2);
 }
 .vr .vr-pin {
-  color: var(--paper);
+  color: var(--ink);
   border-color: var(--sky);
-  background: var(--night);
+  background: var(--sheet);
 }
 .vr .vr-pin[aria-pressed="true"] {
-  color: var(--night);
+  color: var(--sheet);
   background: var(--gold);
 }
 .vr canvas {
@@ -90,9 +92,9 @@
   min-height: 42px;
   border-radius: var(--r-full);
   padding: 0 var(--s3);
-  border: 1px solid var(--border);
-  color: var(--text);
-  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--tint);
 }
 .vr button:focus-visible,
 .vr canvas:focus-visible {
@@ -103,8 +105,8 @@
   position: absolute;
   top: var(--s2);
   right: var(--s2);
-  color: var(--paper);
-  background: var(--night);
+  color: var(--ink);
+  background: var(--sheet);
   border-color: var(--sky);
   min-height: 36px;
 }
@@ -118,7 +120,7 @@
 .vr-stage button[aria-pressed="true"],
 .vr .vr-play {
   background: var(--aqua);
-  color: var(--night);
+  color: var(--sheet);
 }
 .vr .vr-play {
   min-width: 85px;
@@ -159,12 +161,12 @@
   border-color: var(--accent);
 }
 .vr-nav button[aria-current="step"] {
-  color: var(--text-invert);
+  color: var(--sheet);
   background: var(--accent);
 }
 .vr-note {
   padding: var(--s3) var(--s5);
-  min-height: 130px;
+
 }
 .vr-note h3 {
   font-size: var(--fs-lg);
@@ -185,8 +187,8 @@
 .vr footer {
   padding: var(--s3) var(--s5);
   font-size: var(--fs-sm);
-  background: var(--surface-2);
-  color: var(--text-muted);
+  background: var(--tint);
+  color: var(--ink);
 }
 @container (max-width:559px) {
   .vr-pair {
@@ -234,9 +236,7 @@
   .vr-nav > button {
     max-width: 38px;
   }
-  .vr-note {
-    min-height: 150px;
-  }
+
   .vr-stage button {
     min-height: 32px;
     padding-inline: var(--s2);
@@ -275,3 +275,49 @@
     display: none;
   }
 }
+.vr .vr-watch {
+  color: var(--aqua);
+  line-height: var(--lh-snug);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  margin-top: var(--s2);
+}
+.vr .vr-labels button {
+  transform: translate(-50%,-50%);
+  position: absolute;
+  height: 16%;
+  min-height: 34px;
+  min-width: 0;
+  padding: 0;
+  right: auto;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  border-radius: var(--r-md);
+}
+.vr .vr-labels button[aria-pressed=true]{background:transparent}
+.vr .vr-labels button:hover, .vr .vr-labels button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.vr .vr-note {
+  min-height: 0;
+  border-top:1px solid var(--line);
+  background:var(--tint);
+  color:var(--ink);
+  padding-block:var(--s2);
+}
+.vr .vr-note h3 {color:var(--sky);font-size:var(--fs-md)}
+.vr .vr-note p {color:inherit}
+
+:root[data-theme="dark"] .vr {
+  --sky: color-mix(in srgb, var(--ivri-blue) 57%, black);
+  --aqua: color-mix(in srgb, var(--ivri-teal) 50%, black);
+  --gold: color-mix(in srgb, var(--ivri-amber) 52%, black);
+  --pink: color-mix(in srgb, var(--hl-pink-border) 68%, black);
+  --lilac: color-mix(in srgb, var(--ivri-purple) 63%, black);
+}
+.vr footer {border-top:1px solid var(--line);}
+.vr .vr-tools {padding-bottom:var(--s1)}
+.vr .vr-nav {padding-bottom:var(--s3)}
+.vr .vr-stage .vr-labels button[aria-pressed="true"] {background:transparent}

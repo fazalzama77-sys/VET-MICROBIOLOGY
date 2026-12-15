@@ -150,9 +150,8 @@
 
   function createRenderer(canvas) {
     const g = canvas.getContext("2d");
-    const style = getComputedStyle(canvas);
-    const token = (k) => style.getPropertyValue("--" + k).trim();
-    const [a, b, c, d, e, white, bg] = ["aqua", "sky", "gold", "pink", "lilac", "paper", "night"].map((k) => {
+    
+    const [a, b, c, d, e, ink, bg] = ["aqua", "sky", "gold", "pink", "lilac", "ink", "sheet"].map((k) => {
       const node = canvas.parentNode;
       node.style.color = "var(--" + k + ")";
       const v = getComputedStyle(node).color;
@@ -214,10 +213,10 @@
         y,
         r,
         grad(x, y, r, [
-          [0, white],
+          [0, bg],
           [0.3, col],
           [0.8, col],
-          [1, bg],
+          [1, ink],
         ]),
       );
     const cloud = (x, y, r, col, v = 0.25) =>
@@ -245,7 +244,7 @@
         g.stroke();
       }
     };
-    function label(s, x, y, col = white, size = 22) {
+    function label(s, x, y, col = ink, size = 22) {
       g.font = "650 " + size + "px system-ui";
       g.textAlign = "center";
       g.textBaseline = "middle";
@@ -277,7 +276,6 @@
         g.lineDashOffset = -t * 17;
         dot(x, y, r + 8, null, col, 1.8);
       });
-      bead(x + cos(t) * r, y + sin(t) * r, 5, col);
     }
     function strand(x, y, len, amp, col, phase = 0, w = 4) {
       path(
@@ -291,12 +289,328 @@
         j = x * sin(angle) + z * cos(angle);
       return [h, y * cos(tilt) - j * sin(tilt), j * cos(tilt) + y * sin(tilt)];
     };
+    // Each annotation has a target in scene coordinates and a readable, fixed
+    // button in the margin. Canvas labels are also preserved in pinned snapshots.
+    let notes=[], selected=-1, sceneScale=1;
+    const slots=[[98,123],[542,268],[98,304]];
+    function note(name,detail,x,y,box=slots[notes.length]){
+      notes.push({name,detail,x,y,box});
+    }
+    function annotate(lens){
+      const strokes=[a,c,e];
+      notes.forEach(({name,x,y,box:[bx,by,width=182]},i)=>{
+        const color=strokes[i],active=i===selected;
+        let tx=320+(x-320)*sceneScale,ty=210+(y-180)*sceneScale;
+        if(lens && Math.hypot(tx-lens[0],ty-lens[1])<42){
+          tx=tx*2-lens[0];ty=ty*2-lens[1];
+        }
+        const lines=name.split("|");
+        const height=lines.length>1?67:48;
+        const dx=tx-bx,dy=ty-by;
+        const factor=min(1,width/2/abs(dx||.01),height/2/abs(dy||.01));
+        const edge=[bx+dx*factor,by+dy*factor];
+        const line=[edge,[tx,ty]];
+        path(line,bg,active?8:6);
+        path(line,color,active?4:2.5);
+        dot(tx,ty,active?9:6,bg,color,3);
+        dot(tx,ty,2.5,color);
+        if(active)dot(tx,ty,16,null,color,2);
+      });
+      notes.forEach(({name,box:[x,y,w=182]},i)=>{
+        const color=strokes[i],active=i===selected;
+        const lines=name.split("|"),height=lines.length>1?67:48;
+        g.beginPath();g.roundRect(x-w/2,y-height/2,w,height,13);
+        g.fillStyle=active?color:bg;g.fill();
+        g.strokeStyle=color;g.lineWidth=2;g.stroke();
+        g.fillStyle=active?bg:ink;g.textAlign="center";g.textBaseline="middle";
+        g.font="650 24px system-ui";
+        lines.forEach((line,j)=>g.fillText(line,x,y+(j-(lines.length-1)/2)*27,w-12));
+      });
+    }
+
+    function modelLabels(k,targets){
+      // Pick a visible point on the named layer facing its own label.
+      function target(key,name,description){
+        const [bx,by]=slots[notes.length];
+        const score=([x,y,z])=>(x-320)*(bx-320)/190+(y-163)*(by-210)/120+z*.75;
+        const [x,y]=targets[key].reduce((best,v)=>score(v)>score(best)?v:best);
+        note(name,description,x,y);
+      }
+      const dna=()=>target("core","DNA","The gold coil represents genetic information in the nucleoid. There is no membrane around it.");
+      const protein=()=>target("ribosome","Ribosomes","The small violet dots represent ribosomes. They read messenger RNA to build proteins.");
+      const shell=()=>target("face","Capsid face","A triangle represents one of 20 faces of the protein shell. Many protein subunits form the shell.");
+      switch(k){
+        case "capsule":
+          target("outer","Capsule","The outer blue halo surrounds the cell wall. A capsule can make engulfment by immune cells harder.");
+          target("surface","Cell wall","The firmer layer beneath the capsule supports the cell and helps it keep its shape.");
+          dna();break;
+        case "negative":
+          target("outer","Outer|membrane","This extra membrane contains lipopolysaccharide (LPS). Its lipid A portion accounts for endotoxin activity.");
+          target("wall","Thin wall","A thin layer of peptidoglycan lies between two membranes. Compare it with the thicker Gram-positive wall.");
+          target("surface","Inner|membrane","This boundary controls exchange between the cytoplasm and its surroundings.");break;
+        case "wall":
+          target("wall","Thick wall","Violet beads represent the peptidoglycan mesh. It resists internal pressure and supports cell shape.");
+          target("surface","Membrane","The membrane underneath the wall regulates what enters and leaves the cell.");
+          dna();break;
+        case "waxy":
+          target("outer","Waxy layer","Mycolic acids in the lipid-rich envelope help explain why these bacteria retain the acid-fast stain.");
+          target("wall","Cell wall","Peptidoglycan provides a supporting framework beneath the lipid-rich exterior.");break;
+        case "nucleoid":
+          dna();protein();target("surface","Cell boundary","The envelope surrounds the cytoplasm. Notice that the DNA has no separate nuclear envelope.");break;
+        case "spore":
+          target("spore","Endospore","The gold body is a dormant survival form. A single spore can later give rise to one vegetative cell.");
+          target("surface","Mother cell","The spore develops inside this cell. Spore formation does not multiply the population.");break;
+        case "ico":case "adeno":
+          shell();
+          if(k==="adeno")target("fibre","Fibre","Fibres project from capsid vertices. They help the virus attach to a host cell.");
+          else target("vertex","Vertex","Five faces meet at a corner. The intact icosahedron has 12 such corners. Expand separates the faces for viewing.");
+          break;
+        case "helix":
+          target("strand","Protein coat","Repeating protein units follow the RNA in a spiral. The coil describes the nucleocapsid, not the outer shape of every virion.");
+          target("inside","RNA","The small gold beads follow the same helical path. They represent RNA packaged by the proteins.");break;
+        case "dna":case "plasmid":
+          target("strand","DNA strand","The chain carries genetic information in the order of its bases.");
+          target("second","Partner|strand","The second strand has a complementary sequence. Each strand can serve as a template.");
+          if(k==="dna")target("pair","Base pair","Each rung represents two complementary bases connecting the strands. A pairs with T and G pairs with C.");
+          break;
+        case "rna":case "circle":
+          target("strand",k==="rna"?"RNA strand":"DNA loop",k==="rna"?"Follow the single chain from end to end. Its sequence carries the genetic message. The coil here is schematic.":"Follow the strand until it returns to its starting point. This genome is circular and single-stranded.");
+          break;
+        case "brick":case "bullet":
+          target("surface","Outer shape",k==="brick"?"The boxy outer contour is a clue to poxvirus architecture. Internal structures are simplified.":"The rounded end and flat base give the classic rhabdovirus silhouette.");
+          target("core",k==="brick"?"DNA core":"RNA coil",k==="brick"?"The central coil represents DNA within the complex core.":"RNA and its associated proteins form a helical nucleocapsid inside the envelope.");break;
+        case "flu":case "two":
+          note(k==="flu"?"8 segments":"2 segments",k==="flu"?"Each wavy line is a separate RNA segment. Count eight. Segmentation is the basis of reassortment.":"Each pair of lines represents one double-stranded RNA segment. There are two segments.",k==="flu"?257:299,149);
+          if(k==="flu")target("spike","Surface|proteins","HA and NA project from the envelope. HA helps binding and NA helps release. The studs are schematic.");
+          else note("Capsid","A protein shell protects both segments. This particle lacks a lipid envelope.",420,209);
+          break;
+        case "envelope":
+          target("spike","Spike","These proteins project outward. Some recognise a receptor on a host cell.");
+          note("Envelope","A lipid membrane surrounds the particle and supports its surface proteins.",418,213);break;
+        case "wheel":
+          note("Spokes","The radial pattern gives rotavirus its wheel-like appearance. These lines illustrate the appearance, not genome segments.",276,163);
+          note("Outer rim","The rim represents the outer protein shell of this non-enveloped virus.",421,206);break;
+      }
+    }
+
+    function scopeLabels(k,zoom){
+      const item=(i,name,why,offset=0)=>{
+        const angle=i*2.4;
+        note(name,why,320+zoom*(cos(angle)*sqrt(i)*30+sin(t+i)*3+offset*cos(angle+t*.027)),166+zoom*(sin(angle)*sqrt(i)*30+cos(t+i)*3+offset*sin(angle+t*.027)));
+      };
+      switch(k){
+        case "mixed":
+          item(12,"Coccus","The round outline is a sphere. One spherical bacterium is a coccus.");
+          item(8,"Rod","A rod is longer than it is wide. The length and shape are separate clues.");
+          item(4,"Spiral","Look for several bends along the same cell. These waves show a spiral outline.");break;
+        case "zoom":
+          item(0,"Same cell","Follow this rod as it fills more of the field. Magnification changes apparent size, not actual size.");
+          note("Field edge","The circle stays the same size. Fewer neighbours fit inside it as magnification increases.",457,182);break;
+        case "resolve":
+          note("Point 1","At first, the blurred edges merge. Scrub ahead until you can tell the points apart.",285,166);
+          note("Point 2","The distance between the points stays fixed. Improved resolution makes both visible.",355,166);break;
+        case "measure":
+          note("Cell length","Follow the two ends of the rod down to the scale. They span eight small divisions.",248,148);
+          note("Scale","The marks represent divisions. Their length in micrometres depends on calibration.",392,216);break;
+        case "divide":{
+          const x=30+37*smooth(p);
+          note(p<.5?"Parent":"Daughter 1","One parent separates into two daughters. Scrub back to see the starting population.",320-x,166);
+          note(p<.5?"Division site":"Daughter 2","The middle narrows and separates. Two cells now occupy the field where one began.",p<.5?320:320+x,166);break;
+        }
+        case "zone":
+          note("Disc","The central disc marks the centre of the clear region.",320,166);
+          note("Zone edge","The boundary is where visible growth resumes. The line spans the diameter, not the radius.",405,166);break;
+        case "granuloma":
+          note("Macrophages","The surrounding immune cells cluster around persistent material.",320+cos(12)*72,166+sin(12)*72);
+          note("Centre","The centre represents material surrounded by inflammatory cells. The pattern alone does not identify a cause.",320,166);break;
+        case "plaque":
+          note("Clear focus","The growing gap represents local cell damage in a cell layer.",320,166);
+          note("Cell layer","The surrounding cells show how much of the layer remains intact.",410,226);break;
+        case "count":case "viable":
+          note(k==="viable"?"8 viable":"Top row","Five cells are shown in the upper row. Include them in the total.",230,137.5);
+          note(k==="viable"?"2 nonviable":"Bottom row",k==="viable"?"Two cells are classified as nonviable. Eight out of ten remain viable, or 80%. Colours are illustrative.":"The lower row contributes another five. This is a count, not yet a concentration.",410,194.5);break;
+        case "cluster":case "chain":{
+          const pt=i=>k==="chain"?[320+100*sin(i*.242-2.3),166+i*10-98]:[320+sqrt(i)*22*cos(i*2.4+t*.06),166+sqrt(i)*22*sin(i*2.4+t*.06)];
+          note("One coccus","Each purple sphere represents one round cell. Follow how its neighbours are arranged.",...pt(k==="chain"?4:9));
+          note(k==="chain"?"Chain":"Cluster",k==="chain"?"The cells stay linked in a line, like beads on a string.":"The cells lie in several directions, giving a bunch rather than a single line.",...pt(k==="chain"?15:0));break;
+        }
+        case "sheet":
+          note("Nucleus","Each violet centre represents the nucleus of a cell.",297,126);
+          note("Cell outline","The adjoining outlines show how much surface is covered by cells.",366,179);break;
+        case "branch":
+          note("Branch point","One filament forks into two. A branching shape can occur in bacteria as well as fungi.",320+52*cos(t*.045),166+52*sin(t*.045));
+          note("Filaments","Trace the connected lines. These are parts of a network, not separate round cells.",320,166);break;
+        case "gram":case "purple":case "pink":
+          item(9,k==="pink"?"Pink coccus":"Purple coccus","Colour shows the Gram reaction. The round outline independently tells you this is a coccus.");
+          item(8,k==="purple"?"Purple rod":"Pink rod","A rod is elongated. Rods and cocci can each be Gram-positive or Gram-negative.");break;
+        case "mixedAcid":
+          item(12,"Pink rod","The primary colour remains visible in an acid-fast rod.");
+          item(8,"Blue material","Contrasting material makes the pink rods easier to see. Colour alone cannot establish species.");break;
+        case "spore":
+          item(9,"Endospore","The small gold oval is inside the rod, unlike a halo surrounding the whole cell.",7);
+          item(8,"Parent rod","The elongated cell surrounds the spore.",-9);break;
+        case "negative":
+          item(9,"Clear cell","The pale rim traces the outline. The cell itself is not filled with dye.");
+          note("Background","Material around the cell carries the contrast. Look at the space between cells.",320,144);break;
+        default:{
+          const [name,why]={
+            rods:["Rod","The long axis exceeds the width. This tells you about shape, not species."],
+            acid:["Pink rod","The retained primary colour makes the rod stand out against contrasting material."],
+            blue:["Blue stain","Blue represents the contrasting material in this example."],
+            free:["Free spore","A separate spore lacks the surrounding outline of a parent rod."],
+            single:["One cell","The whole elongated outline belongs to one bacterium."],
+            dark:["Bright rim","Scattered light makes the cell stand out from the dark field."],
+            glow:["Signal","Fluorescent material gives off light. The surrounding field remains dark."],
+            spiral:["Spiral","Follow the bends along one continuous cell."],
+            curved:["Curved rod","A single bend gives the rod its comma-like appearance."],
+            club:["Clubbed tip","One end is wider than the shaft. Compare the two ends."],
+            gull:["Wing shape","Two opposing curves produce the gull-wing outline."],
+            short:["Short rod","The length is only slightly greater than the width."],
+            fibres:["Spindle cell","The narrow, elongated shape resembles a spindle."],
+            variable:["Cell outline","Compare the sizes and outlines. Appearance can vary within one group."]
+          }[k];
+          item(k==="single"?0:9,name,why,k==="club"?-20:0);
+        }
+      }
+    }
+
+    function cellLabels(k){
+      const f=smooth(p),r=115+(k==="osmosis"?sin(p*tau)*32:0);
+      const nucleus=()=>note("Nucleus","The large violet body is the host cell nucleus. It contains the cell’s own genetic material.",284,177);
+      const boundary=()=>note("Membrane","The outer line separates the cell from its surroundings. Trace it to tell what lies inside.",317+r,168);
+      switch(k){
+        case "attach":case "barrier":{
+          const virus=topic[1]==="Tropism";
+          note(virus?"Virus":"Bacterium",k==="attach"?"Watch the particle reach the cell surface. Attachment means contact, not necessarily entry.":"The moving rod represents a bacterium crossing a tissue boundary in this simplified example.",315,57+f*(virus?67:k==="attach"?74:177));
+          note("Cilia","These hair-like projections move mucus along an airway surface and help clear trapped particles.",438,163);
+          note("Host cell","The row of cells forms a protective lining. Each violet centre is a nucleus.",125,255);break;
+        }
+        case "growth":case "fusion":{
+          const h=k==="fusion"?1-f:f;
+          note("Nucleus",k==="fusion"?"Track both violet nuclei. They remain distinct even when the two cells merge.":"The two daughter nuclei separate as the cell divides.",317-(38+h*62),168);
+          note(h<.5?"One cell":"Two cells",k==="fusion"?"Two outer membranes merge. The shared space around multiple nuclei is the key feature of a syncytium.":"Watch the boundary separate. Each daughter cell ends up with its own nucleus.",h<.5?429:317+55+h*46+76,168);break;
+        }
+        case "regress":
+          note("Papilloma","The raised tissue gradually flattens. Its changing height represents regression of the growth.",300,148+f*77-50*sin(5*PI/11)*(1-f));break;
+        case "round":
+          note("Cell edge","The long outline becomes round. Follow the same cell as its outline changes.",205,167+sin(1)*38-87+48*f);
+          note("Nucleus","The purple centre marks the same cell while its outer shape changes.",435,167+sin(3)*38);break;
+        case "lysis":
+          note("Broken edge","The turquoise fragments once formed a continuous membrane. Loss of that boundary is lysis.",317+cos(20*tau/34)*(115+f*noise(20)*113),168+sin(20*tau/34)*(115+f*noise(20)*65));
+          note("Contents","Material that was contained inside the cell now spreads beyond its original boundary.",317+cos(7)*(46+f*145),168+sin(7)*(42+f*102));break;
+        case "entry":
+          note("Virion","Follow the particle from outside the cell to the boundary and then inside. The path is schematic.",78+f*162,130);
+          boundary();nucleus();break;
+        case "open":
+          note("Genome","The gold strand becomes accessible as the surrounding capsid comes apart.",296,116+sin(t*2)*13);
+          boundary();nucleus();break;
+        case "make":case "assemble":case "exit":{
+          const whole=k==="exit"||k==="assemble"&&f>=.5;
+          if(whole){
+            note("New virion",k==="exit"?"Follow the complete particle across the outer boundary. It now carries its genome inside a coat.":"The separate components are now packaged together into particles.",356+(k==="exit"?135*f:0),102);
+            boundary();
+          }else{
+            note("Genome","The gold waves represent copies of the viral genetic instructions.",338,102+sin(t*2)*6);
+            note("Protein","Each small turquoise bead represents a protein component. Together with the genome these form new particles.",380,102);
+          }
+          nucleus();break;
+        }
+        case "nucleus":case "nuclearBody":case "sleep":
+          nucleus();
+          if(k==="nuclearBody")note("Inclusion","The small bodies are inside the nucleus. Their location is part of the clue.",284,179);
+          else if(k==="nucleus"||topic[1]==="Latency")note(k==="nucleus"?"Viral RNA":"Viral DNA",k==="nucleus"?"The gold strand marks viral RNA inside the nucleus. Most RNA viruses use the cytoplasm.":"The genome persists in the nucleus even when new particles are not being released.",302,178);
+          else boundary();
+          break;
+        case "eb":case "rb":case "inclusion":
+          nucleus();
+          note(k==="eb"?"Elementary|body":k==="rb"?"Reticulate|body":topic[1]==="E. canis"?"Morula":"Inclusion",
+            k==="eb"?"The small, compact form travels between host cells.":k==="rb"?"The larger form divides inside the host cell. Scrub to see the number increase.":topic[1]==="E. canis"?"A cluster within a monocyte is called a morula. It is separate from the host nucleus.":"The clustered material sits in the cytoplasm here. Other inclusions can occur in the nucleus.",359,157);break;
+        case "holes":
+          note("Vacuole","The dark spaces illustrate the vacuoles that give affected tissue its sponge-like appearance.",359,157);break;
+        case "ice":
+          nucleus();note("Ice crystal","The pointed shapes represent ice crystals that can disrupt delicate cell boundaries.",409,168);break;
+        case "osmosis":
+          nucleus();note("Cell volume","Watch the outline expand as water enters and shrink as water leaves. The size changes are exaggerated.",317+r,168);break;
+        default:nucleus();boundary();
+      }
+    }
+
+    function bloodLabels(k){
+      const f=smooth(p);
+      if(["mat","button","plain"].includes(k)){
+        const radius=k==="button"?11-8*f:11;
+        const position=i=>[320+sqrt(i)*radius*cos(i*2.4),160+sqrt(i)*radius*sin(i*2.4)];
+        note("Red cell","Each pink oval represents a red blood cell. Look at how the cells are arranged together.",...position(64));
+        if(k!=="plain")note(k==="button"?"Button":"Lattice",k==="button"?"Unlinked cells settle together into a compact spot.":"Links between cells keep them spread out across the field.",...position(29));
+        return;
+      }
+      const ref=seq(22,i=>({i,x:((noise(i)*670+t*33)%695)-26,y:126+noise(i+60)*108}))
+        .filter(v=>k!=="loss"||v.i>=17*f).sort((u,v)=>abs(u.x-190)-abs(v.x-190))[0];
+      note("Red cell",k==="loss"?"Watch the number of circulating red cells fall. Less oxygen can be carried.":"The pink discs are red blood cells moving through a vessel.",ref.x,ref.y,[147,34]);
+      if(["rod","virus","dots"].includes(k)){
+        const i=seq(10,i=>i).sort((u,v)=>abs((u*79+t*40)%650-470)-abs((v*79+t*40)%650-470))[0];
+        const [name,why]={rod:["Bacterium","Rods moving among blood cells illustrate bacteraemia."],virus:["Virus","Virus particles in circulating blood illustrate viraemia."],dots:["Toxin","The small yellow dots represent toxins. The bacteria that made them need not be in the blood."]}[k];
+        note(name,why,(i*79+t*40)%650,128+noise(i)*114,[486,319]);
+      }else if(k==="inside")note("Inclusion","The violet dot is inside a red cell, near its edge.",ref.x+17*cos(ref.i+t*.4),ref.y+17*sin(ref.i+t*.4),[452,318]);
+      else if(k==="leak")note("Fluid","Blue dots leaving the vessel represent leakage into surrounding tissue. This fluid produces swelling.",333,269,[502,314]);
+      else if(k==="whiteLoss")note("White cell","Watch the white cells decline while red cells remain in view. This fall is leukopenia.",(77*7+t*26)%640,142+sin(7)*33,[492,314]);
+      else note("Vessel wall","The rows of cells form the vessel lining. Blood flows in the space between them.",340,86,[449,38]);
+    }
+
+    function geneLabels(k){
+      const f=smooth(p);
+      if(k==="swap"){
+        note("Segment","Each wavy line is one complete segment. Colour tracks the parent it came from.",237,106+f*137,[156,34]);
+        note("Other parent","Watch two whole segments trade places. No segment is cut in this diagram.",402,243-f*137,[477,315]);
+      }else if(k==="coat"){
+        note("Coat","The colour of the outside proteins changes. This can temporarily change the particle’s properties.",320+80*cos(t*.16),175+80*sin(t*.16));
+        note("Genome","The strand inside retains the same genetic instructions.",320,175);
+      }else if(k==="fold"){
+        note("Protein","Trace the same chain as its folds change. The shape changes without a change in its amino acid sequence.",256,159+sin(50*.32)*(38+22*f)+f*29*cos(50*.76),[140,47]);
+      }else if(k==="reverse"){
+        note("RNA","The upper strand provides the template for reverse transcription.",144,87+sin(t*2)*22);
+        note("DNA copy","The paired strands represent the DNA product. Scrub forward to see it appear.",499,216+sin(64*.34+t*2)*22);
+      }else{
+        const y=i=>157+sin(i*.76+t*.34)*27+(k==="cross"?((i>8?f:0)*117-53):k==="break"&&i>8?f*71:0);
+        note(k==="drift"?"Small change":"Sequence",k==="drift"?"The yellow positions represent changes accumulating along the same sequence.":"Follow one continuous row of beads. Each bead represents a position along the molecule.",235,y(5),[170,35]);
+        note(k==="break"?"Fragment":k==="cross"?"New section":"Same chain",k==="break"?"The separated piece illustrates loss of molecular integrity.":k==="cross"?"Only a section switches origin. Compare this with exchange of entire genome segments.":"Most positions stay the same. Only scattered sites change colour.",438,y(12),[464,312]);
+      }
+    }
+
+    function immuneLabels(k){
+      const f=smooth(p);
+      if(k==="loss"){
+        note("Lymphocytes","Fading cells represent the loss of immune cells.",112,70,[129,35]);
+        note("Defences","The shield represents immune protection. Fewer functional lymphocytes can weaken it.",477,166,[482,304]);return;
+      }
+      const n=k==="complex"?5:k==="bridge"?2:1;
+      const x=320-(n-1)*51.5,y=182+sin(t)*6;
+      note(k==="block"?"Virion":"Antigen",k==="block"?"The particle carries exposed sites that antibodies can cover.":"The gold sphere represents a molecule recognised by an antibody.",x,y,[163,302]);
+      if(k!=="antigen")note("Antibody",n>1?"Follow the two arms of the Y. Each can bind an antigen, joining separate molecules into a larger complex.":k==="block"?"The Y-shaped antibody covers a binding site. This can interfere with attachment.":"The tips of the Y recognise specific sites on an antigen. Binding alone does not prove neutralisation.",x+(n>1?51:0),y-(n>1?26:75)-55*(1-f),[478,106]);
+    }
+
+    function eggLabels(k){
+      const parts={
+        shell:["Shell","The outermost layer protects the contents and permits gases to pass through pores.",171,169],
+        membrane:["Membranes","The thin boundary inside the shell represents the membranes. Different membranes have different functions.",181,169],
+        fluid:["Amniotic|fluid","The blue space around the embryo contains cushioning fluid. The amnion is the surrounding membrane.",234,119],
+        embryo:["Embryo","The curled body is the developing bird. It contains several types of living tissue.",313,127],
+        yolk:["Yolk","The lower round mass stores nutrients for the embryo.",285,245]
+      };
+      note(...parts[k]);
+      note(...parts[k==="yolk"?"embryo":"yolk"]);
+    }
     function model(key) {
       const X = 320,
         Y = 163;
       cloud(X, Y, 228, b, 0.36);
       fade(0.2, () => dot(X, Y, 245, null, b, 1, 88));
       const parts = [];
+      // Reuse the very same perspective projection as the moving geometry.
+      const targets = {};
+      function mark(id, [x,y,z]) {
+        (targets[id] ??= []).push([X+x*730/(730-z),Y+y*730/(730-z),z]);
+      }
       function point(v, r, color) {
         const [x, y, z] = rotate(v),
           f = 730 / (730 - z);
@@ -325,19 +639,21 @@
           const centre = face.reduce((s, i) => s.map((x, j) => x + projected[i][j] / 3), [0, 0, 0]);
           const vs = face.map((i) => projected[i].map((v, j) => (expanded ? v * 0.8 + centre[j] * 0.51 : v)));
           const z = vs.reduce((n, v) => n + v[2], 0) / 3;
+          mark("face",vs.reduce((mid,v)=>mid.map((s,j)=>s+v[j]/3),[0,0,0]));
+          mark("vertex",vs[0]);
           const light = vs.reduce((n, v) => n - v[1] - v[0], 0) / 800;
           const pts = vs.map(([x, y, h]) => [X + (x * 730) / (730 - h), Y + (y * 730) / (730 - h)]);
           parts.push([
             z,
             () => {
               path(pts, null, 0, bg);
-              fade(0.33 + light + z / 350, () => path([...pts, pts[0]], white, 2.2, z > 45 ? a : b));
-              fade(0.38, () => path([...pts, pts[0]], white, 1.4));
+              fade(0.33 + light + z / 350, () => path([...pts, pts[0]], ink, 2.2, z > 45 ? a : b));
+              fade(0.38, () => path([...pts, pts[0]], ink, 1.4));
               const mid = pts.reduce(([x, y], [u, v]) => [x + u / 3, y + v / 3], [0, 0]);
               fade(0.26, () =>
                 path(
                   [...pts, pts[0]].map(([x, y]) => [(mid[0] + x) / 2, (mid[1] + y) / 2]),
-                  white,
+                  ink,
                   1.7,
                 ),
               );
@@ -347,6 +663,7 @@
         if (key === "adeno")
           verts.forEach((v) => {
             const end = v.map((n) => n * 1.19);
+            mark("fibre",rotate(end));
             link3(v, end, c, 3);
             point(end, 6, c);
           });
@@ -366,6 +683,10 @@
                 ];
           const v = line(0),
             u = line(PI);
+          mark("strand",rotate(v));
+          mark("second",rotate(u));
+          if (i%4===0)mark("pair",rotate(v.map((n,j)=>(n+u[j])/2)));
+          if(helix)mark("inside",rotate(v.map((n,j)=>j===1?n:n*.74)));
           if (prev) link3(prev, v, a, helix ? 6 : 5);
           point(v, helix ? 11 : 4.5, a);
           if (["dna", "plasmid"].includes(key)) {
@@ -417,6 +738,7 @@
             seq(11, (j) => {
               if (expanded && i < 10) return;
               const vs = [v(i, j), v(i + 1, j), v(i + 1, j + 1), v(i, j + 1)];
+              mark(r>radius?"outer":"surface",vs[0]);
               const z = vs.reduce((s, v) => s + v[2] / 4, 0);
               const pts = vs.map(([x, y, h]) => [X + (x * 730) / (730 - h), Y + (y * 730) / (730 - h)]);
               parts.push([
@@ -435,6 +757,7 @@
           seq(15, (i) =>
             seq(20, (j) => {
               const u = (j * tau) / 20;
+              mark("wall",rotate(axis([(i-7)*12,cos(u)*64,sin(u)*64])));
               point(
                 axis([(i - 7) * 12, cos(u) * 64, sin(u) * 64]),
                 key === "wall" ? 5 : 3,
@@ -443,19 +766,25 @@
             }),
           );
         }
-        if (key === "spore") point(axis([54, 0, 0]), 44, c);
+        if (key === "spore") {
+          point(axis([54, 0, 0]), 44, c);
+          mark("spore",rotate(axis([54,0,0])));
+        }
         else {
           let prev;
           seq(130, (i) => {
             const u = i * 0.32;
             const v = axis([(i - 65) * 1.55, cos(u) * (brick ? 22 + 12 * cos(i * 0.052) : 30), sin(u) * 30]);
             if (prev) link3(prev, v, c, 4);
+            mark("core",rotate(v));
             prev = v;
           });
           if (bacterial)
-            seq(62, (i) =>
-              point(axis([noise(i) * 190 - 95, noise(i + 100) * 72 - 36, noise(i + 200) * 68 - 34]), 3.5, e),
-            );
+            seq(62, (i) => {
+              const beadPos=axis([noise(i)*190-95,noise(i+100)*72-36,noise(i+200)*68-34]);
+              mark("ribosome",rotate(beadPos));
+              point(beadPos,3.5,e);
+            });
         }
       } else {
         // Protein studs on a spherical surface, with a cutaway for genome segments.
@@ -477,6 +806,7 @@
           const v = [r * cos(i * 2.4), y, r * sin(i * 2.4)];
           if (rotate(v)[2] < -0.13 || (n && rotate(v)[2] > 0.59)) return;
           const outer = v.map((x) => x * (expanded ? 149 : n === 2 || key === "wheel" ? 110 : 136));
+          mark("spike",rotate(outer));
           link3(
             v.map((x) => x * 104),
             outer,
@@ -487,9 +817,10 @@
         });
         if (n)
           seq(n, (i) =>
-            at(X + (i - (n - 1) / 2) * (n === 2 ? 42 : 18), Y, PI / 2, () =>
-              strand(-52 + i * 3, 0, 104 - i * 6, 4, i % 2 ? e : c, i, 5),
-            ),
+            at(X + (i - (n - 1) / 2) * (n === 2 ? 42 : 18), Y, PI / 2, () => {
+              strand(-52 + i * 3, 0, 104 - i * 6, 4, i % 2 ? e : c, i, 5);
+              if(n===2)strand(-52+i*3,7,104-i*6,4,i?e:c,i,3);
+            }),
           );
         if (key === "wheel")
           seq(16, (i) =>
@@ -506,28 +837,7 @@
           );
       }
       parts.sort((a, b) => a[0] - b[0]).forEach((x) => x[1]());
-      const captions = {
-        capsule: "Outer halo · capsule",
-        wall: "Thick peptidoglycan",
-        negative: "Outer membrane • thin wall",
-        nucleoid: "DNA inside the cytoplasm",
-        waxy: "Lipid-rich outer layer",
-        spore: "Dormant endospore",
-        helix: "Protein coil • RNA inside",
-        ico: "20 faces • 12 vertices",
-        adeno: "Fibres at the vertices",
-        flu: "8 RNA segments",
-        two: "2 genome segments",
-        rna: "Single RNA strand",
-        circle: "Circular ssDNA",
-        plasmid: "Circular plasmid",
-        dna: "DNA double helix",
-        brick: "Complex particle",
-        bullet: "Bullet-shaped virion",
-        envelope: "Lipid envelope • spikes",
-        wheel: "Wheel-like profile",
-      };
-      label(captions[key], 320, 333, a);
+      modelLabels(key,targets);
     }
 
     function microbe(x, y, r, color, rot = 0) {
@@ -550,7 +860,7 @@
               [-r, -r * 0.43],
               [r * 0.65, -r * 0.43],
             ],
-            white,
+            ink,
             max(1, r / 5),
           ),
         );
@@ -572,14 +882,13 @@
         "cluster",
       ].includes(k);
       const dark = b;
-      const violet = token("hl-purple-border"),
-        pink = token("hl-pink-border");
-      const paper = white;
+      const violet = e, pink = d;
+      const paper = bg;
       const cx = 320,
         cy = 166;
       orbit(cx, cy, 143, a);
       save(() => {
-        dot(cx, cy, 139, field ? paper : bg);
+        dot(cx, cy, 139, ["negative","dark","glow"].includes(k)?ink:paper);
         g.clip();
         g.translate(cx, cy);
         g.scale(zoom, zoom);
@@ -605,7 +914,7 @@
               [-108, 45],
               [108, 45],
             ],
-            white,
+            ink,
           );
           seq(13, (i) =>
             path(
@@ -613,7 +922,7 @@
                 [i * 18 - 108, 45],
                 [i * 18 - 108, i % 2 ? 56 : 64],
               ],
-              white,
+              ink,
             ),
           );
           path(
@@ -643,7 +952,7 @@
         } else if (k === "zone") {
           seq(450, (i) => dot(noise(i) * 288 - 144, noise(i + 718) * 288 - 144, 4, b));
           dot(0, 0, 85, bg, a);
-          dot(0, 0, 17, white);
+          dot(0, 0, 17, ink);
           path(
             [
               [-85, 0],
@@ -712,10 +1021,10 @@
             at(x, y, u + t * 0.027, () => {
               if (k === "negative") {
                 cloud(0, 0, 40, b, 0.8);
-                pill(-23, -12, 46, 24, bg, white);
+                pill(-23, -12, 46, 24, bg, b);
               } else if (k === "glow" || k === "dark") {
                 cloud(0, 0, 36, a, 0.9);
-                pill(-18, -8, 36, 16, k === "glow" ? a : bg, white);
+                pill(-18, -8, 36, 16, k === "glow" ? bg : ink, bg);
               } else if (k === "spiral" || (k === "mixed" && i % 3 === 1)) strand(-24, 0, 48, 6, c, i, 3);
               else if (["gull", "curved", "club"].includes(k)) {
                 path(
@@ -753,7 +1062,8 @@
         spore: "Internal bodies",
         mixedAcid: "Red rods • blue background",
       };
-      label(names[k] || topic[1], 320, 334, a);
+      scopeLabels(k,zoom);
+      if(["count","viable","zoom","measure"].includes(k))label(names[k], 320, 334, a);
     }
     function motion(k) {
       seq(3, (j) => {
@@ -765,7 +1075,7 @@
               [15, y + 50],
               [625, y + 50],
             ],
-            white,
+            ink,
             1,
           ),
         );
@@ -789,11 +1099,18 @@
           dot(...pos(0), 6, null, col);
           microbe(...pos(p), 11, col, type === "travel" ? cos(9 * p + j) * 0.64 : 0.25);
         });
-        label(
-          type === "travel" ? "Travel" : type === "flow" ? "Drift" : type === "still" ? "Fixed" : "Jitter",
-          548,
-          y,
-        );
+        const info={
+          travel:["Travel","The rod changes position relative to the grid. The trail shows where it has been."],
+          jitter:["Jitter","The rod vibrates around its starting point. Notice how short the trail stays."],
+          flow:["Drift","The fluid carries the cells together. Their paths stay parallel."],
+          still:["Fixed","Use the grid as a reference. The rod stays at its original coordinates."]
+        }[type];
+        if(k!=="compare"&&j!==1){
+          if(j===0)note("Start", "The open circle marks the starting position. Compare it with the rod’s current position.",type==="jitter"?290:96,type==="jitter"?82:73,[170,40]);
+          return;
+        }
+        note(...info,type==="travel"?96+(300-j*46)*p:type==="flow"?96+282*p:type==="jitter"?290+sin(p*68+j)*9:96+90*j,
+          type==="travel"?y+20*sin(p*9+j):type==="jitter"?y+cos(p*83+j)*10:type==="flow"?y-12*p:y,[554,y+30,154]);
       });
     }
     function graph(k) {
@@ -802,6 +1119,8 @@
         seq(10, (i) =>
           bead(73 + i * 55, 158, 21, i < n ? colors[k === "range" ? min(3, floor(i / 3)) : 0] : e),
         );
+        note(k==="range"?"Mild":k==="half"?"Affected":"Viable",k==="range"?"The left side represents less severe illness. This is a spectrum, not a time axis.":k==="half"?"Five of ten example cultures show the measured effect. The unit is a culture, not an individual cell.":"Eight turquoise cells out of ten are viable. Count the entire row for the denominator.",128,158,[150,78]);
+        note(k==="range"?"Severe":k==="half"?"Unaffected":"Nonviable",k==="range"?"The right side represents greater clinical severity. These are different patterns across cases.":k==="half"?"The remaining five cultures lack the measured effect in this example.":"The two violet cells still belong in the total count.",568,158,[480,278]);
         label(
           k === "fraction"
             ? "8 of 10  =  80%"
@@ -841,7 +1160,7 @@
           [72, 264],
           [583, 264],
         ],
-        white,
+        ink,
         2,
       );
       fade(0.21, () => path(line, b, 4));
@@ -859,14 +1178,17 @@
           4,
         );
         label("Agent signal", 164, 44, a);
-        label("Antibodies", 482, 44, c);
-      } else label(growth ? "Log viable count" : topic[1], 202, 38, b);
+        
+      } else label(growth ? "Log viable count" : ({rise:"Occurrence",rebound:"Occurrence",steps:"Passage number",falling:"Division potential"})[k], 209, 38, b);
       const x = 72 + f * 500,
         h = 264 - y(f) * 199;
       dot(x, h, 18, null, c);
       bead(x, h, 9, c);
       label("Time →", 501, 306);
-      if (growth) seq(floor(1 + y(f) * 18), (i) => dot(80 + i * 16, 307 + sin(t + i) * 5, 6, a));
+      note(growth?({lag:"Lag",log:"Log phase",flat:"Plateau",fall:"Decline"})[k]:"Current point",
+        ({lag:"The point moves right but barely rises. Cells are adjusting while numbers stay nearly level.",log:"The straight climb on this logarithmic axis means repeated doubling, not equal additions.",flat:"A horizontal segment means no net change. New cells can still replace cells that die.",fall:"The line slopes down as deaths outnumber divisions.",rise:"The upward slope represents increasing occurrence over time.",rebound:"Trace the fall and return. A disease that had declined can become common again.",steps:"Each jump counts a transfer, not a round of cell division.",falling:"The downward slope represents declining capacity for further division.",immune:"The turquoise signal represents material from the agent. Its peak can come before the antibody response."})[k],
+        x,h,[162,349,196]);
+      if(k==="immune")note("Antibodies","The later amber curve shows one possible immune response. Timing differs across infections.",478,115,[404,54,183]);
     }
 
     // Side profiles share a body coordinate system so the magnified organ stays anchored.
@@ -968,7 +1290,7 @@
               4,
             ),
           );
-          bead(71, species === "pig" ? 111 : species === "bird" ? 65 : 77, 4, white);
+          bead(71, species === "pig" ? 111 : species === "bird" ? 65 : 77, 4, ink);
           if (local) cloud(x, y, 50, c, 0.85);
         });
         if (local) {
@@ -981,16 +1303,31 @@
         p2 = [409, 119];
       path([p0, p1, p2], c, 2);
       const seg = f < 0.75 ? [p0, p1, f / 0.75] : [p1, p2, (f - 0.75) * 4];
-      bead(...seg[0].map((v, i) => v + (seg[1][i] - v) * seg[2]), 5, white);
+      bead(...seg[0].map((v, i) => v + (seg[1][i] - v) * seg[2]), 5, ink);
       const r = 83 + 5 * f;
       dot(502, 158, r, bg);
       orbit(502, 158, r, a);
       cloud(502, 158, r, a);
       glyph({ urinary: "drop", nerve: "wave", bursa: "shield" }[organ] || organ, 502, 158, 119 + pulse * 3);
-      label(name, 172, 312, b);
-      label(site, 498, 283, c, 20);
+      note(name,topic[1]+" · "+topic[2]+". This animal illustrates the association in this scene.",161,210,[155,342,244]);
+      note(site,topic[3],502,221,[489,342,259]);
     }
     function map(key) {
+      if(topic[1]==="Pasteur"){
+        // Air can pass the curve while particles settle at its low point.
+        const tube=new Path2D("M222 174V94 C222 6 313 23 325 100 S398 182 447 77");
+        g.strokeStyle=b;g.lineWidth=41;g.stroke(tube);
+        g.strokeStyle=bg;g.lineWidth=36;g.stroke(tube);
+        const flask=new Path2D("M202 157L202 179Q94 308 221 308Q350 308 242 179V157");
+        g.strokeStyle=b;g.lineWidth=3;g.stroke(flask);g.fillStyle=bg;g.fill(flask);
+        g.fillStyle=c;g.fill(new Path2D("M168 247Q216 236 276 247Q297 304 221 304Q147 304 168 247"));
+        save(()=>{g.setLineDash([6,10]);g.lineDashOffset=t*22;g.strokeStyle=a;g.stroke(tube);});
+        seq(7,i=>bead(365+i*5,162+sin(i)*3,3,d));
+        note("Air",topic[5][2],251,49,[88,59,140]);
+        note("Dust",topic[5][1],381,162,[522,247,152]);
+        note("Broth","The liquid remained clear while the dust stayed in the bend. This separated the effect of air from the effect of contamination.",223,273,[109,335,145]);
+        return;
+      }
       const keys = key.split(",");
       const width = keys.length === 2 ? 295 : 211;
       const pos = (i) => 320 + width * (i - (keys.length - 1) / 2);
@@ -1007,14 +1344,12 @@
               2,
             ),
           );
-          const f = (t * 0.32) % 1;
-          bead(x - width + 70 + (width - 140) * f, 163, 6, c);
         }
-        const s = 1 + 0.08 * sin(6 * p - i * 2);
+        const s = 1;
         cloud(x, 163, 111, colors[i], 0.45);
         orbit(x, 163, s * 65, colors[i]);
         glyph(k, x, 163, 89 * s, colors[i]);
-        label(topic[4][i], x, 273, white, 20);
+        note(topic[4][i],topic[5][i],x,222,[x,335,keys.length===2?246:198]);
       });
     }
     function virion(x, y, r) {
@@ -1126,7 +1461,6 @@
           seq(13, (i) => glyph("burst", cx + cos(i * 3) * 92, cy + sin(i * 3) * 92, 27 + f * 29));
         if (k === "sleep" && topic[1] === "Latency") strand(260, 178, 48, 8, c);
       }
-      label(topic[2], 320, 331, a, 21);
     }
 
     function blood(k) {
@@ -1179,10 +1513,10 @@
         if (k === "injury") cloud(340, 86, 93, d, 0.9);
         if (k === "whiteLoss")
           seq(8, (i) => {
-            if (i > f * 6) bead((77 * i + t * 26) % 640, 142 + sin(i) * 33, 15, white);
+            if (i > f * 6) bead((77 * i + t * 26) % 640, 142 + sin(i) * 33, 15, e);
           });
       }
-      label(topic[1], 320, 327);
+      bloodLabels(k);
     }
     function immune(k) {
       const f = smooth(p);
@@ -1199,13 +1533,13 @@
           if (k === "block") virion(x, y, 52);
           else bead(x, y, n > 1 ? 33 : 57, c);
           if (k !== "antigen" && (i < n - 1 || n === 1)) {
-            at(x + (n > 1 ? 51 : 0), y - (n > 1 ? 26 : 75) - 80 * (1 - f), PI, () =>
+            at(x + (n > 1 ? 51 : 0), y - (n > 1 ? 26 : 75) - 55 * (1 - f), PI, () =>
               glyph("antibody", 0, 0, n > 1 ? 99 : 78, a),
             );
           }
         });
       }
-      label(topic[2], 320, 311, b);
+      immuneLabels(k);
     }
     function genes(k) {
       const f = smooth(p);
@@ -1239,8 +1573,6 @@
           strand(144, 216, 355, 22, e);
           strand(144, 216, 355, 22, c, PI);
         });
-        label("RNA", 70, 87);
-        label("DNA", 70, 216);
       } else {
         seq(k === "cross" ? 2 : 1, (j) =>
           seq(17, (i) => {
@@ -1251,12 +1583,12 @@
           }),
         );
       }
-      label(topic[1], 320, 317, c);
+      geneLabels(k);
     }
     function egg(k) {
       const x = 285,
         y = 169;
-      dot(x, y, 114, bg, k === "shell" ? c : white, 6, 147);
+      dot(x, y, 114, bg, k === "shell" ? c : ink, 6, 147);
       dot(x, y, 104, null, k === "membrane" ? c : b, 4, 135);
       dot(x, 222, 68, k === "yolk" ? c : e);
       fade(0.78, () => dot(x, 128, 73, k === "fluid" ? b : bg, a, 2, 65));
@@ -1269,15 +1601,13 @@
         dot(29, 0, 22, k === "embryo" ? c : d);
         bead(35, -4, 7, bg);
       });
-      label(
-        { shell: "Shell", membrane: "Membranes", fluid: "Amnion", yolk: "Yolk", embryo: "Embryo" }[k],
-        505,
-        170,
-      );
+      eggLabels(k);
     }
     const draw = { model, scope, motion, graph, host, map, cell: cellView, blood, immune, genes, egg };
     const source = document.createElement("canvas");
-    return function render(item, fraction, spin, pitch, lens, spread) {
+    return function render(item, fraction, spin, pitch, lens, spread, focus) {
+      selected=focus;
+      notes=[];
       expanded = spread;
       topic = item;
       p = fraction;
@@ -1289,13 +1619,16 @@
       g.setTransform(scale, 0, 0, scale, 0, 0);
       g.lineJoin = g.lineCap = "round";
       g.fillStyle = bg;
-      g.fillRect(0, 0, 640, 360);
-      cloud(315, 160, 372, b, 0.16);
-      fade(0.13, () => seq(25, (i) => seq(14, (j) => dot(i * 27, j * 27, 1.3, b))));
-      fade(0.31, () =>
-        seq(64, (i) => dot((noise(i) * 655 + 7 * t) % 651, noise(i + 94) * 363, noise(i) * 2, white)),
-      );
-      draw[type](key);
+      g.fillRect(0, 0, 640, 420);
+      cloud(315, 210, 372, b, 0.07);
+      fade(0.13, () => seq(25, (i) => seq(16, (j) => dot(i * 27, j * 27, 1.3, b))));
+      sceneScale=({host:1,map:1,graph:.91,motion:.94,model:.84,scope:.93})[type]||.86;
+      save(()=>{
+        g.translate(320,210);g.scale(sceneScale,sceneScale);g.translate(-320,-180);
+        draw[type](key);
+        if(type==="cell")cellLabels(key);
+        if(type==="immune")immuneLabels(key);
+      });
       if (lens) {
         if (source.width !== canvas.width) {
           source.width = canvas.width;
@@ -1308,22 +1641,152 @@
           g.clip();
           g.translate(-x, -y);
           g.scale(2, 2);
-          g.drawImage(source, 0, 0, 640, 360);
+          g.drawImage(source, 0, 0, 640, 420);
         });
       }
+      annotate(lens);
+      return notes;
     };
+  }
+  // One visual observation before the terminology. The role of a part is
+  // available on demand, without interrupting the student's first viewing.
+  function takeaway([scene,name,cue,body,labels]){
+    const [kind,key]=scene.split(":");
+    if(kind==="host")return cue;
+    if(kind==="map")return cue;
+    return ({
+      scope:{
+        mixed:"Compare the outlines. A sphere, a rod and a spiral are three different shapes.",
+        zoom:"The rod looks bigger because you zoomed in. The bacterium hasn’t grown.",
+        resolve:"Two blurry spots become distinct without moving farther apart.",
+        measure:"Count the gaps between the two ends of the rod. There are eight.",
+        divide:"Watch the middle narrow. One cell becomes two.",
+        negative:"Follow the clear outline. The background carries the colour.",
+        gram:"Read colour and shape separately. A rod can also stain purple.",
+        spore:"The small oval sits inside the rod. A capsule would wrap around it.",
+        cluster:"Look for a bunch of round cells, like grapes.",
+        chain:"Follow the row of round cells, like beads on a string.",
+        zone:"The line runs through the centre from one edge to the other.",
+        plaque:"A local gap appears in a layer of cells.",
+        viable:"Eight of the ten cells are alive. The other two still count in the total.",
+        sheet:"Follow the shared edges to see how tightly the cells cover the surface.",
+        acid:"The rods retain their pink colour.",
+        mixedAcid:"Find the pink rods against the blue material.",
+        dark:"The edges shine while the background stays dark.",
+        glow:"The fluorescent signal makes selected structures stand out.",
+        branch:"Trace a filament until it forks.",
+        variable:"Compare the outlines. Cells in the same group can look different."
+      },
+      model:{
+        capsule:"Trace the outer halo. The capsule wraps around the cell wall.",
+        wall:"Follow the thick supporting layer outside the membrane.",
+        negative:"Find the thin wall between the inner and outer membranes.",
+        nucleoid:"The gold DNA coil has no nuclear membrane around it.",
+        spore:"One dormant body forms inside one cell. The cell count hasn’t doubled.",
+        waxy:"The waxy outer layer helps explain why the stain stays in the cell.",
+        ico:"Five triangular faces meet at each corner. Rotate to find another corner.",
+        adeno:"Look at the corners. A fibre sticks out from each one.",
+        helix:"The protein coat follows the RNA in a spiral.",
+        flu:"Count eight separate RNA segments inside one particle.",
+        two:"Two pairs of lines represent two double-stranded RNA segments.",
+        envelope:"The spikes project outwards from a lipid envelope.",
+        dna:"Trace the two strands. The rungs connect complementary bases.",
+        rna:"Follow one strand along the coil. The bends are part of the same chain.",
+        plasmid:"Follow the loop back to its start. This DNA is separate from the chromosome.",
+        circle:"One continuous strand of DNA closes into a loop.",
+        wheel:"The rim and spokes give the particle its wheel-like appearance.",
+        brick:"The block-like outline is a clue to the complex shape of poxviruses.",
+        bullet:"Compare the ends. One end is rounded and the other is flat."
+      },
+      graph:{
+        lag:"Time passes, but the viable count barely changes.",
+        log:"On a log scale, a straight climb means repeated doubling.",
+        flat:"The count stays level when divisions balance deaths.",
+        fall:"The line slopes down because deaths outnumber divisions.",
+        rise:"Read from left to right. Occurrence is increasing.",
+        rebound:"Follow the dip and return. This is re-emergence.",
+        immune:"The agent signal and the antibody response can peak at different times.",
+        steps:"Each step represents another transfer, not another cell division.",
+        range:"Read left to right as a range of severity, not a timeline.",
+        half:"Five out of ten cultures are affected. Count cultures, not cells.",
+        fraction:"Eight highlighted cells out of ten give 80%.",
+        falling:"Over time, these cells lose the ability to keep dividing."
+      },
+      motion:{
+        still:"Use the grid as a reference. These rods stay in place.",
+        travel:"The trail gets longer. Each cell moves relative to its neighbours.",
+        jitter:"The rods shake but stay close to where they started.",
+        flow:"All the rods drift together because the fluid is moving.",
+        compare:"Compare the trails. Travel changes position, jitter stays local and drift carries neighbours together."
+      },
+      cell:{
+        entry:"Follow the virus from outside the cell to the inside.",
+        open:"The coat opens, exposing the gold strand inside.",
+        make:"The cell makes separate copies of the genome and protein parts.",
+        assemble:"The separate parts come together as complete particles.",
+        exit:"Follow the complete particles across the cell boundary.",
+        fusion:"Two cells join. Both nuclei remain inside one shared boundary.",
+        growth:"One cell divides into two. The number of cells increases.",
+        round:"The same cells become rounder as their long edges draw inward.",
+        lysis:"The outer boundary breaks. The contents spread beyond it.",
+        inclusion:"The cluster inside the cell is separate from the violet nucleus.",
+        nuclearBody:"Find the small dots inside the violet nucleus.",
+        eb:"Look for the tiny compact forms inside the inclusion.",
+        rb:"Count the larger bodies as they multiply inside the inclusion.",
+        attach:"The particle reaches the surface and stays attached.",
+        barrier:"Watch the rod move past the protective lining.",
+        nucleus:"The gold RNA appears inside the violet nucleus.",
+        ice:"Look where the crystals meet the membrane.",
+        osmosis:"Water entering enlarges the cell. Water leaving shrinks it.",
+        regress:"The raised tissue flattens as the growth regresses.",
+        holes:"The dark spaces give the tissue a sponge-like appearance."
+      },
+      genes:{
+        swap:"Follow the colours. Whole segments change groups without being cut.",
+        cross:"Only part of each sequence changes origin.",
+        drift:"A few positions change colour. Most of the sequence stays the same.",
+        coat:"The coat changes colour while the genome inside stays the same.",
+        reverse:"RNA is the starting message. DNA is the copy.",
+        fold:"It’s the same protein chain, folded into a different shape.",
+        break:"One continuous chain becomes separate fragments."
+      },
+      immune:{
+        bind:"The tips of the Y-shaped antibody recognise an antigen.",
+        block:"The antibody covers a site the particle would otherwise use to bind.",
+        bridge:"Two arms of one antibody can link separate antigens.",
+        complex:"Several bridges join many molecules into a network.",
+        loss:"As immune cells disappear, protection weakens.",
+        antigen:"The gold sphere represents the target an antibody recognises."
+      },
+      blood:{
+        mat:"Linked red cells spread out into a mat.",
+        button:"Unlinked red cells settle into a compact button.",
+        plain:"Follow the separate red cells before any linking occurs.",
+        rod:"Look for turquoise rods moving between the pink red cells.",
+        dots:"The yellow dots are circulating toxins, not whole bacteria.",
+        virus:"Viral particles travel in the blood between red cells.",
+        leak:"Fluid escapes through the vessel wall and collects outside it.",
+        inside:"The violet spot is inside the red cell, close to its edge.",
+        whiteLoss:"The white cells decline while red cells remain visible.",
+        loss:"Fewer red cells remain available to carry oxygen."
+      }
+    })[kind]?.[key] || cue;
   }
   window.mountVisualReview = function (root, jump, id) {
     const [title, ...story] = window.visualReviews[id];
     root.innerHTML = `
-      <header><span>MICRO THEATRE &nbsp; / &nbsp; 01:00</span><h2 tabindex="-1"></h2></header>
+      <header><h2 tabindex="-1"></h2><div class="vr-watch"></div></header>
       <div class="vr-pair">
-      <figure hidden><canvas width="1280" height="720"></canvas><figcaption></figcaption></figure>
+      <figure hidden><canvas width="1280" height="840"></canvas><figcaption></figcaption></figure>
       <div class="vr-stage">
-        <canvas width="1280" height="720" tabindex="0" role="img"></canvas>
+        <canvas width="1280" height="840" tabindex="0" role="img"></canvas>
+        <div class="vr-labels"></div>
         <button class="vr-cut" type="button" aria-pressed="false">Expand</button>
         <button class="vr-lens" type="button" aria-pressed="false" title="Magnify the diagram">⊕ Lens</button>
       </div>
+      </div>
+      <div class="vr-note" aria-live="polite">
+        <h3></h3><p></p>
       </div>
       <div class="vr-tools">
         <button class="vr-play" type="button">▶ Play</button>
@@ -1335,9 +1798,6 @@
         <button type="button" class="vr-back" aria-label="Previous scene">‹</button>
         <div class="vr-chapters"></div>
         <button type="button" class="vr-forward" aria-label="Next scene">›</button>
-      </div>
-      <div class="vr-note" aria-live="polite">
-        <h3></h3><strong></strong><p></p>
       </div>
       <footer></footer>`;
     const $ = (s) => root.querySelector(s);
@@ -1355,7 +1815,7 @@
       pitch = 0,
       lens = null,
       drag = null,
-      pinned = -1;
+      pinned = -1,focus=-1,labels=[];
     const pin = $(".vr-pin"),
       reference = $("figure");
     let playing = false,
@@ -1380,7 +1840,7 @@
         return;
       }
       $("footer").textContent =
-        (lens
+        "Tap a label for its role. " + (lens
           ? "Drag the lens to inspect a detail."
           : story[scene][0].startsWith("model:")
             ? "Drag to rotate in 3D. Use the lens to zoom in."
@@ -1396,9 +1856,9 @@
           !story[i][0].startsWith("model:") || ["model:circle", "model:plasmid"].includes(story[i][0]);
         cut.setAttribute("aria-pressed", "false");
         cut.textContent = "Expand";
-        $("h3").textContent = heading;
-        $(".vr-note strong").textContent = cue;
-        $(".vr-note p").textContent = copy;
+        focus=-1;
+        $(".vr-labels").replaceChildren();
+        $(".vr-watch").textContent = takeaway(story[i]);
         tabs.forEach((tab, n) => tab.setAttribute("aria-current", i === n ? "step" : "false"));
         canvas.setAttribute("aria-label", heading + ". " + cue + ". " + copy + " Use arrow keys to explore.");
         hint();
@@ -1406,14 +1866,43 @@
       slider.value = time;
       const clock = time >= 60 ? "1:00" : "0:" + String(floor(time)).padStart(2, "0");
       if ($("output").textContent !== clock) $("output").textContent = clock;
-      render(
+      const notes = render(
         story[scene],
         (time - scene * 12) / 12,
         spin,
         pitch,
         lens,
         cut.getAttribute("aria-pressed") === "true",
+        focus
       );
+      labels=notes;
+      const buttons=$(".vr-labels");
+      if(!buttons.children.length){
+        notes.forEach(({box:[x,y,w=182]},n)=>{
+          const button=document.createElement("button");
+          button.type="button";
+          button.style.left=x/6.4+"%";
+          button.style.top=y/4.2+"%";
+          button.style.width=w/6.4+"%";
+          button.onclick=()=>{
+            setPlay(false);
+            focus=focus===n?-1:n;
+            draw();
+          };
+          buttons.append(button);
+        });
+      }
+      notes.forEach((part,n)=>{
+        const btn=buttons.children[n],name=part.name.replaceAll("|"," ");
+        if(btn.getAttribute("aria-label")!==name)btn.setAttribute("aria-label",name);
+        if(btn.getAttribute("aria-pressed")!==String(n===focus))btn.setAttribute("aria-pressed",String(n===focus));
+      });
+      const main=labels[focus];
+      const finished=time===60&&!main;
+      const head=main?main.name.replaceAll("|"," "):finished?"Remember this":story[i][1];
+      const body=main?main.detail:finished?window.visualTakeaways[id]:story[i][3];
+      if($("h3").textContent!==head)$("h3").textContent=head;
+      if($(".vr-note p").textContent!==body)$(".vr-note p").textContent=body;
     }
     function schedule() {
       if (!frame && visible && (playing || preview)) frame = requestAnimationFrame(tick);
@@ -1435,6 +1924,7 @@
       schedule();
     }
     function setPlay(active) {
+      if(active)focus=-1;
       preview = false;
       playing = active;
       last = 0;
@@ -1442,6 +1932,7 @@
       schedule();
     }
     function seek(to) {
+      focus=-1;
       time = max(0, min(60, to));
       setPlay(false);
       draw();
@@ -1477,7 +1968,7 @@
     $(".vr-back").onclick = () => seek(((scene + 4) % 5) * 12);
     $(".vr-forward").onclick = () => seek(((scene + 1) % 5) * 12);
     lensButton.onclick = () => {
-      lens = lens ? null : [320, 163];
+      lens = lens ? null : [320, 210];
       lensButton.setAttribute("aria-pressed", String(!!lens));
       hint();
       draw();
@@ -1493,7 +1984,7 @@
       const box = canvas.getBoundingClientRect();
       const x = clamp((ev.clientX - box.left) / box.width),
         y = clamp((ev.clientY - box.top) / box.height);
-      if (lens) lens = [640 * x, 360 * y];
+      if (lens) lens = [640 * x, 420 * y];
       else if (story[scene][0].startsWith("model:")) {
         spin = drag.spin + ((ev.clientX - drag.x) * tau) / box.width;
         pitch = drag.pitch + ((ev.clientY - drag.y) * PI) / box.height;
@@ -1510,7 +2001,7 @@
       setPlay(false);
       const dx = Number(ev.key === "ArrowRight") - Number(ev.key === "ArrowLeft");
       const dy = Number(ev.key === "ArrowDown") - Number(ev.key === "ArrowUp");
-      if (lens) lens = [640 * clamp((lens[0] + dx * 22) / 640), 360 * clamp((lens[1] + dy * 22) / 360)];
+      if (lens) lens = [640 * clamp((lens[0] + dx * 22) / 640), 420 * clamp((lens[1] + dy * 22) / 420)];
       else if (story[scene][0].startsWith("model:")) {
         spin += dx * 0.22;
         pitch += dy * 0.22;
