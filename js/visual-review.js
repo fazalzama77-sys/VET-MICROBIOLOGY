@@ -2609,7 +2609,7 @@
       last = 0,
       frame = 0,
       preview = !reduced;
-    let exploration=null;
+    let exploration = null;
     const tabs = story.map((item, i) => {
       const tab = document.createElement("button");
       tab.type = "button";
@@ -2690,11 +2690,15 @@
       });
       const main = labels[focus];
       const finished = time === 60 && !main;
-      const head = main ? main.name.replaceAll("|", " ") : exploration?.result ?? (finished ? "Remember this" : story[i][1]);
-      const body = main ? main.detail : exploration?.why ?? (finished ? window.visualTakeaways[id] : story[i][3]);
+      const head = main
+        ? main.name.replaceAll("|", " ")
+        : (exploration?.result ?? (finished ? "Remember this" : story[i][1]));
+      const body = main
+        ? main.detail
+        : (exploration?.why ?? (finished ? window.visualTakeaways[id] : story[i][3]));
       if ($(".vr-note h3").textContent !== head) $(".vr-note h3").textContent = head;
       if ($(".vr-note p").textContent !== body) $(".vr-note p").textContent = body;
-      if(retell)retell.hidden=!finished||root.dataset.mode!=="tour";
+      if (retell) retell.hidden = !finished || root.dataset.mode !== "tour";
     }
     function schedule() {
       if (!frame && visible && (playing || preview)) frame = requestAnimationFrame(tick);
@@ -2704,7 +2708,7 @@
       if (!root.isConnected || !visible || !(playing || preview)) return;
       if (!last) last = now;
       if (now - last >= 40) {
-        const stop=exploration ? exploration.index * 12 + 11.98 : 60;
+        const stop = exploration ? exploration.index * 12 + 11.98 : 60;
         time = min(stop, time + (now - last) / 1000);
         last = now;
         if (preview && time >= 11.98) {
@@ -2798,7 +2802,10 @@
       else if (story[scene][0].startsWith("model:")) {
         spin += dx * 0.22;
         pitch += dy * 0.22;
-      } else time = exploration ? scene*12+max(0,min(11.98,time-scene*12+dx+dy)) : max(0, min(60, time + dx + dy));
+      } else
+        time = exploration
+          ? scene * 12 + max(0, min(11.98, time - scene * 12 + dx + dy))
+          : max(0, min(60, time + dx + dy));
       draw();
     };
     jump.onclick = () => {
@@ -2806,40 +2813,47 @@
       root.scrollIntoView({ block: "start", behavior: "instant" });
     };
     draw();
-    if(window.mountLessonExplorer && window.lessonExplorers?.[id]){
-      const resetView=()=>{
-        lens=null;
-        lensButton.setAttribute("aria-pressed","false");
-        reference.hidden=true;
-        pinned=-1;
-        pin.textContent="Compare";
-        pin.setAttribute("aria-pressed","false");
-        scene=-1;
+    if (window.mountLessonExplorer && window.lessonExplorers?.[id]) {
+      const resetView = () => {
+        lens = null;
+        lensButton.setAttribute("aria-pressed", "false");
+        reference.hidden = true;
+        pinned = -1;
+        pin.textContent = "Compare";
+        pin.setAttribute("aria-pressed", "false");
+        scene = -1;
       };
-      const recall=window.mountLessonExplorer(root,id,item=>{
-        setPlay(false);
-        exploration=item;
-        if(retell)retell.hidden=true;
-        if(!item)return;
-        // A custom model has its own SVG and controls. Skip the hidden 3D frame.
-        if(item.diagram){
-          $(".vr-note h3").textContent=item.result;
-          $(".vr-note p").textContent=item.why;
-          return;
-        }
-        resetView();
-        seek(item.index*12+(item.diagram||reduced?7:1.5));
-        if(!item.diagram&&!reduced)setPlay(true);
-      },index=>{
-        exploration=null;
-        resetView();
-        seek(index==null?0:index*12+6);
-        if(index==null)setPlay(true);
-      });
-      retell=document.createElement("button");
-      retell.type="button";retell.className="study-retell";retell.textContent="Explain it from memory →";
-      retell.hidden=true;
-      retell.onclick=recall;
+      const recall = window.mountLessonExplorer(
+        root,
+        id,
+        (item) => {
+          setPlay(false);
+          exploration = item;
+          if (retell) retell.hidden = true;
+          if (!item) return;
+          // A custom model has its own SVG and controls. Skip the hidden 3D frame.
+          if (item.diagram) {
+            $(".vr-note h3").textContent = item.result;
+            $(".vr-note p").textContent = item.why;
+            return;
+          }
+          resetView();
+          seek(item.index * 12 + (item.diagram || reduced ? 7 : 1.5));
+          if (!item.diagram && !reduced) setPlay(true);
+        },
+        (index) => {
+          exploration = null;
+          resetView();
+          seek(index == null ? 0 : index * 12 + 6);
+          if (index == null) setPlay(true);
+        },
+      );
+      retell = document.createElement("button");
+      retell.type = "button";
+      retell.className = "study-retell";
+      retell.textContent = "Explain it from memory →";
+      retell.hidden = true;
+      retell.onclick = recall;
       $(".vr-note").after(retell);
     }
     const observer = new IntersectionObserver((entries) => {
