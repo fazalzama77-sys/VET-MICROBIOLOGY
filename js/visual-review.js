@@ -8,6 +8,90 @@
   const shell = "M32 5L56 19V45L32 59 8 45V19Z";
   const eyes = dots(1.5, [22, 30], [42, 30]);
   const art = {
+    // Mycology. The contrasting layer marks the feature to compare.
+    membrane: ["M4 16H60M4 46H60", Array.from({length: 7}, (_, i) =>
+      disk(8+i*8, 21, 3) + disk(8+i*8, 41, 3) + `M${8+i*8} 24v5m0 4v5`).join("")],
+    yeast: [disk(26, 36, 18) + disk(48, 17, 10), disk(25, 34, 6)],
+    bud: [disk(26, 35, 20), disk(49, 16, 10)],
+    hypha: ["M7 50L39 18 39 5H51V24L18 59Z", "M16 42L26 51M28 30L38 39M39 16H51"],
+    fork: ["M26 59V34L5 13 14 5 32 23 50 5 59 13 38 34V59Z", "M26 42H38M16 24L24 15M41 15L48 24"],
+    brush: ["M32 59V34M18 24L32 37 46 24M18 25L11 17M18 25L24 17M46 25L40 17M46 25L53 17",
+      [11,24,40,53].map(x=>dots(3,[x,8],[x,15])).join("")],
+    sac: [disk(32,24,19)+"M29 43V60H35V43", dots(3,[32,14],[23,20],[40,19],[31,24],[24,31],[39,31])],
+    pseudo: ["M15 42C0 57 18 66 25 49Q31 39 24 36Q11 32 23 20Q35 12 34 27Q32 36 24 36M34 22C46 36 60 6 49 6Q32 7 34 22Z", dots(3,[18,50],[26,27],[44,14])],
+    capsule: [disk(32,32,27)+disk(32,32,16),disk(32,32,12)+disk(39,23,5)],
+    nose: ["M21 6Q23 28 9 41Q3 55 24 52Q32 61 40 52Q61 55 55 41Q41 28 43 6", dots(5,[20,43],[44,43])],
+    head: [disk(32,28,10)+"M29 38V60H35V38",
+      Array.from({length:11},(_,i)=>{const a=i*.49-.88;return [15,22].map(r=>disk(32+r*Math.sin(a),28-r*Math.cos(a),3)).join("")}).join("")],
+    grain: ["M32 60V8M16 50V6M48 50V6","M32 55Q15 51 16 38Q30 37 32 55Q49 51 48 38Q34 37 32 55M32 37Q15 33 16 20Q30 19 32 37Q49 33 48 20Q34 19 32 37M32 20Q20 10 32 4Q44 10 32 20Z"],
+    hair: ["M7 41H57V56H7Z","M25 50Q35 32 18 6Q40 22 34 52Z"],
+    spindle: ["M5 55Q13 15 58 7Q47 51 5 55Z","M13 35L27 50M21 25L38 43M32 17L47 34M43 12L53 22"],
+    tube: ["M8 44L44 8Q60 4 56 20L20 56Q4 60 8 44Z","M16 36L28 48M26 26L38 38M36 16L48 28"],
+    outside: ["M21 4H43V60H21Z", [12,25,38,51].map(y=>dots(5,[15,y],[49,y])).join("")],
+    inside: ["M21 4H43V60H21Z", [12,25,38,51].map(y=>dots(5,[27,y],[37,y])).join("")],
+    peanut: ["M23 25C0 60 61 67 43 29C60 3 7 1 23 25Z","M23 25L43 29"],
+    tiny: [cell,dots(4,[20,23],[30,19],[43,23],[41,35],[22,39],[32,44])],
+    wide: ["M28 14A21 21 0 1 0 47 32A14 14 0 1 0 28 14Z","M28 14L47 32"],
+    wheel: [disk(32,32,14),Array.from({length:8},(_,i)=>disk(32+20*Math.sin(i*Math.PI/4),32+20*Math.cos(i*Math.PI/4),6)).join("")],
+    sphere: [disk(32,32,26),dots(4,[32,15],[19,22],[44,22],[32,28],[16,34],[47,34],[25,40],[38,40],[32,50])],
+    polyp: ["M25 4V17C-9 25 15 63 32 57C59 63 66 23 39 17V4",dots(3,[32,24],[22,31],[41,31],[19,41],[32,37],[44,43],[31,49])],
+    broad: ["M20 59V35L4 18 19 5 32 21 47 5 60 19 43 36V59Z","M20 50H43"],
+    roots: [disk(32,15,11)+"M32 26V42M4 42H60","M32 42L14 56M32 42V59M32 42L50 56"],
+    offset: [disk(32,15,11)+"M32 26V42M4 42H60","M14 42L6 55M14 42L22 55M50 42L42 55M50 42L58 55"],
+    placenta: ["M6 18Q32 6 58 18V33Q32 21 6 33Z","M7 38Q14 28 19 41T31 41T43 41T56 41M32 42V58"],
+    kidney: ["M31 8C-2 3 2 64 28 54Q41 50 31 38C20 25 48 23 31 8Z","M29 31Q55 29 48 58M28 30L53 19M28 33L55 32"],
+    trace: ["M6 57H58","M6 54Q12 -43 19 54Q23 -16 31 54Q37 -38 45 54Q50 -25 58 54"],
+    unfolded: ["M5 35Q14 4 25 33T44 33T59 32",dots(3,[12,20],[23,28],[35,47],[47,25])],
+    cigar: ["M15 49Q1 45 19 23T49 13Q63 20 43 44T15 49Z",disk(31,31,6)],
+    sheet: ["M8 8H56V56H8Z","M16 19H27V23H16ZM36 35H48V39H36Z"],
+    // Molecular diagrams.
+    blocks: ["M4 22H60V42H4ZM18 22V42M32 22V42M46 22V42","M18 22H32V42H18Z"],
+    mixed: ["M4 22H60V42H4ZM18 22V42M46 22V42","M18 22H46V42H18Z"],
+    ring: [disk(32,32,23),"M32 9A23 23 0 0 1 55 32L48 32A16 16 0 0 0 32 16Z"],
+    rna: ["M5 35Q14 4 25 33T44 33T59 32","M13 19V8M24 30L31 22M34 48V58M47 25L54 29"],
+    protein: ["M6 28C14 6 45 1 37 24S7 60 8 40S57 33 52 49S24 50 29 33S55 12 58 25",dots(4,[10,20],[36,24],[15,48],[39,30],[50,50])],
+    bands: ["M8 5H56V59H8ZM24 6V58M40 6V58","M11 14H21V18H11ZM11 27H21V31H11ZM11 46H21V50H11ZM27 27H37V31H27ZM43 46H53V50H43Z"],
+    match: ["M6 19H58M6 45H58","M10 19V45M21 19V45M32 19V45M43 19V45M54 19V45"],
+    curve: ["M6 6V56H60M6 31H59","M7 50C46 50 17 9 57 9"],
+    glow: [disk(32,32,14),"M32 3V12M32 52V61M3 32H12M52 32H61M11 11L18 18M46 46L53 53M11 53L18 46M46 18L53 11"+disk(32,32,6)],
+    gap: ["M6 19H58M6 45H58","M10 19V45M21 19V45M32 19V26M32 38V45M43 19V45M54 19V45"],
+    stack: ["M7 17L32 5 57 17 32 29ZM7 32L32 44 57 32","M7 46L32 58 57 46"],
+    paper: ["M12 5H40L52 17V59H12ZM40 5V17H52","M20 25H44M20 35H44M20 45H37"],
+    pen: ["M8 56L11 42 47 6 58 17 22 53ZM11 42L22 53","M39 14L50 25M9 57H56"],
+    // Immune cells, specific binding, receptors and visible reactions.
+    engulf: ["M53 13C31-6 5 12 6 34S34 68 55 48Q30 55 28 32T53 13Z",disk(46,30,10)+disk(17,32,6)],
+    clone: [dots(12,[32,17],[17,44],[47,44]),dots(5,[32,17],[17,44],[47,44])],
+    bursa: ["M20 5V16Q-2 53 32 59Q66 53 44 16V5","M18 23Q9 42 25 51M46 23Q55 42 39 51M32 18V52"],
+    thymus: ["M29 13C18-9 0 52 19 56Q33 56 29 13ZM35 13C46-9 64 52 45 56Q31 56 35 13Z",dots(3,[21,26],[43,26],[20,42],[44,42])],
+    node: ["M19 21C24 2 57 9 53 32S17 63 13 46Q9 36 20 34Q29 28 19 21ZM5 21L22 27M51 9L45 16M43 50L48 59",dots(5,[34,21],[42,32],[31,43])],
+    clock: [disk(32,32,26),"M32 12V32L46 40"],
+    talk: [dots(12,[15,42],[49,21]),dots(3,[14,18],[23,14],[32,21],[32,43],[43,49],[52,44])],
+    repeat: ["M5 40H59V52H5Z", [10,21,32,43,54].map(x=>disk(x,22,5)+`M${x} 27V40`).join("")],
+    bcr: ["M5 45H59M5 52H59M13 8L32 28 51 8M32 28V57","M24 35V59M40 35V59"],
+    broken: ["M36 7A25 25 0 1 0 42 55L29 42 42 30 26 20Z","M46 10L58 21 46 24ZM51 40L59 45 49 53Z"],
+    fab: ["M11 9L29 31V56H35V31L53 9M18 6L32 23 46 6","M7 12L22 29 32 23 42 29 57 12 46 4 32 21 18 4Z"],
+    fc: ["M11 9L29 31V56H35V31L53 9M18 6L32 23 46 6","M26 32H38V58H26Z"],
+    pentamer: [Array.from({length:5},(_,i)=>{
+      const pt=(x,y)=>[32+x*Math.cos(i*2*Math.PI/5)-y*Math.sin(i*2*Math.PI/5),32+x*Math.sin(i*2*Math.PI/5)+y*Math.cos(i*2*Math.PI/5)].join(" ");
+      return "M"+pt(0,-6)+"L"+pt(0,-18)+"L"+pt(-9,-27)+"M"+pt(0,-18)+"L"+pt(9,-27);
+    }).join(""),disk(32,32,6)],
+    dimer: ["M5 20L16 32 5 44M16 32H48M59 20L48 32 59 44",disk(32,32,5)],
+    mast: [disk(32,32,24),dots(4,[23,19],[38,19],[15,31],[31,30],[46,32],[24,43],[39,44])],
+    mhc1: ["M6 51H58M10 14V28H44V14H54V37H26V57H16V37H10Z"+disk(43,44,6),"M16 21H38V27H16Z"],
+    mhc2: ["M5 51H59M8 14V37H17V57H24V37H30V29H16V14ZM56 14V37H47V57H40V37H34V29H48V14Z","M13 22H51V27H13Z"],
+    cd8: [disk(32,32,26),disk(32,23,8)+disk(32,41,10)],
+    cd4: [disk(32,32,26),"M36 49V15L18 37H45"],
+    tcr: ["M5 48H59M17 6H29V39H17ZM35 6H47V39H35ZM23 39V57M41 39V57","M11 28V56M53 28V56"],
+    loop: ["M32 32C0-6 0 70 32 32S64 70 32 32Z","M32 32C-7-18-7 82 32 32S71 82 32 32Z"],
+    pore: ["M3 24H23V42H3ZM41 24H61V42H41Z","M18 16H26V49H18ZM38 16H46V49H38Z"],
+    worm: ["M8 55C-1 15 46 53 25 28S54-2 55 19","M14 55C6 23 56 54 31 24S49 10 49 19"],
+    mat: [disk(32,32,26),disk(32,32,20)],
+    button: [disk(32,32,26),disk(32,32,6)],
+    fused: ["M6 40Q32 6 58 40",dots(4,[16,16],[48,16],[32,48])],
+    cross: ["M6 24L53 42M11 42L58 24",dots(4,[16,16],[48,16],[32,48])],
+    spur: ["M6 40Q32 6 58 40M32 23L56 20",dots(4,[16,16],[48,12],[32,48])],
+    sandwich: ["M10 58H54M32 58V48L18 36M32 48L46 36M32 5V14L18 26M32 14L46 26",disk(32,31,13)],
+
     person: [disk(32, 17, 11), "M10 56Q10 32 32 32T54 56Z"],
     diamond: ["M7 17Q32 7 57 17V50Q32 40 7 50Z", "M11 28L20 19 29 28 20 37ZM32 30L42 20 52 30 42 40Z"],
     lens: [disk(26, 26, 19) + "M40 40L55 55", "M16 26A10 10 0 0 1 26 16M21 33L31 23" + disk(34, 32, 2)],
@@ -2378,9 +2462,48 @@
       });
       eggLabels(k);
     }
-    const draw = { model, scope, motion, graph, host, map, cell: cellView, blood, immune, genes, egg };
+    // Compare drawings in fixed positions. A change of focus never implies
+    // that the object on the left biologically turns into the other one.
+    function duo(key, previewOnly) {
+      const names = {
+        trace:"Trace", cigar:"Elongated yeast", sheet:"Support", unfolded:"Unfolded chain",
+        cell:"Cell", wall:"Cell wall", membrane:"Membrane", yeast:"Yeast", bud:"Daughter bud",
+        hypha:"Septate hypha", net:"Network", fork:"Branch", brush:"Brush", dots:"Particles",
+        sac:"Sporangium", pair:"Two partners", split:"Separation", pseudo:"Pinched joins",
+        mouth:"Mouth", capsule:"Capsule", paw:"Animal", nose:"Nose", brain:"Brain", head:"Vesicle and spores",
+        bird:"Bird", lung:"Lungs", grain:"Feed", liver:"Liver", skin:"Skin", hair:"Hair",
+        spindle:"Spindle", tube:"Slender spore", outside:"Outside shaft", inside:"Inside shaft",
+        peanut:"Peanut shape", ear:"Ear", tiny:"Inside cell", wide:"Broad base", wheel:"Many buds",
+        sphere:"Endospores", polyp:"Polyp", rod:"Rod shape", chain:"Linked group", person:"Human",
+        broad:"Broad hypha", roots:"Opposite", offset:"Between", blood:"Blood", cluster:"Aggregate",
+        cow:"Cattle", udder:"Udder", drop:"Fluid", placenta:"Placenta", kidney:"Kidney", pig:"Pig",
+        dna:"DNA", blocks:"Segments", mixed:"Combined", link:"Link", ring:"Ring", rna:"Single strand",
+        protein:"Protein", rings:"Multiple rings", phage:"Phage", target:"Target", lens:"Examine",
+        bands:"Bands", match:"Paired strands", antibody:"Antibody", curve:"Signal", glow:"Detection",
+        gap:"Gap", stack:"Collection", shield:"Protection", paper:"Record", pen:"Author",
+        heart:"Heart", engulf:"Engulfment", clone:"Related cells", bone:"Bone", bursa:"Bursa",
+        thymus:"Thymus", node:"Lymph node", gut:"Intestine", clock:"Time", burst:"Activation",
+        talk:"Cell signals", repeat:"Repeating units", bcr:"B-cell receptor", broken:"Damage",
+        fab:"Binding arms", fc:"Fc stem", pentamer:"Five units", dimer:"Two units", mast:"Mast cell",
+        mhc1:"MHC I", cd8:"CD8 cell", mhc2:"MHC II", cd4:"CD4 cell", tcr:"T-cell receptor",
+        loop:"Loop", pore:"Pore", virus:"Virus", moon:"Inactive", worm:"Worm", eye:"Appearance",
+        scale:"Measure", wave:"Wave", out:"Direction", muscle:"Muscle", mat:"Diffuse mat", button:"Button",
+        fused:"Fused line", cross:"Crossing lines", spur:"Spur", sandwich:"Bound antigen"
+      };
+      const focus = selected < 0 ? Number(p >= 0.45) : selected;
+      key.split(" ").forEach((k,i) => {
+        const x = i ? 475 : 165;
+        const color = i ? c : a;
+        const active = focus === i;
+        cloud(x,150,149,color,active ? 0.26 : 0.06);
+        if (!previewOnly) dot(x,150,113,null,color,active ? 4 : 1);
+        glyph(k,x,150,previewOnly ? 260 : 198,i ? b : a);
+        note(names[k],topic[3],x,263,[320+(x-320)*sceneScale,350,248]);
+      });
+    }
+    const draw = { duo, model, scope, motion, graph, host, map, cell: cellView, blood, immune, genes, egg };
     const source = document.createElement("canvas");
-    return function render(item, fraction, spin, pitch, lens, spread, focus) {
+    return function render(item, fraction, spin, pitch, lens, spread, focus, previewOnly = false) {
       selected = focus;
       notes = [];
       expanded = spread;
@@ -2397,12 +2520,12 @@
       g.fillRect(0, 0, 640, 420);
       cloud(315, 210, 372, b, 0.07);
       fade(0.13, () => seq(25, (i) => seq(16, (j) => dot(i * 27, j * 27, 1.3, b))));
-      sceneScale = { host: 1, map: 1, graph: 0.91, motion: 0.94, model: 0.84, scope: 0.93 }[type] || 0.86;
+      sceneScale = { duo:previewOnly ? 1.02 : .86, host: 1, map: 1, graph: 0.91, motion: 0.94, model: 0.84, scope: 0.93 }[type] || 0.86;
       save(() => {
         g.translate(320, 210);
         g.scale(sceneScale, sceneScale);
         g.translate(-320, -180);
-        draw[type](key);
+        draw[type](key, previewOnly);
         if (type === "cell") cellLabels(key);
         if (type === "immune") immuneLabels(key);
       });
@@ -2421,7 +2544,7 @@
           g.drawImage(source, 0, 0, 640, 420);
         });
       }
-      annotate(lens);
+      if (!previewOnly) annotate(lens);
       return notes;
     };
   }
@@ -2847,6 +2970,8 @@
           seek(index == null ? 0 : index * 12 + 6);
           if (index == null) setPlay(true);
         },
+        (thumb, item) => createRenderer(thumb)(item, 0.62, 0, 0, null, false, -1, true),
+        seek,
       );
       retell = document.createElement("button");
       retell.type = "button";

@@ -312,7 +312,94 @@
       text(260, 228, ["Genus", "Full species name", "One example strain"][i], I, 24)
     );
   }
+  // Switch a single anatomical or molecular feature while holding the view fixed.
+  function fungi(i, { magnify }, id) {
+    const key = id + "-" + i;
+    const cell = (x, y, r) => dot(x, y, r, W, A, 4) + dot(x - r * .16, y, r * .29, V);
+    const spore = (x, y) => dot(x, y, 8, W, B, 3);
+    const ring = (r, n, fn) => repeat(n, j =>
+      fn(r * Math.sin(j * Math.PI * 2 / n), r * Math.cos(j * Math.PI * 2 / n)));
+    const shaft = (inside) =>
+      rect(-33,-89,66,178,8,W,A,4) +
+      repeat(6, j => spore(inside ? -13 : -44, -68 + j*27) + spore(inside ? 13 : 44, -68 + j*27));
+    const pair = (left, right, a, b) =>
+      scale(137,148,magnify,left) + scale(383,148,magnify,right) +
+      text(137,284,a,A,22) + text(383,284,b,B,22);
+    const stalk = path("M-7 87V0H7V87",A,4,W);
+    const head = stalk + dot(0,0,34,W,A,4) +
+      repeat(13, j => `<g transform="rotate(${(j-6)*21})">` + path("M0 -34V-46",A,4)
+        + spore(0,-55) + spore(0,-72) + "</g>");
+    const brush = stalk + repeat(4, j => {
+      const x = (j-1.5)*35;
+      return path(`M0 16L${x} -20V-33`,A,5) + repeat(3,n=>spore(x,-40-n*17));
+    });
+    const sac = stalk + dot(0,-14,62,W,A,5) + move(0,-14,ring(43,10,spore)+ring(21,5,spore)+spore(0,0));
+    const yeast = cell(0,0,46) + cell(39,-38,18);
+    if (key === "u2-t05-3") return pair(shaft(false),shaft(true),"Ectothrix · outside","Endothrix · inside");
+    if (key === "u2-t04-1" || key === "u2-t04-2")
+      return pair(head,brush,"Aspergillus","Penicillium") +
+        text(i===1?137:383,26,i===1?"Swollen vesicle":"Branching stalk",I);
+    if (id === "u2-t02") return pair(brush,sac,"Conidia · exposed","Spores · enclosed");
+    if (id === "u2-t03")
+      return pair(repeat(3,n=>rect(-19,-84+56*n,38,55,18,W,A,4)),dot(0,0,82,W,B,4)+yeast,"Pinched joins","Capsule halo");
+    const tissue = [
+      null,
+      dot(0,0,84,W,B,4) + dot(-35,0,27,V) + repeat(5,n=>cell(17+29*(n%2),-45+n*23,10)),
+      path("M0 -42A47 47 0 1 0 35 -7A31 31 0 1 0 0 -42Z",A,4,W) + path("M0 -42L35 -7",C,5),
+      cell(0,0,40)+ring(57,8,(x,y)=>cell(x,y,17)),
+      dot(0,0,80,W,A,6)+ring(55,12,spore)+ring(32,8,spore)+spore(0,0)
+    ];
+    return pair(path("M0 85V0L-51 -62M0 0L53 -62M-24 -29V-74",A,14),tissue[i],
+      "Mould form",["","Inside macrophage","Broad bud base","Multiple buds","Spherule"][i]);
+  }
+  function transfer(i,{ age }) {
+    // Relative levels in a conceptual example. No clinical thresholds or age scale.
+    const maternal = t => 232 - 150*Math.exp(-3*t);
+    const active = t => 230 - 139/(1+Math.exp(-12*(t-.61)));
+    const x = t => 46+430*t;
+    const line = (fn,col) =>
+      path("M"+Array.from({length:51},(_,n)=>[x(n/50),fn(n/50)].join(" ")).join("L"),col,5)
+      + dot(x(age),fn(age),10,W,col,5);
+    return text(260,27,"Relative antibody levels · example",I,21) +
+      text(129,62,"Maternal IgG",A,22) + text(394,62,"Calf’s response",V,22) +
+      path("M46 70V249H478",I,2) + path(`M${x(age)} 75V249`,B,2) +
+      line(maternal,A) + line(active,V) +
+      text(122,281,"After colostrum",A,19) + text(389,281,"Later in life",V,19);
+  }
+  function library(i, { tissue }) {
+    const genes = ["A","B","C","D"];
+    const block = (j,y) => rect(39+j*115,y,97,40,9,[A,B,V,I][j]) + text(87+j*115,y+28,genes[j],W);
+    return text(260,32,"Same genome · four example genes",I) +
+      repeat(4,j=>block(j,48)) +
+      repeat(4,j=>[true,!tissue,!!tissue,false][j] ? arrow(87+j*115,98,57,A) + block(j,167) :
+        rect(39+j*115,167,97,40,9,W,L,3)) +
+      text(260,244,(tissue?"Brain":"Liver") + " · cDNA from expressed RNA",I) +
+      text(260,281,"A shared · D silent in both examples",B,19);
+  }
+  function blot(i, { readout }) {
+    const labels = ["DNA","RNA","Protein"];
+    const band = j => j===0 || (j===1 && readout>=1) || (j===2 && readout>=2);
+    return repeat(3,j=>{
+      const x=89+j*171;
+      return text(x,36,["Southern","Northern","Western"][j],I,22) +
+        rect(x-64,53,128,145,12,W,i===j+1?A:L,4) +
+        (band(j)?rect(x-47,118,94,13,3,[A,B,V][j]):text(x,133,"—",I,24)) +
+        text(x,231,labels[j],[A,B,V][j]) + text(x,262,band(j)?"Detected":"No signal",I,19);
+    }) + text(260,297,"Separate blots · illustrative readouts",I,17);
+  }
+  function display(i, { route }) {
+    const first = route !== 1;
+    return text(260,29,["Cytosolic protein","Internalised protein","Cross-presentation"][route],I,23) +
+      rect(13,50,494,92,22,W,A,4) + text(130,91,first?"MHC I":"MHC II",A,24) +
+      text(128,120,"Presenting cell",I,18) +
+      path("M224 92V164H250M296 92V164H270",A,14) +
+      rect(236,140,48,16,6,C) + path("M288 148L333 171H355",C) + text(408,178,"Peptide",I) +
+      rect(15,214,490,79,26,W,V,4) + path("M241 225V188L252 177M279 225V188L268 177",V,11) +
+      path("M230 190H159",V) + text(105,197,"TCR",V) +
+      text(260,263,first?"CD8 T cell":"CD4 T cell",V,25);
+  }
   const models = {
+    fungi, transfer, library, display, blot,
     optics,
     growth,
     villi,
@@ -340,10 +427,323 @@
   };
 
   // Controls are local to this mounted lesson. They never feed marks or progress.
-  window.mountLessonExplorer = function (root, id, showScene, playTour) {
+  // Keep all five pictures in place while the reader traces connections.
+  // Only the picture rail captures vertical drags. The text still scrolls the page.
+  function mountMap(root, id, paint, visit, explore) {
+    const [, ...story] = window.visualReviews[id];
+    const map = document.createElement("section");
+    map.className = "story-map";
+    map.innerHTML = `<h2></h2><div class="story-actions">
+      <span>Slide down the pictures or tap a row</span>
+      <button type="button" aria-pressed="false">Cover clues</button>
+      </div><div class="story-rows"></div>
+      <div class="story-detail" aria-live="polite"><b></b><p></p>
+      <button type="button" hidden>Open this scene →</button>
+      <button type="button" hidden>Try the model →</button></div>`;
+    const rows = map.querySelector(".story-rows");
+    const detail = map.querySelector(".story-detail");
+    const cover = map.querySelector(".story-actions button");
+    const open = detail.querySelector("button");
+    const model = detail.lastElementChild;
+    const examples = window.lessonExplorers[id].options;
+    map.querySelector("h2").textContent = window.lessonExplorers[id].question;
+    root.querySelector(".study-modes").after(map);
+    let current = -1, covered = false, painted = false;
+    const cards = story.map((item, i) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.innerHTML = `<span class="story-picture"><canvas width="224" height="147" aria-hidden="true"></canvas></span>
+        <b></b><span class="story-arrow" aria-hidden="true">›</span><span class="story-clue"></span>`;
+      card.querySelector("b").textContent = item[1];
+      card.querySelector(".story-clue").textContent = item[2];
+      const pic = card.firstElementChild;
+      let lastTouch = -Infinity;
+      card.onpointerup = e => {
+        if (e.pointerType !== "touch") return;
+        lastTouch = e.timeStamp;
+        if (!pic.contains(e.target)) focus(current === i ? -1 : i);
+      };
+      card.onclick = e => {
+        if (e.detail && (pic.contains(e.target) || e.timeStamp - lastTouch < 500)) return;
+        focus(current === i ? -1 : i);
+      };
+      pic.onpointerdown = e => {
+        if (!e.isPrimary || e.button !== 0) return;
+        pic.setPointerCapture(e.pointerId);
+        focus(i);
+      };
+      pic.onpointermove = e => {
+        if (!pic.hasPointerCapture(e.pointerId)) return;
+        const hit = cards.findIndex(c => e.clientY <= c.getBoundingClientRect().bottom);
+        const next = hit < 0 ? cards.length - 1 : hit;
+        if (next === current) return;
+        // Fast swipes can skip rows between pointer events.
+        if (covered && current >= 0) {
+          for (let j = Math.min(current, next); j <= Math.max(current, next); j++)
+            cards[j].classList.remove("is-covered");
+        }
+        focus(next);
+      };
+      rows.append(card);
+      return card;
+    });
+    function focus(index) {
+      current = index;
+      cards.forEach((card, i) => {
+        card.setAttribute("aria-pressed", String(i === index));
+        if (index === i) card.classList.remove("is-covered");
+      });
+      open.hidden = index < 0;
+      const option = examples.findIndex(o => o.diagram && o.index === index);
+      model.hidden = option < 0;
+      model.onclick = () => navigate(() => explore(option));
+      detail.querySelector("b").textContent = index < 0
+        ? covered ? "Picture it first" : "How it fits together"
+        : story[index][1] + " · " + story[index][2];
+      detail.querySelector("p").textContent = index < 0
+        ? covered ? "Say what each picture means, then slide down to uncover the connections." : window.visualTakeaways[id]
+        : story[index][3];
+      detail.style.setProperty("--thread", index < 0 ? "var(--aqua)" : "var(--sky)");
+      if (covered && cards.every(c => !c.classList.contains("is-covered"))) {
+        covered = false;
+        cover.textContent = "Cover clues";
+        cover.setAttribute("aria-pressed", "false");
+      }
+    }
+    function mask(value) {
+      covered = value;
+      cover.textContent = value ? "Show all" : "Cover clues";
+      cover.setAttribute("aria-pressed", String(value));
+      cards.forEach(c => c.classList.toggle("is-covered", value));
+      focus(-1);
+    }
+    cover.onclick = () => mask(!covered);
+    open.onclick = () => navigate(() => visit(current));
+    function navigate(go) {
+      go();
+      root.scrollIntoView({block: "start"});
+      root.querySelector(".study-modes [aria-pressed=true]").focus({preventScroll:true});
+    }
+    mask(false);
+    // A small static frame is sufficient here. Allocate only on first view.
+    function paintFrames() {
+      if (painted) return;
+      painted = true;
+      cards.forEach((c, i) => paint(c.querySelector("canvas"), story[i]));
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!root.isConnected || entries.some(e => e.isIntersecting)) {
+        observer.disconnect();
+        if (root.isConnected) paintFrames();
+      }
+    }, {rootMargin:"400px"});
+    observer.observe(map);
+    return map;
+  }
+
+  // 10 seconds to orient, 5 x 12 seconds to connect, 10 to recall and
+  // 10 to check the explanation. The last frame stays still until dismissed.
+  function guidedReview(root, id, setMode, paint, playFrame) {
+    const data = window.lessonExplorers[id];
+    const [, ...scenes] = window.visualReviews[id];
+    const photo = window.reviewPhotos?.[id];
+    const bar = document.createElement("div");
+    bar.className = "guided";
+    bar.innerHTML = `<button type="button" class="guided-start">▶ Start 90s review</button>
+      <div class="guided-controls" hidden>
+        <button type="button" class="guided-toggle">Pause</button>
+        <input type="range" min="0" max="90" step=".1" value="0" aria-label="Review position in seconds">
+        <output></output><button type="button" class="guided-exit">Exit</button>
+      </div>
+      <section class="guided-frame"><b></b><h2></h2><div class="guided-visual"></div><p></p></section>`;
+    root.prepend(bar);
+    const get = selector => bar.querySelector(selector);
+    const start = get(".guided-start"), controls = get(".guided-controls"), toggle = get(".guided-toggle");
+    const frame = get(".guided-frame"), art = get(".guided-visual"), slider = get("input");
+    frame.hidden = true;
+    let photoBox;
+    if (photo) {
+      const [key, x, y, feature] = photo;
+      const [source, number] = key.split("_");
+      const credit = window.topicImages?.[source]?.[number];
+      const url = "images/review/" + key + ".webp";
+      photoBox = document.createElement("div");
+      photoBox.className = "guided-photo";
+      photoBox.innerHTML = `<button type="button" aria-pressed="false"><img alt="">
+        <span aria-hidden="true"></span></button><strong></strong><small></small>`;
+      const zoom = photoBox.querySelector("button"), image = photoBox.querySelector("img");
+      const attribution = photoBox.querySelector("small");
+      image.alt = feature;
+      image.src = url;
+      image.loading = "lazy";
+      zoom.style.setProperty("--x", x + "%");
+      zoom.style.setProperty("--y", y + "%");
+      zoom.setAttribute("aria-label", "Magnify " + feature);
+      zoom.onclick = () => zoom.setAttribute("aria-pressed", String(zoom.getAttribute("aria-pressed") !== "true"));
+      photoBox.querySelector("strong").textContent = feature + " · Tap to zoom";
+      if (credit) {
+        const link = (title, href) => {
+          const a = document.createElement("a");
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = title;
+          return a;
+        };
+        attribution.append(link("Source",credit.pageUrl), " · ", link(credit.license,credit.licenseUrl));
+        const by = document.createElement("span");
+        by.textContent = " · " + photo[5];
+        attribution.append(by);
+        if (photo[5].includes("CDC")) attribution.append(" · ", link("Free CDC images","https://phil.cdc.gov/"));
+      } else attribution.textContent = "AI illustration · Example of colostrum transfer";
+      start.insertAdjacentHTML("afterbegin", '<img alt="" loading="lazy">');
+      start.firstElementChild.src = url;
+      image.onerror = () => {
+        photoBox = null;
+        if (stage === 0) intro();
+      };
+    }
+    function strip() {
+      const strip = document.createElement("div");
+      strip.className = "guided-strip";
+      art.replaceChildren(strip);
+      scenes.forEach(item => {
+        const tile = document.createElement("span");
+        tile.innerHTML = '<canvas width="224" height="147" aria-hidden="true"></canvas><b></b>';
+        tile.lastChild.textContent = item[1];
+        strip.append(tile);
+        paint(tile.firstChild, item);
+      });
+    }
+    function intro() {
+      if (photoBox) {
+        photoBox.querySelector("button").setAttribute("aria-pressed", "false");
+        art.replaceChildren(photoBox);
+        get("p").textContent = photo[4];
+      } else {
+        strip();
+        get("p").textContent = "Follow these five pictures. At the end, try to explain how they fit together.";
+      }
+    }
+    let stage = -1, time = 0, playing = false, raf = 0, last = 0;
+    let activeModel = -1;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Put the explanatory change inside the timed pass. No extra slider
+    // interaction is needed to see what happens between the endpoints.
+    function modelFrame(seconds) {
+      const i = Math.floor(seconds / 12);
+      const item = data.options.find(o => o.index === i);
+      const key = item?.diagram;
+      if (!["fungi","transfer","library","blot","display","growth","villi"].includes(key)) return false;
+      const t = reduced ? .65 : (seconds % 12) / 12;
+      const bounds = [0,20,50,75,100];
+      const state = {
+        magnify: 1,
+        age: (i - 2 + t) / 3,
+        tissue: Number(i === 3 || (i === 4 && t > .5)),
+        readout: Math.min(2,i-1),
+        route: id === "u4-t11" ? Number(i === 3) : i-1,
+        time: bounds[i-1] + (bounds[i]-bounds[i-1])*t,
+        damage: 12 + 78 * Math.min(1, t * 1.5)
+      };
+      if (activeModel !== i) {
+        activeModel = i;
+        root.dataset.guide = "card";
+        frame.hidden = false;
+        get("b").textContent = "Picture " + (i+1) + " of 5 · Schematic";
+        get("h2").textContent = scenes[i][1] + " · " + scenes[i][2];
+        get("p").textContent = scenes[i][3];
+        art.innerHTML = '<div class="study-graphic"><svg aria-hidden="true" viewBox="0 0 520 307"></svg></div>';
+      } else if (!["growth","transfer","villi"].includes(key) && !(key === "library" && i === 4)) return true;
+      art.querySelector("svg").innerHTML = models[key](i,state,id);
+      return true;
+    }
+    function render() {
+      const next = time < 10 ? 0 : time < 70 ? 1 : time < 80 ? 2 : 3;
+      if (next === 1 && modelFrame(time - 10)) {
+        stage = 4;
+      } else if (stage !== next) {
+        activeModel = -1;
+        stage = next;
+        root.dataset.guide = stage === 1 ? "scenes" : "card";
+        frame.hidden = stage === 1;
+        if (stage === 1) setMode("tour", 0);
+        else {
+          get("b").textContent = ["Look closely", "", "Say it in your own words", "How it fits together"][stage];
+          get("h2").textContent = stage === 0 ? data.question : data.recall;
+          if (stage === 0) intro();
+          else {
+            strip();
+            get("p").textContent = stage === 2 ? "Use the pictures to reconstruct the idea." : data.answer;
+          }
+        }
+      }
+      if (stage === 1) playFrame(reduced ? Math.floor((time-10)/12)*12+6 : time-10);
+      slider.value = time;
+      const seconds = Math.ceil(90-time);
+      const label = seconds ? Math.floor(seconds/60) + ":" + String(seconds%60).padStart(2,"0") : "Done";
+      if (get("output").textContent !== label) get("output").textContent = label;
+    }
+    function tick(now) {
+      if (!playing || !root.isConnected) return;
+      if (!last) last = now;
+      if (now-last >= 50) {
+        time = Math.min(90,time+(now-last)/1000);
+        last = now;
+        render();
+      }
+      if (time >= 90) run(false);
+      else raf = requestAnimationFrame(tick);
+    }
+    function run(active) {
+      playing = active;
+      cancelAnimationFrame(raf);
+      last = 0;
+      toggle.textContent = active ? "Pause" : time >= 90 ? "Replay" : "Resume";
+      if (active) raf = requestAnimationFrame(tick);
+    }
+    start.onclick = () => {
+      setMode("recall");
+      start.hidden = true;
+      controls.hidden = false;
+      time = 0;
+      render();
+      run(true);
+      root.scrollIntoView({block:"start"});
+      toggle.focus({preventScroll:true});
+    };
+    toggle.onclick = () => {
+      if (time >= 90) { time = 0; render(); }
+      run(!playing);
+    };
+    slider.oninput = () => { time = Number(slider.value); run(false); render(); };
+    get(".guided-exit").onclick = () => {
+      run(false);
+      stage = -1;
+      activeModel = -1;
+      delete root.dataset.guide;
+      frame.hidden = controls.hidden = true;
+      start.hidden = false;
+      setMode(id.startsWith("u") ? "map" : "explore");
+      start.focus({preventScroll:true});
+    };
+    root.addEventListener("keydown", e => {
+      if (playing && e.target.closest(".vr-stage, .guided-photo")) run(false);
+    });
+    root.addEventListener("pointerdown", e => {
+      if (playing && e.target.closest(".vr-stage, .guided-photo")) run(false);
+    });
+    const watch = new IntersectionObserver(entries => {
+      if (!root.isConnected) watch.disconnect();
+      else if (!entries[entries.length-1].isIntersecting && playing) run(false);
+    });
+    watch.observe(root);
+  }
+
+  window.mountLessonExplorer = function (root, id, showScene, playTour, paint, playFrame) {
     const data = window.lessonExplorers[id];
     const { question, action, options, recall } = data;
-    let current = 0,
+    let current = options.length === 5 ? Math.max(0,options.findIndex(o => o.diagram)) : 0,
       mode = "explore";
     const state = { size: 1, clarity: 9, live: 8, volume: 2, elapsed: 0, time: 8, damage: 82 };
     const menu = document.createElement("div");
@@ -398,6 +798,21 @@
     function describe(item) {
       const { size, clarity, damage, live, volume } = state;
       const model = item.diagram;
+      if (model === "blot") return [
+        "DNA is detectable. No RNA or protein signal is visible in this example. A gene can be present without detectable expression.",
+        "DNA and transcript are detectable. A transcript alone does not demonstrate detectable protein.",
+        "All three targets are detectable. Even a protein band cannot establish biological activity."
+      ][state.readout];
+      if (model === "transfer") return state.age < .32
+        ? "Maternal IgG is already present after colostrum uptake. The calf has had little time to develop its own response."
+        : state.age < .6 ? "Maternal antibody is falling. The calf’s own response is still developing. The timing varies between calves."
+        : "The calf’s own response now dominates in this example. Active responses can leave memory cells. Transferred antibodies alone cannot.";
+      if (model === "library") return "Gene " + (state.tissue ? "C" : "B") + " is expressed in this example tissue. Switch tissues and follow gene A. The genome stays the same while the RNA represented in cDNA changes.";
+      if (model === "display") return [
+        "Cytosolic proteins usually provide peptides for class I. CD8 cells inspect this display.",
+        "Proteins taken into vesicles usually supply peptides for class II. CD4 cells inspect this display.",
+        "Some dendritic cells can present external material on class I. Follow the MHC label to predict the CD8 response."
+      ][state.route];
       if (model === "optics") {
         return clarity < 55
           ? "At " +
@@ -431,14 +846,14 @@
     function draw() {
       const item = options[current];
       const reason = describe(item);
-      const outcome =
+      const outcome = ({ transfer:"Passive and active immunity", library:"One genome, different messages", blot:"Three readouts from one example", display:"Who reads the peptide?" })[item.diagram] || (
         state.damage <= 45
           ? {
               lung: "Air spaces remain open",
               leak: "Fluid stays inside",
               villi: id === "u1-t21" ? "Net water uptake" : "Absorption is preserved",
             }[item.diagram]
-          : null;
+          : null);
       root.querySelector(".vr-note h3").textContent = outcome || item.result;
       root.querySelector(".vr-note p").textContent = reason;
       diagram.querySelector(".study-graphic").innerHTML =
@@ -462,6 +877,9 @@
       };
       input.oninput = () => {
         state[key] = Number(input.value);
+        if (key === "route") select(id === "u4-t11" ? (state.route === 1 ? 3 : 1) : state.route + 1);
+        if (key === "age") select(state.age < .32 ? 2 : state.age < .6 ? 3 : 4);
+        if (key === "readout") select(state.readout + 1);
         if (key === "time") select(state.time < 20 ? 0 : state.time < 50 ? 1 : state.time < 75 ? 2 : 3);
         if (key === "elapsed" && options[0].diagram === "cycle")
           select(state.elapsed < 26 ? 0 : state.elapsed < 40 ? 1 : state.elapsed < 76 ? 2 : 3);
@@ -486,6 +904,26 @@
       controls.replaceChildren();
       select(i);
       if (!key) return;
+      if (key === "fungi") {
+        state.magnify = 1;
+        range("Detail", "magnify", .65, 1.2, .05, x => x.toFixed(2) + "×");
+      }
+      if (key === "transfer") {
+        state.age = [0,0,.1,.45,.9][i];
+        range("Time", "age", 0, 1, .01, x => x < .32 ? "Early" : x < .6 ? "Overlap" : "Later");
+      }
+      if (key === "blot") {
+        state.readout = Math.min(2, i-1);
+        range("Signals", "readout", 0, 2, 1, x => ["DNA", "+ RNA", "+ protein"][x]);
+      }
+      if (key === "library") {
+        state.tissue = i === 3 ? 1 : 0;
+        range("Tissue", "tissue", 0, 1, 1, x => x ? "Brain" : "Liver");
+      }
+      if (key === "display") {
+        state.route = id === "u4-t11" ? Number(i === 3) : i-1;
+        range("Route", "route", 0, 2, 1, x => ["Cytosol", "Vesicle", "Cross"][x]);
+      }
       if (key === "growth") {
         state.time = [10, 36, 62, 91][i];
         range("Time", "time", 0, 100, 1, (x) => options[current].label);
@@ -519,12 +957,28 @@
       }
       draw();
     }
+    const map = id.startsWith("u") && mountMap(root, id, paint, i => switchMode("tour", i), i => {
+      current = i;
+      switchMode("explore");
+    });
+    const modes = ["explore", "tour", "recall"];
+    if (map) {
+      const first = document.createElement("button");
+      first.type = "button";
+      first.textContent = "Map";
+      menu.prepend(first);
+      modes.unshift("map");
+    }
+    if (options.length === 5) {
+      lead.classList.add("study-five");
+    }
     function switchMode(next, index) {
       mode = next;
       root.dataset.mode = mode;
       [...menu.children].forEach((b, i) =>
-        b.setAttribute("aria-pressed", String(["explore", "tour", "recall"][i] === mode)),
+        b.setAttribute("aria-pressed", String(modes[i] === mode)),
       );
+      if (map) map.hidden = mode !== "map";
       lead.hidden = mode !== "explore";
       memory.hidden = mode !== "recall";
       diagram.hidden = true;
@@ -537,9 +991,10 @@
         memory.querySelector(".study-recap").hidden = true;
       }
     }
-    ["explore", "tour", "recall"].forEach((m, i) => (menu.children[i].onclick = () => switchMode(m)));
+    modes.forEach((m, i) => (menu.children[i].onclick = () => switchMode(m)));
     lead.querySelector(".study-action").textContent = action;
-    switchMode("explore");
+    switchMode(modes[0]);
+    guidedReview(root, id, switchMode, paint, playFrame);
     return () => switchMode("recall");
   };
 })();
