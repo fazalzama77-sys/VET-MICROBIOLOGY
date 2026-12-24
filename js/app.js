@@ -1247,7 +1247,9 @@ var app = (function () {
       mark.setAttribute("data-hl-color", color);
       mark.setAttribute("data-hl-text", key);
       mark.setAttribute("data-hl-occ", String(occ));
-      mark.title = "Highlighted in " + color + " — tap to remove";
+      if (!mid.parentElement.closest(".gloss-term")) {
+        mark.title = "Highlighted in " + color + " — tap to remove";
+      }
       mid.parentNode.replaceChild(mark, mid);
       mark.appendChild(mid);
     }
@@ -1391,6 +1393,7 @@ var app = (function () {
         return '<button class="hl-popup-btn hl-' + c + '" data-color="' + c + '" title="Highlight ' + c + '"></button>';
       }).join("") +
       '<span class="hl-popup-sep"></span>' +
+      '<button type="button" class="hl-popup-action hl-define-action" hidden>Define</button>' +
       '<button class="hl-popup-action hl-note-action" title="Add note with selected text">' +
         icon("note") + ' Note' +
       '</button>' +
@@ -1398,7 +1401,16 @@ var app = (function () {
 
     document.body.appendChild(popup);
 
+    var defineBtn = popup.querySelector(".hl-define-action");
+    var selectedTerm;
+    defineBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    defineBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (selectedTerm) glossary._showTooltip(selectedTerm, true);
+    });
+
     function hide() {
+      selectedTerm = null;
       popup.style.display = "none";
       popup.dataset.text = "";
     }
@@ -1435,11 +1447,18 @@ var app = (function () {
       var sel = window.getSelection();
       if (!sel || sel.isCollapsed) { hide(); return; }
       var text = sel.toString().trim();
-      if (text.length < 3 || text.length > 400) { hide(); return; }
+      if (text.length < 2 || text.length > 400) { hide(); return; }
 
       try {
         var range = sel.getRangeAt(0);
         if (!panel.contains(range.commonAncestorContainer)) { hide(); return; }
+        // Leave the color picker accessible during a drag across glossary terms.
+        if (window.glossary) glossary._hideTooltip();
+        var start = range.startContainer;
+        var first = start.nodeType === 3 ? start : start.childNodes[range.startOffset] || start;
+        selectedTerm = (first.nodeType === 3 ? first.parentElement : first).closest(".gloss-term");
+        defineBtn.hidden = !selectedTerm || selectedTerm.textContent.trim().toLowerCase() !== text.toLowerCase();
+        if (text.length < 3 && defineBtn.hidden) { hide(); return; }
         popup.style.display = "flex";
         popup.dataset.text = text;
         popup._range = range.cloneRange();
@@ -1542,15 +1561,20 @@ var app = (function () {
     });
   }
 
+  function removeInlineHighlight(topicId, mark) {
+    var txt = mark.getAttribute("data-hl-text");
+    var col = mark.getAttribute("data-hl-color") || "highlight";
+    store.removeHighlight(topicId, txt, Number(mark.getAttribute("data-hl-occ")) || 0);
+    toast("Removed " + col + " highlight");
+    renderTopic();
+  }
+
   function wireInlineMarks(topicId) {
     els(".hl-inline").forEach(function (m) {
       m.onclick = function (e) {
+        if (m.closest(".gloss-term") || !window.getSelection().isCollapsed) return;
         e.stopPropagation();
-        var txt = m.getAttribute("data-hl-text");
-        var col = m.getAttribute("data-hl-color") || "highlight";
-        store.removeHighlight(topicId, txt, Number(m.getAttribute("data-hl-occ")) || 0);
-        toast("Removed " + col + " highlight");
-        renderTopic();
+        removeInlineHighlight(topicId, m);
       };
     });
   }
@@ -1760,12 +1784,15 @@ var app = (function () {
     wireUnhlButtons(t.id);
 
     var lessonMain = el(".lesson__main");
+    // Restore saved marks inside intact glossary terms, just like new selections.
+    if (window.glossary && typeof window.glossary.decorate === 'function') {
+      window.glossary._hideTooltip();
+      window.glossary.decorate(lessonMain, function (mark) {
+        removeInlineHighlight(t.id, mark);
+      });
+    }
     applyDomHighlights(lessonMain, store.getHighlights()[t.id]);
     wireInlineMarks(t.id);
-
-    if (window.glossary && typeof window.glossary.decorate === 'function') {
-      window.glossary.decorate(lessonMain);
-    }
 
     // Attach floating selection toolbar directly to the lesson container
     attachHighlightSelectionUI(lessonMain, t.id);

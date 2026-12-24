@@ -1435,16 +1435,30 @@ const glossary = {
         if (!this._tip) {
             this._tip = document.createElement('div');
             this._tip.className = 'gloss-tip';
-            this._tip.setAttribute('role', 'tooltip');
+            this._tip.setAttribute('role', 'dialog');
+            this._tip.setAttribute('aria-label', 'Glossary definition');
+            this._tip.addEventListener('mousedown', e => e.preventDefault());
             document.body.appendChild(this._tip);
         }
         return this._tip;
     },
 
-    _showTooltip(termSpan) {
+    _showTooltip(termSpan, pinned = false) {
         const tip = this._getTip();
         this._activeTerm = termSpan;
+        this._pinned = pinned;
         tip.textContent = termSpan.dataset.def || '';
+        const mark = termSpan.querySelector('mark.hl-inline');
+        if (mark && this._removeHighlight) {
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.textContent = 'Remove highlight';
+            remove.addEventListener('click', () => {
+                this._hideTooltip();
+                this._removeHighlight(mark);
+            });
+            tip.appendChild(remove);
+        }
         this._positionTooltip(termSpan);
         tip.classList.add('is-visible');
     },
@@ -1452,6 +1466,7 @@ const glossary = {
     _hideTooltip(termSpan) {
         if (termSpan && termSpan !== this._activeTerm) return;
         this._activeTerm = null;
+        this._pinned = false;
         if (this._tip) this._tip.classList.remove('is-visible');
     },
 
@@ -1461,7 +1476,6 @@ const glossary = {
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         const margin = 12;
-        const gap = 8;
 
         const ttWidth = Math.min(320, vw - margin * 2);
         tip.style.width = ttWidth + 'px';
@@ -1471,19 +1485,21 @@ const glossary = {
         if (left + ttWidth > vw - margin) left = vw - ttWidth - margin;
         if (left < margin) left = margin;
 
-        let top = rect.bottom + gap;
-        if (top + ttHeight > vh - margin) {
-            const above = rect.top - ttHeight - gap;
-            if (above >= margin) top = above;
-        }
+        // Keep the definition clear of the selection toolbar on small screens.
+        const popup = document.querySelector('#hl-popup');
+        const picker = popup && popup.offsetHeight ? popup.getBoundingClientRect() : rect;
+        const below = Math.max(rect.bottom, picker.bottom) + 8;
+        const above = Math.min(rect.top, picker.top) - ttHeight - 8;
+        let top = below + ttHeight <= vh - margin ? below : Math.max(margin, above);
 
         tip.style.left = left + 'px';
         tip.style.top = top + 'px';
     },
 
     // Safely decorate text nodes without touching interactive or existing nodes
-    decorate(root) {
+    decorate(root, onRemoveHighlight) {
         if (!root) return;
+        this._removeHighlight = onRemoveHighlight;
         if (!this._regex) this._buildIndex();
 
         const SKIP = new Set(['A', 'BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'SCRIPT', 'STYLE', 'CODE', 'PRE']);
@@ -1494,7 +1510,7 @@ const glossary = {
                 while (p) {
                     if (!p.tagName) break;
                     if (SKIP.has(p.tagName)) return NodeFilter.FILTER_REJECT;
-                    if (p.classList && p.classList.contains('gloss-term')) return NodeFilter.FILTER_REJECT;
+                    if (p.matches('.gloss-term, .block--hl')) return NodeFilter.FILTER_REJECT;
                     p = p.parentNode;
                 }
                 return NodeFilter.FILTER_ACCEPT;
@@ -1526,17 +1542,34 @@ const glossary = {
                 span.setAttribute('role', 'button');
                 span.setAttribute('aria-label', `Definition of ${m[0]}: ${def}`);
 
-                const onShow = (e) => this._showTooltip(e.currentTarget);
-                const onHide = (e) => {
-                    if (e.type === 'mouseleave' && e.currentTarget === document.activeElement) return;
-                    this._hideTooltip(e.currentTarget);
-                };
-                span.addEventListener('mouseenter', onShow);
-                span.addEventListener('focus', onShow);
-                span.addEventListener('touchstart', onShow, { passive: true });
-                span.addEventListener('click', onShow);
-                span.addEventListener('mouseleave', onHide);
-                span.addEventListener('blur', onHide);
+                span.addEventListener('mouseenter', (e) => {
+                    if (!e.buttons && !this._pinned && window.getSelection().isCollapsed) {
+                        this._showTooltip(span);
+                    }
+                });
+                span.addEventListener('mouseleave', () => {
+                    if (!this._pinned) this._hideTooltip(span);
+                });
+                span.addEventListener('focus', () => {
+                    if (span.matches(':focus-visible') && window.getSelection().isCollapsed) {
+                        this._showTooltip(span);
+                    }
+                });
+                span.addEventListener('blur', (e) => {
+                    if (!this._pinned && !this._tip?.contains(e.relatedTarget)) this._hideTooltip(span);
+                });
+                span.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!window.getSelection().isCollapsed) return;
+                    if (this._activeTerm === span && this._pinned) this._hideTooltip();
+                    else this._showTooltip(span, true);
+                });
+                span.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this._showTooltip(span, true);
+                    }
+                });
 
                 // Double-click to pronounce aloud via SpeechSynthesis
                 span.addEventListener('dblclick', (e) => {
@@ -1569,8 +1602,11 @@ const glossary = {
             window.addEventListener('resize', reposition, { passive: true });
             // Tap anywhere else (phones) or change page → close the tooltip
             document.addEventListener('pointerdown', (e) => {
-                if (this._activeTerm && !(e.target.closest && e.target.closest('.gloss-term'))) this._hideTooltip();
+                if (this._activeTerm && !e.target.closest('.gloss-term, .gloss-tip')) this._hideTooltip();
             }, true);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') this._hideTooltip();
+            });
             window.addEventListener('hashchange', () => this._hideTooltip());
         }
     },

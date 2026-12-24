@@ -3270,6 +3270,7 @@
   gap: 4px;
   transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
+.hl-popup-action[hidden] { display: none; }
 .hl-popup-action:hover {
   background: var(--accent);
   color: var(--text-invert);

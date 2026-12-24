@@ -626,13 +626,24 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-base); }
 
 /* Shared tooltip element appended to <body> by js/glossary.js (not a ::after on the term,
    which mis-positions inside animated/transformed ancestors). */
+.gloss-tip button {
+  display: block;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+
 .gloss-tip {
   position: fixed;
+  box-sizing: border-box;
   left: 0;
   top: 0;
   width: 290px;
   max-width: 330px;
-  box-sizing: border-box;
   padding: 10px 14px;
   background: var(--surface);
   color: var(--text);
@@ -644,7 +655,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-base); }
   line-height: 1.45;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   z-index: 1000;
-  pointer-events: none;
+  pointer-events: auto;
   opacity: 0;
   visibility: hidden;
   transform: translateY(4px);
